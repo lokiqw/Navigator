@@ -1,0 +1,195 @@
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { api } from '../lib/api';
+import { Badge, Button, Card, ErrorText, PageHeader, Spinner } from '../components/ui';
+import { formatDate, importanceLabels, typeLabels } from '../lib/labels';
+
+interface Requirement {
+  id: string;
+  importance: string;
+  type: string;
+  value: string;
+  skillName?: string | null;
+  minLevel?: number | null;
+}
+
+interface Opportunity {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  status: string;
+  category: string;
+  subjectArea?: string | null;
+  format: string;
+  cost: number;
+  region?: string | null;
+  ageMin?: number | null;
+  ageMax?: number | null;
+  educationLevel?: string | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  registrationDeadline?: string | null;
+  duration?: string | null;
+  results?: string | null;
+  sourceUrl?: string | null;
+  lastVerifiedAt?: string | null;
+  organization?: { name: string; website?: string | null } | null;
+  requirements: Requirement[];
+}
+
+const importanceOrder = ['MANDATORY', 'DESIRABLE', 'ADVANTAGE'];
+
+export default function OpportunityPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [message, setMessage] = useState('');
+  const opportunity = useQuery({
+    queryKey: ['opportunity', id],
+    queryFn: () => api.get<Opportunity>(`/opportunities/${id}`),
+  });
+
+  const addGoal = useMutation({
+    mutationFn: (opportunity: Opportunity) =>
+      api.post('/me/goals', {
+        type: opportunity.type === 'INTERNSHIP' ? 'INTERNSHIP' : opportunity.type === 'PROGRAM' ? 'ADMISSION' : 'OTHER',
+        title: `Участвовать: ${opportunity.title}`,
+        targetOpportunityId: opportunity.id,
+        priority: 2,
+        isPrimary: false,
+      }),
+    onSuccess: () => {
+      setMessage('Цель добавлена. Переходим к целям…');
+      setTimeout(() => navigate('/goals'), 700);
+    },
+  });
+
+  if (opportunity.isLoading) return <Spinner />;
+  if (opportunity.error) return <div className="text-[var(--color-danger)]">{opportunity.error.message}</div>;
+  const item = opportunity.data!;
+
+  return (
+    <div>
+      <div className="mb-4">
+        <Link to="/catalog" className="text-link">
+          ← Назад в каталог
+        </Link>
+      </div>
+
+      <PageHeader
+        title={item.title}
+        subtitle={`${typeLabels[item.type] ?? item.type} · ${item.category}`}
+        action={<Badge tone="yellow">{item.format === 'ONLINE' ? 'Онлайн' : item.format === 'OFFLINE' ? 'Офлайн' : 'Гибрид'}</Badge>}
+      />
+
+      <div className="grid lg:grid-cols-[1fr_1.8fr] gap-6">
+        <div className="space-y-5">
+          <Card>
+            <h2 className="section-title mb-3">Условия</h2>
+            <dl className="space-y-3 text-sm">
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Организатор</dt>
+                <dd className="font-semibold text-right">{item.organization?.name ?? '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Стоимость</dt>
+                <dd className="font-semibold">{item.cost === 0 ? 'Бесплатно' : `${item.cost} ₽`}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Регистрация до</dt>
+                <dd className="font-semibold">{formatDate(item.registrationDeadline)}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Проведение</dt>
+                <dd className="font-semibold text-right">
+                  {formatDate(item.startDate)}
+                  {item.endDate ? ` — ${formatDate(item.endDate)}` : ''}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Возраст</dt>
+                <dd className="font-semibold">
+                  {item.ageMin ?? '—'}–{item.ageMax ?? '—'}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Образование</dt>
+                <dd className="font-semibold text-right">{item.educationLevel ?? '—'}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="muted">Длительность</dt>
+                <dd className="font-semibold text-right">{item.duration ?? '—'}</dd>
+              </div>
+            </dl>
+          </Card>
+
+          <Card>
+            <Button className="w-full" onClick={() => addGoal.mutate(item)} disabled={addGoal.isPending}>
+              {addGoal.isPending ? 'Добавляем…' : 'Добавить в цели'}
+            </Button>
+            {message ? <div className="text-sm font-semibold mt-3">{message}</div> : null}
+            {addGoal.error ? <ErrorText>{addGoal.error.message}</ErrorText> : null}
+            {item.sourceUrl ? (
+              <a
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block text-center text-sm font-semibold mt-3 text-[var(--color-accent)]"
+              >
+                Официальный источник
+              </a>
+            ) : null}
+            <div className="text-[11px] muted mt-3">
+              Проверяйте условия на официальном сайте организации.
+            </div>
+          </Card>
+        </div>
+
+        <div className="space-y-5">
+          <Card>
+            <h2 className="section-title mb-3">Описание</h2>
+            <p className="text-sm leading-6 text-[#30343a] whitespace-pre-line">{item.description}</p>
+            {item.results ? (
+              <div className="mt-5 rounded-xl bg-white p-4">
+                <div className="text-xs font-bold uppercase tracking-wide text-[var(--color-accent)]">Что даёт</div>
+                <div className="text-sm mt-1">{item.results}</div>
+              </div>
+            ) : null}
+          </Card>
+
+          <Card>
+            <h2 className="section-title mb-4">Требования</h2>
+            <div className="space-y-4">
+              {importanceOrder.map((importance) => {
+                const items = item.requirements.filter((r) => r.importance === importance);
+                if (items.length === 0) return null;
+                return (
+                  <div key={importance}>
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge
+                        className={importance === 'MANDATORY' ? 'badge-mandatory' : ''}
+                      >
+                        {importanceLabels[importance]}
+                      </Badge>
+                      <span className="text-xs muted">{items.length}</span>
+                    </div>
+                    <ul className="space-y-1 text-sm">
+                      {items.map((r) => (
+                        <li key={r.id} className="flex gap-2">
+                          <span className="text-[var(--color-accent)]">•</span>
+                          <span>{r.value}{r.minLevel ? `, уровень ${r.minLevel}+` : ''}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+              {item.requirements.length === 0 ? <div className="text-sm muted">Особые требования не указаны.</div> : null}
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

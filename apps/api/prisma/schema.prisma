@@ -1,0 +1,407 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum OpportunityType {
+  OLYMPIAD
+  CONTEST
+  HACKATHON
+  COURSE
+  PROGRAM
+  INTERNSHIP
+}
+
+enum OpportunityStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum RequirementImportance {
+  MANDATORY
+  DESIRABLE
+  ADVANTAGE
+}
+
+enum RequirementType {
+  AGE_MIN
+  AGE_MAX
+  EDUCATION_LEVEL
+  SKILL
+  EXAM
+  INTEREST
+}
+
+enum GoalType {
+  ADMISSION
+  INTERNSHIP
+  COMPETENCE
+  OTHER
+}
+
+enum TaskStatus {
+  PLANNED
+  IN_PROGRESS
+  DONE
+  SKIPPED
+}
+
+enum SourceType {
+  CSV
+  JSON
+  RSS
+}
+
+enum ImportItemStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(STUDENT)
+  isBlocked    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile                Profile?
+  consents               Consent[]
+  goals                  Goal[]
+  roadmaps               Roadmap[]
+  calendarEvents         CalendarEvent[]
+  reminders              Reminder[]
+  recommendationSnapshots RecommendationSnapshot[]
+  auditLogs              AuditLog[]             @relation("ActorAudit")
+}
+
+model Consent {
+  id              String   @id @default(cuid())
+  userId          String
+  version         String   @default("2026-12-09")
+  guardianConsent Boolean  @default(false)
+  guardianName    String?
+  acceptedAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Profile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  firstName       String
+  lastName        String
+  birthDate       DateTime
+  region          String
+  educationLevel  String?
+  institution     String?
+  specialty       String?
+  course          String?
+  interests       String[] @default([])
+  budget          String?
+  weeklyHours     Int?
+  preferredFormat String?
+  version         Int      @default(1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skills       UserSkill[]
+  exams        ExamResult[]
+  achievements Achievement[]
+  projects     Project[]
+}
+
+model UserSkill {
+  id             String   @id @default(cuid())
+  profileId      String
+  name           String
+  normalizedName String
+  level          Int      @default(1)
+  createdAt      DateTime @default(now())
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, normalizedName])
+}
+
+model ExamResult {
+  id        String @id @default(cuid())
+  profileId String
+  subject   String
+  score     Int
+  maxScore  Int    @default(100)
+  year      Int
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Achievement {
+  id          String  @id @default(cuid())
+  profileId   String
+  title       String
+  type        String
+  year        Int
+  result      String
+  subjectArea String?
+  comment     String?
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  profileId    String
+  title        String
+  description  String?
+  technologies String[] @default([])
+  url          String?
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Organization {
+  id       String @id @default(cuid())
+  name     String
+  type     String @default("UNIVERSITY")
+  website  String?
+  city     String?
+
+  opportunities Opportunity[]
+}
+
+model Opportunity {
+  id                   String            @id @default(cuid())
+  title                String
+  description          String
+  type                 OpportunityType
+  status               OpportunityStatus @default(DRAFT)
+  organizationId       String?
+  category             String
+  subjectArea          String?
+  format               String            @default("ONLINE")
+  cost                 Int               @default(0)
+  region               String?
+  ageMin               Int?
+  ageMax               Int?
+  educationLevel       String?
+  startDate            DateTime?
+  endDate              DateTime?
+  registrationDeadline DateTime?
+  duration             String?
+  results              String?
+  sourceUrl            String?
+  externalId           String?           @unique
+  lastVerifiedAt       DateTime?
+  validUntil           DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  organization Organization?          @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  requirements OpportunityRequirement[]
+  goals        Goal[]
+  tasks        RoadmapTask[]
+
+  @@index([status, type])
+  @@index([registrationDeadline])
+}
+
+model OpportunityRequirement {
+  id            String                 @id @default(cuid())
+  opportunityId String
+  importance    RequirementImportance
+  type          RequirementType
+  value         String
+  skillName     String?
+  minLevel      Int?
+  weight        Float                  @default(1)
+
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@index([opportunityId, importance])
+}
+
+model Goal {
+  id                 String    @id @default(cuid())
+  userId             String
+  type               GoalType
+  title              String
+  targetOpportunityId String?
+  deadline           DateTime?
+  priority           Int       @default(3)
+  isPrimary          Boolean   @default(false)
+  status             String    @default("ACTIVE")
+  version            Int       @default(1)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetOpportunity Opportunity? @relation(fields: [targetOpportunityId], references: [id], onDelete: SetNull)
+  roadmaps          Roadmap[]
+
+  @@index([userId, isPrimary])
+}
+
+model Roadmap {
+  id        String   @id @default(cuid())
+  userId    String
+  goalId    String
+  title     String
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal  Goal          @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  tasks RoadmapTask[]
+
+  @@index([goalId, status])
+}
+
+model RoadmapTask {
+  id            String     @id @default(cuid())
+  roadmapId     String
+  title         String
+  description   String?
+  dueDate       DateTime?
+  status        TaskStatus @default(PLANNED)
+  order         Int        @default(0)
+  opportunityId String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  roadmap         Roadmap          @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  opportunity     Opportunity?     @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  dependencies    TaskDependency[] @relation("TaskDependencyTask")
+  requiredBy      TaskDependency[] @relation("TaskDependencyDependsOn")
+}
+
+model TaskDependency {
+  id             String @id @default(cuid())
+  taskId         String
+  dependsOnTaskId String
+
+  task      RoadmapTask @relation("TaskDependencyTask", fields: [taskId], references: [id], onDelete: Cascade)
+  dependsOn RoadmapTask @relation("TaskDependencyDependsOn", fields: [dependsOnTaskId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, dependsOnTaskId])
+}
+
+model CalendarEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String
+  date       DateTime
+  type       String   @default("CUSTOM")
+  sourceType String?
+  sourceId   String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+model Reminder {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  remindAt  DateTime
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, remindAt])
+}
+
+model Source {
+  id         String    @id @default(cuid())
+  name       String
+  type       SourceType
+  url        String
+  schedule   String    @default("manual")
+  isActive   Boolean   @default(true)
+  lastRunAt  DateTime?
+  lastStatus String?
+  createdAt  DateTime  @default(now())
+
+  importRuns  ImportRun[]
+  stagedItems StagedOpportunity[]
+}
+
+model ImportRun {
+  id             String    @id @default(cuid())
+  sourceId       String
+  status         String    @default("RUNNING")
+  startedAt      DateTime  @default(now())
+  finishedAt     DateTime?
+  itemsFound     Int       @default(0)
+  itemsImported  Int       @default(0)
+  error          String?
+
+  source      Source              @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  stagedItems StagedOpportunity[]
+}
+
+model StagedOpportunity {
+  id          String           @id @default(cuid())
+  sourceId    String
+  importRunId String
+  externalId  String?
+  payload     Json
+  status      ImportItemStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+
+  source    Source    @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  importRun ImportRun @relation(fields: [importRunId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("ActorAudit", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+model RecommendationSnapshot {
+  id             String   @id @default(cuid())
+  userId         String
+  goalId         String?
+  profileVersion Int
+  catalogVersion Int
+  ruleVersion    String
+  payload        Json
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model CatalogState {
+  id      String @id @default("singleton")
+  version Int    @default(1)
+}

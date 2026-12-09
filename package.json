@@ -1,0 +1,24 @@
+{
+  "name": "t-via",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @tvia/contracts && concurrently -n contracts,api,web -c gray,yellow,cyan \"npm run dev -w @tvia/contracts\" \"npm run start:dev -w @tvia/api\" \"npm run dev -w @tvia/web\"",
+    "dev:web": "npm run dev -w @tvia/web",
+    "dev:api": "npm run start:dev -w @tvia/api",
+    "build": "npm run build -w @tvia/contracts && npm run build -w @tvia/api && npm run build -w @tvia/web",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate -w @tvia/api",
+    "db:seed": "npm run prisma:seed -w @tvia/api",
+    "db:reset": "npm run prisma:reset -w @tvia/api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^6.0.3"
+  }
+}
