@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: tvia-db
+    environment:
+      POSTGRES_USER: tvia
+      POSTGRES_PASSWORD: tvia
+      POSTGRES_DB: tvia
+    ports:
+      - "6432:5432"
+    volumes:
+      - tvia_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tvia -d tvia"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  tvia_pg:
