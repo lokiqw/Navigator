@@ -1,0 +1,123 @@
+# Реализация demo-scope T-Via (09.12.2026)
+
+**Назначение:** зафиксировать, что реально реализовано к защите, чем demo отличается от целевой архитектуры и какие шаги остаются после 12.12.2026.
+
+## 1. Запуск
+
+```bash
+docker compose up -d db
+npm install
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
+
+Демо-доступы:
+- студент: `student@tvia.local` / `student12345`;
+- администратор: `admin@tvia.local` / `admin12345`.
+
+## 2. Реализованные модули
+
+| Модуль | Что реализовано |
+|---|---|
+| Auth | Регистрация с 14 лет, согласие для 14–17, вход, JWT, роли, блокировка |
+| Profile | Основные данные, образование, интересы, свободные навыки, экзамены, достижения, проекты, предпочтения, полнота профиля |
+| Catalog | 20+ демо-возможностей, поиск, фильтры, карточка, организации, требования трёх уровней |
+| Recommendation | Детерминированный движок, обязательные/желательные/преимущества, объяснения, `INSUFFICIENT_DATA`, ранжирование |
+| Planning | До трёх целей, основная цель, генерация и пересборка траектории, статусы задач, прогресс |
+| Calendar | Месячная сетка, дедлайны, задачи, in-app напоминания, пользовательские события |
+| Admin | Пользователи, блокировка, просмотр профиля с аудитом, каталог, публикация/архив, статистика, аудит |
+| Ingestion | CSV/JSON/RSS, источники, ручной запуск, staging, дедупликация, одобрение/отклонение |
+| Audit | `ADMIN_VIEW_PROFILE`, `ADMIN_BLOCK_USER`, `ADMIN_RUN_IMPORT`, `ADMIN_APPROVE_IMPORT`, `ADMIN_REJECT_IMPORT` |
+
+## 3. Основные API-эндпоинты
+
+### Auth
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/auth/me`
+
+### Profile
+- `GET /api/v1/me/profile`
+- `PATCH /api/v1/me/profile`
+- `POST /api/v1/me/profile/skills`
+- `DELETE /api/v1/me/profile/skills/:id`
+- `POST /api/v1/me/profile/exams`
+- `DELETE /api/v1/me/profile/exams/:id`
+- `POST /api/v1/me/profile/achievements`
+- `DELETE /api/v1/me/profile/achievements/:id`
+- `POST /api/v1/me/profile/projects`
+- `DELETE /api/v1/me/profile/projects/:id`
+
+### Catalog
+- `GET /api/v1/opportunities`
+- `GET /api/v1/opportunities/:id`
+- `GET /api/v1/opportunities/organizations`
+
+### Recommendations
+- `GET /api/v1/me/recommendations`
+
+### Goals / Roadmap
+- `GET /api/v1/me/goals`
+- `POST /api/v1/me/goals`
+- `PATCH /api/v1/me/goals/:id`
+- `DELETE /api/v1/me/goals/:id`
+- `POST /api/v1/me/goals/:id/roadmap`
+- `GET /api/v1/me/roadmaps/:id`
+- `PATCH /api/v1/me/roadmaps/:id/tasks/:taskId`
+- `GET /api/v1/me/dashboard`
+
+### Calendar
+- `GET /api/v1/me/calendar`
+- `POST /api/v1/me/calendar/events`
+- `DELETE /api/v1/me/calendar/events/:id`
+- `POST /api/v1/me/calendar/reminders/:id/read`
+
+### Admin
+- `GET /api/v1/admin/users`
+- `GET /api/v1/admin/users/:id/profile`
+- `POST /api/v1/admin/users/:id/block`
+- `POST /api/v1/admin/users/:id/unblock`
+- `GET /api/v1/admin/audit`
+- `GET /api/v1/admin/stats`
+- `GET /api/v1/admin/opportunities`
+- `POST /api/v1/admin/opportunities`
+- `PATCH /api/v1/admin/opportunities/:id`
+- `POST /api/v1/admin/opportunities/:id/publish`
+- `POST /api/v1/admin/opportunities/:id/archive`
+- `GET /api/v1/admin/sources`
+- `POST /api/v1/admin/sources`
+- `POST /api/v1/admin/sources/:id/run`
+- `GET /api/v1/admin/imports`
+- `GET /api/v1/admin/staged`
+- `POST /api/v1/admin/staged/:id/approve`
+- `POST /api/v1/admin/staged/:id/reject`
+
+## 4. Отличия от целевой архитектуры
+
+| Область | Целевая версия | Demo |
+|---|---|---|
+| Email | Подтверждение и сброс пароля | Нет; email — логин, сброс через администратора |
+| JWT | Access 15 мин + refresh httpOnly | Один access-токен 12 ч в localStorage |
+| Рекомендации | Снимки, версии правил, кэш | Расчёт на запросе |
+| Поиск | PostgreSQL FTS | `contains` |
+| Ingestion | Коннекторы и расписания | CSV/JSON/RSS + ручной запуск |
+| Календарь | Полный календарь и напоминания | Месячная сетка + in-app |
+| Админ | RBAC и аудит | Реализовано, но без MFA |
+| БД | PostgreSQL + Prisma | PostgreSQL + Prisma |
+| API docs | OpenAPI 3.1 | Нет Swagger |
+| Деплой | Docker Compose (web/api/db) | Docker Compose только для БД, приложения через `npm run dev` |
+| Файлы | Запрещены | Запрещены |
+
+## 5. Что дальше
+
+1. Перевести auth на refresh-токен в httpOnly cookie и CSRF.
+2. Добавить OpenAPI/Swagger и контрактные тесты.
+3. Добавить PostgreSQL FTS и индексы под фильтры.
+4. Добавить снимки рекомендаций и версионирование правил.
+5. Добавить email-провайдера для подтверждения и сброса пароля.
+6. Подготовить Dockerfile для API/Web и production-подобный Compose.
+7. Закрыть юридические вопросы: оператор ПДн, согласия, политика, хостинг в РФ.
+8. Добавить MFA для администратора перед пилотом с реальными данными.

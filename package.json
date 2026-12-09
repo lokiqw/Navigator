@@ -18,6 +18,7 @@
     "db:reset": "npm run prisma:reset -w @tvia/api"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "typescript": "^6.0.3"
   }
 }

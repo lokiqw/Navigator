@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { OpportunityType, SourceType } from '@prisma/client';
 import { readFile } from 'fs/promises';
 import path from 'path';
@@ -11,11 +11,23 @@ import { SourceInput } from '@tvia/contracts';
 const TYPES = new Set(['OLYMPIAD', 'CONTEST', 'HACKATHON', 'COURSE', 'PROGRAM', 'INTERNSHIP']);
 
 @Injectable()
-export class IngestionService {
+export class IngestionService implements OnModuleInit, OnModuleDestroy {
+  private timer?: NodeJS.Timeout;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
   ) {}
+
+  onModuleInit() {
+    this.timer = setInterval(() => {
+      void this.runScheduled();
+    }, 60 * 60 * 1000);
+  }
+
+  onModuleDestroy() {
+    if (this.timer) clearInterval(this.timer);
+  }
 
   listSources() {
     return this.prisma.source.findMany({
@@ -36,7 +48,7 @@ export class IngestionService {
     });
   }
 
-  async run(actorId: string, sourceId: string, ip?: string) {
+  async run(actorId: string | null, sourceId: string, ip?: string) {
     const source = await this.prisma.source.findUnique({ where: { id: sourceId } });
     if (!source) throw new NotFoundException('Источник не найден');
 
@@ -93,6 +105,22 @@ export class IngestionService {
       take: 50,
       include: { source: { select: { id: true, name: true, type: true } } },
     });
+  }
+
+  private async runScheduled() {
+    const sources = await this.prisma.source.findMany({
+      where: { isActive: true, schedule: { in: ['hourly', 'daily'] } },
+    });
+    for (const source of sources) {
+      const interval = source.schedule === 'hourly' ? 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+      const due = !source.lastRunAt || Date.now() - source.lastRunAt.getTime() >= interval;
+      if (!due) continue;
+      try {
+        await this.run(null, source.id);
+      } catch {
+        // ошибка фиксируется в ImportRun и lastStatus; планировщик продолжает работу
+      }
+    }
   }
 
   listStaged(status = 'PENDING') {
@@ -191,7 +219,7 @@ export class IngestionService {
     if (url.startsWith('sample://')) {
       const name = url.replace('sample://', '');
       const file = name.endsWith('.csv') ? name : `${name}.csv`;
-      return readFile(path.join(process.cwd(), 'samples', file), 'utf8');
+      return readFile(path.join(__dirname, '..', '..', 'samples', file), 'utf8');
     }
     if (url.startsWith('http://') || url.startsWith('https://')) {
       const response = await fetch(url);

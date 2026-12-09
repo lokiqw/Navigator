@@ -141,7 +141,10 @@ export class PlanningService {
       gaps.push(...evaluation.gaps);
     }
 
-    await this.prisma.roadmap.deleteMany({ where: { goalId, userId, status: 'ACTIVE' } });
+    await this.prisma.roadmap.updateMany({
+      where: { userId, status: 'ACTIVE' },
+      data: { status: 'ARCHIVED' },
+    });
 
     const deadline = goal.deadline ? new Date(goal.deadline) : new Date(Date.now() + 90 * 86_400_000);
     const due = (offsetDays: number) => new Date(Math.min(deadline.getTime() - 7 * 86_400_000, Date.now() + offsetDays * 86_400_000));

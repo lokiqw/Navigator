@@ -1,32 +1,126 @@
-# React + TypeScript + Vite
+# T-Via — навигатор образовательных и карьерных возможностей
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Демонстрационная версия продукта: профиль пользователя, каталог возможностей, объяснимые рекомендации, цели, индивидуальная траектория, календарь и администрирование.
 
-Currently, two official plugins are available:
+**Стек:** React + Vite + TypeScript + Tailwind CSS; NestJS + Prisma + PostgreSQL; Zod; npm workspaces; Docker Compose для базы.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Это demo-scope к защите. Часть целевой архитектуры упрощена: нет email-интеграции, MFA, внешнего мониторинга и production-развёртывания. Подробности — в `docs/00-approved-scope-2026-12-09.md`.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Быстрый запуск
 
-## Expanding the Oxlint configuration
+Требования: Node.js 24+, npm 11+, Docker Desktop.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+```bash
+# 1. Переменные окружения (если файла ещё нет)
+copy apps/api/.env.example apps/api/.env
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# 2. База данных
+docker compose up -d db
+
+# 3. Зависимости
+npm install
+
+# 4. Схема и демо-данные
+npm run db:migrate
+npm run db:seed
+
+# 5. Запуск frontend + backend
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Откройте:
+
+- Web: http://localhost:5173
+- API: http://localhost:3000/api/v1
+- Health: http://localhost:3000/api/v1/health
+
+### Демо-доступы
+
+| Роль | Email | Пароль |
+|---|---|---|
+| Студент | `student@tvia.local` | `student12345` |
+| Администратор | `admin@tvia.local` | `admin12345` |
+
+---
+
+## Что реализовано
+
+- **Аутентификация:** регистрация с 14 лет, согласие законного представителя для 14–17, вход, JWT, роли Student/Admin.
+- **Профиль:** основные данные, образование, интересы, свободные навыки, экзамены, достижения (self-declared), проекты, предпочтения.
+- **Каталог:** 20+ демо-возможностей, поиск, фильтры, карточка, требования трёх уровней.
+- **Рекомендации:** детерминированные правила, обязательные требования отдельно, объяснения, обработка недостающих данных.
+- **Цели:** до трёх целей, основная цель, генерация и пересборка траектории.
+- **Траектория:** задачи, сроки, статусы, прогресс.
+- **Календарь:** месячная сетка, дедлайны, задачи, in-app напоминания.
+- **Админка:** пользователи, блокировка, просмотр профиля с аудитом, каталог, публикация/архив, источники, импорт, очередь одобрения, журнал аудита.
+- **Ingestion:** CSV/JSON/RSS, ручной запуск, staging, дедупликация, одобрение в каталог.
+- **Дизайн:** палитра T-Bank (`#FFDD2D`, `#FFFFFF`, `#000000`), responsive, базовый WCAG.
+
+---
+
+## Демо-сценарий
+
+1. Войти как студент.
+2. Открыть профиль, добавить свободный навык.
+3. Перейти в каталог, найти возможность, открыть карточку.
+4. Посмотреть рекомендации: объяснение, обязательные пробелы, балл.
+5. Создать цель или открыть существующую, построить/пересобрать траекторию.
+6. Отметить задачу выполненной, проверить прогресс и календарь.
+7. Войти как администратор.
+8. Открыть профиль студента — в аудите появится `ADMIN_VIEW_PROFILE`.
+9. В «Источниках» запустить импорт `sample://opportunities`, одобрить запись.
+10. Убедиться, что новая возможность появилась в каталоге.
+
+---
+
+## Структура проекта
+
+```
+apps/
+  api/          NestJS API, Prisma, seed, пример CSV
+  web/          React SPA, страницы, компоненты, стили
+packages/
+  contracts/    Zod-схемы и общие типы (CJS + ESM)
+docs/           требования, архитектура, решения, demo-scope
+docker-compose.yml
+```
+
+---
+
+## Полезные команды
+
+```bash
+npm run dev            # contracts watch + API + Web
+npm run dev:api        # только API
+npm run dev:web        # только Web
+npm run build          # сборка contracts, API, Web
+npm run db:up          # PostgreSQL в Docker
+npm run db:migrate     # prisma migrate dev
+npm run db:seed        # демо-данные (перезаписывает данные)
+npm run db:reset       # сброс схемы и данных
+```
+
+---
+
+## Ограничения demo-scope
+
+- Нет отправки email: email — логин, подтверждение не требуется; сброс пароля — через администратора.
+- Нет MFA.
+- JWT хранится в `localStorage` для простоты демонстрации; в production — httpOnly cookie + refresh.
+- Рекомендации считаются на запросе; снимки и версии правил — следующий шаг.
+- Поиск использует `contains`, а не PostgreSQL FTS.
+- OpenAPI/Swagger не сгенерирован.
+- API и Web запускаются через `npm run dev`; Docker Compose поднимает только PostgreSQL.
+- Внешний веб-скрапинг не реализован: только CSV/JSON/RSS и `sample://`.
+
+---
+
+## Troubleshooting
+
+- **Порт 6432 занят:** измените порт в `docker-compose.yml` и `apps/api/.env`.
+- **Docker не запущен:** откройте Docker Desktop и повторите `docker compose up -d db`.
+- **База пустая:** выполните `npm run db:migrate && npm run db:seed`.
+- **Frontend не видит API:** проверьте, что API работает на `http://localhost:3000`, и что Vite proxy `/api` настроен.
+- **Ошибка Prisma:** `npm run prisma:generate -w @tvia/api`.
