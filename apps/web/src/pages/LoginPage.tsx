@@ -7,8 +7,8 @@ import { PublicHeader } from '../components/PublicHeader';
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('student@tvia.local');
-  const [password, setPassword] = useState('student12345');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -76,7 +76,8 @@ export default function LoginPage() {
 
           <div className="auth-demo">
             <div className="font-semibold mb-2">Демо-доступы</div>
-            <div className="muted">Студент: student@tvia.local / student12345</div>
+            <div className="muted">Школьник: student@tvia.local / student12345</div>
+            <div className="muted">Партнёр: partner@tvia.local / partner12345</div>
             <div className="muted">Администратор: admin@tvia.local / admin12345</div>
           </div>
         </div>
