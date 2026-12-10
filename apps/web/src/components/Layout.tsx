@@ -20,7 +20,13 @@ export function Layout() {
         { to: '/catalog', label: 'Каталог' },
         { to: '/calendar', label: 'Календарь' },
       ]
-    : navItems;
+    : user?.role === 'PARTNER'
+      ? [
+          { to: '/partner', label: 'Партнёр' },
+          { to: '/catalog', label: 'Каталог' },
+          { to: '/calendar', label: 'Календарь' },
+        ]
+      : navItems;
 
   function handleLogout() {
     logout();

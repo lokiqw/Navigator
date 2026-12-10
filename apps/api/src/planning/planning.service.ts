@@ -94,6 +94,7 @@ export class PlanningService {
       include: { skills: true, exams: true },
     });
     if (!profile) throw new NotFoundException('Профиль не найден');
+    if (!profile.birthDate) throw new BadRequestException('Укажите дату рождения в профиле');
 
     const gaps: string[] = [];
     if (goal.targetOpportunity) {
@@ -229,6 +230,15 @@ export class PlanningService {
         dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
       },
     });
+  }
+
+  async deleteTask(userId: string, roadmapId: string, taskId: string) {
+    const roadmap = await this.prisma.roadmap.findFirst({ where: { id: roadmapId, userId } });
+    if (!roadmap) throw new NotFoundException('Траектория не найдена');
+    const task = await this.prisma.roadmapTask.findFirst({ where: { id: taskId, roadmapId } });
+    if (!task) throw new NotFoundException('Задача не найдена');
+    await this.prisma.roadmapTask.delete({ where: { id: taskId } });
+    return { ok: true };
   }
 
   async dashboard(userId: string) {

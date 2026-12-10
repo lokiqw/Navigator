@@ -1,4 +1,4 @@
 title,description,type,category,subjectArea,format,cost,ageMin,ageMax,educationLevel,registrationDeadline,organizationName,sourceUrl,externalId
-Олимпиада «Квант»,Олимпиада по математике и физике для школьников 8–11 классов,OLYMPIAD,Олимпиады,Математика,ONLINE,0,14,18,9-11 класс,2027-01-15,Центр олимпиадной подготовки «Эрудит»,https://example.com/quant,quant-2027
-Курс «Python Start»,Бесплатный курс по основам Python и алгоритмам,COURSE,Курсы,Программирование,ONLINE,0,14,,9-11 класс,2027-02-01,Образовательная платформа «Вектор»,https://example.com/python-start,python-start-2027
-Хакатон «Городские технологии»,Командный хакатон по цифровым сервисам для города,HACKATHON,Хакатоны,Городские технологии,HYBRID,0,16,22,10-11 класс и СПО,2027-01-20,Университет цифровых технологий,https://example.com/urban-hack,urban-hack-2027
+Всероссийская олимпиада школьников,Главная школьная олимпиада России по 24 предметам. Этапы и регистрация на официальном портале,OLYMPIAD,Образование,Математика,OFFLINE,0,12,18,5-11 класс,,Всероссийская олимпиада школьников,https://vos.olimpiada.ru/,vosh-2027
+Курс «Поколение Python»,Бесплатный курс по основам Python с автоматической проверкой задач,COURSE,Образование,Программирование,ONLINE,0,14,,9-11 класс,,Stepik,https://stepik.org/course/58852/promo,stepik-python-58852
+Стажировка в Яндексе,Стажировки в продуктовых и инфраструктурных командах Яндекса,INTERNSHIP,Стажировки,Программирование,HYBRID,0,18,,Вуз,,Яндекс,https://yandex.ru/jobs/services/b2btech/internship,yandex-internship

@@ -54,6 +54,15 @@ export class PlanningController {
     return this.planning.updateTask(user.id, id, taskId, input);
   }
 
+  @Delete('roadmaps/:id/tasks/:taskId')
+  deleteTask(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+    @Param('taskId') taskId: string,
+  ) {
+    return this.planning.deleteTask(user.id, id, taskId);
+  }
+
   @Get('dashboard')
   dashboard(@CurrentUser() user: AuthUser) {
     return this.planning.dashboard(user.id);

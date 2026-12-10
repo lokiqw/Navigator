@@ -25,6 +25,8 @@ interface Achievement {
   year: number;
   result: string;
   subjectArea?: string | null;
+  source?: string;
+  opportunity?: { id: string; title: string; type: string } | null;
 }
 
 interface Project {
@@ -38,7 +40,7 @@ interface Project {
 interface Profile {
   firstName: string;
   lastName: string;
-  birthDate: string;
+  birthDate: string | null;
   region: string;
   educationLevel?: string | null;
   institution?: string | null;
@@ -345,12 +347,19 @@ export default function ProfilePage() {
                       {item.type}, {item.year} · {item.result}
                       {item.subjectArea ? ` · ${item.subjectArea}` : ''}
                     </div>
+                    {item.opportunity ? (
+                      <div className="text-xs muted mt-1">{item.opportunity.title}</div>
+                    ) : null}
                   </div>
                   <button className="text-xs text-[var(--color-danger)]" onClick={() => removeAchievement.mutate(item.id)}>
                     Удалить
                   </button>
                 </div>
-                <div className="text-[11px] muted mt-1">Заявлено пользователем, без документального подтверждения</div>
+                <div className="text-[11px] muted mt-1">
+                  {item.source === 'PLATFORM_ACTION'
+                    ? 'Добавлено по действию на платформе, не является документом'
+                    : 'Заявлено пользователем, без документального подтверждения'}
+                </div>
               </div>
             ))}
             {data.achievements.length === 0 ? <div className="text-sm muted">Добавьте олимпиады, конкурсы и другие достижения.</div> : null}

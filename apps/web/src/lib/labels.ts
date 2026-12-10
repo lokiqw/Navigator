@@ -1,3 +1,10 @@
+export const roleLabels: Record<string, string> = {
+  ADMIN: 'Администратор',
+  SCHOOLCHILD: 'Школьник',
+  STUDENT: 'Студент',
+  PARTNER: 'Партнёр',
+};
+
 export const typeLabels: Record<string, string> = {
   OLYMPIAD: 'Олимпиада',
   CONTEST: 'Конкурс',
@@ -12,6 +19,12 @@ export const statusLabels: Record<string, string> = {
   CONDITIONAL: 'Нужно выполнить условия',
   INSUFFICIENT_DATA: 'Недостаточно данных',
   INELIGIBLE: 'Не подходит',
+};
+
+export const opportunityStatusLabels: Record<string, string> = {
+  DRAFT: 'Черновик',
+  PUBLISHED: 'Опубликовано',
+  ARCHIVED: 'В архиве',
 };
 
 export const importanceLabels: Record<string, string> = {

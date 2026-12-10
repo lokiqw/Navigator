@@ -13,34 +13,39 @@ interface Opportunity {
   category: string;
   subjectArea?: string | null;
   format: string;
+  funding?: string | null;
   cost: number;
   region?: string | null;
+  educationLevel?: string | null;
   registrationDeadline?: string | null;
   organization?: { id: string; name: string } | null;
   _count?: { requirements: number };
 }
 
-function typeBadgeClass(type: string) {
-  if (type === 'HACKATHON' || type === 'PROGRAM') return 'badge-type-purple';
-  if (type === 'OLYMPIAD' || type === 'COURSE') return 'badge-type-yellow';
-  if (type === 'INTERNSHIP') return 'badge-type-dark';
-  return '';
-}
+const fundingLabels: Record<string, string> = {
+  FREE: 'Бесплатно',
+  PAID: 'Платно',
+  BOTH: 'Бюджет и платно',
+};
 
 export default function CatalogPage() {
+  const [group, setGroup] = useState('education');
   const [q, setQ] = useState('');
   const [type, setType] = useState('');
   const [format, setFormat] = useState('');
+  const [funding, setFunding] = useState('');
   const [sort, setSort] = useState('deadline');
 
   const params = new URLSearchParams();
   if (q) params.set('q', q);
-  if (type) params.set('type', type);
+  if (type && group === 'education') params.set('type', type);
   if (format) params.set('format', format);
+  if (funding && group === 'education') params.set('funding', funding);
   if (sort) params.set('sort', sort);
+  params.set('group', group);
 
   const opportunities = useQuery({
-    queryKey: ['catalog', q, type, format, sort],
+    queryKey: ['catalog', group, q, type, format, funding, sort],
     queryFn: () => api.get<{ items: Opportunity[]; total: number }>(`/opportunities?${params.toString()}`),
   });
 
@@ -48,32 +53,67 @@ export default function CatalogPage() {
     <div>
       <PageHeader
         title="Каталог возможностей"
-        subtitle="Олимпиады, курсы, программы, хакатоны и стажировки."
+        subtitle="Образование и стажировки: олимпиады, курсы, программы, хакатоны и реальные предложения."
       />
+
+      <div className="flex flex-wrap gap-2 mb-4">
+        <button
+          onClick={() => {
+            setGroup('education');
+            setType('');
+          }}
+          className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
+            group === 'education' ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
+          }`}
+        >
+          Образование
+        </button>
+        <button
+          onClick={() => {
+            setGroup('internship');
+            setType('');
+            setFunding('');
+          }}
+          className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
+            group === 'internship' ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
+          }`}
+        >
+          Стажировки
+        </button>
+      </div>
 
       <Card className="mb-5">
         <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-3">
           <input
             className="input md:col-span-2"
-            placeholder="Поиск: олимпиада, Python, вуз…"
+            placeholder={group === 'education' ? 'Поиск: олимпиада, Python, вуз…' : 'Поиск: стажировка, аналитика, Python…'}
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
-          <select className="select" value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="">Все типы</option>
-            <option value="OLYMPIAD">Олимпиады</option>
-            <option value="CONTEST">Конкурсы</option>
-            <option value="HACKATHON">Хакатоны</option>
-            <option value="COURSE">Курсы</option>
-            <option value="PROGRAM">Программы</option>
-            <option value="INTERNSHIP">Стажировки</option>
-          </select>
+          {group === 'education' ? (
+            <select className="select" value={type} onChange={(e) => setType(e.target.value)}>
+              <option value="">Все типы</option>
+              <option value="OLYMPIAD">Олимпиады</option>
+              <option value="CONTEST">Конкурсы</option>
+              <option value="HACKATHON">Хакатоны</option>
+              <option value="COURSE">Курсы</option>
+              <option value="PROGRAM">Программы</option>
+            </select>
+          ) : null}
           <select className="select" value={format} onChange={(e) => setFormat(e.target.value)}>
             <option value="">Формат</option>
             <option value="ONLINE">Онлайн</option>
             <option value="OFFLINE">Офлайн</option>
             <option value="HYBRID">Гибрид</option>
           </select>
+          {group === 'education' ? (
+            <select className="select" value={funding} onChange={(e) => setFunding(e.target.value)}>
+              <option value="">Основа обучения</option>
+              <option value="FREE">Бесплатно</option>
+              <option value="PAID">Платно</option>
+              <option value="BOTH">Бюджет и платно</option>
+            </select>
+          ) : null}
           <select className="select" value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="deadline">По дедлайну</option>
             <option value="title">По названию</option>
@@ -89,17 +129,24 @@ export default function CatalogPage() {
         {(opportunities.data?.items ?? []).map((item) => (
           <Link key={item.id} to={`/catalog/${item.id}`} className="card p-5 hover:shadow-md transition-shadow flex flex-col">
             <div className="flex items-start justify-between gap-3">
-              <Badge className={typeBadgeClass(item.type)}>{typeLabels[item.type] ?? item.type}</Badge>
-              <Badge className={item.cost === 0 ? 'badge-free' : 'badge-paid'}>
-                {item.cost === 0 ? 'Бесплатно' : `${item.cost} ₽`}
-              </Badge>
+              <Badge tone="yellow">{typeLabels[item.type] ?? item.type}</Badge>
+              {item.funding ? (
+                <Badge tone={item.funding === 'FREE' ? 'green' : item.funding === 'BOTH' ? 'yellow' : 'orange'}>
+                  {fundingLabels[item.funding] ?? item.funding}
+                </Badge>
+              ) : item.type === 'INTERNSHIP' ? null : item.cost === 0 ? (
+                <Badge tone="green">Бесплатно</Badge>
+              ) : (
+                <Badge>{item.cost} ₽</Badge>
+              )}
             </div>
             <h2 className="text-lg font-extrabold mt-3 leading-tight">{item.title}</h2>
             <div className="text-sm muted mt-1">{item.organization?.name ?? 'Организатор не указан'}</div>
-            <p className="text-sm text-[var(--color-text)] mt-3 line-clamp-3 flex-1">{item.description}</p>
+            <p className="text-sm muted mt-3 line-clamp-3 flex-1">{item.description}</p>
             <div className="flex flex-wrap gap-2 mt-4 text-xs muted">
               <span>{item.format === 'ONLINE' ? 'Онлайн' : item.format === 'OFFLINE' ? 'Офлайн' : 'Гибрид'}</span>
               {item.subjectArea ? <span>· {item.subjectArea}</span> : null}
+              {item.educationLevel ? <span>· {item.educationLevel}</span> : null}
               {item.registrationDeadline ? <span>· до {formatDate(item.registrationDeadline)}</span> : null}
             </div>
           </Link>

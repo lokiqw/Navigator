@@ -15,6 +15,7 @@ import GoalsPage from './pages/GoalsPage';
 import GoalDetailPage from './pages/GoalDetailPage';
 import CalendarPage from './pages/CalendarPage';
 import AdminPage from './pages/AdminPage';
+import PartnerPage from './pages/PartnerPage';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -32,6 +33,12 @@ function RequireAuth({ children }: { children: ReactNode }) {
 function RequireAdmin({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   if (user?.role !== 'ADMIN') return <Navigate to="/dashboard" replace />;
+  return <>{children}</>;
+}
+
+function RequirePartner({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  if (user?.role !== 'PARTNER') return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 }
 
@@ -65,6 +72,14 @@ export default function App() {
             <RequireAdmin>
               <AdminPage />
             </RequireAdmin>
+          }
+        />
+        <Route
+          path="/partner"
+          element={
+            <RequirePartner>
+              <PartnerPage />
+            </RequirePartner>
           }
         />
       </Route>

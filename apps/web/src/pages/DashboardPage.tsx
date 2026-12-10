@@ -48,10 +48,11 @@ export default function DashboardPage() {
   const recommendations = useQuery({
     queryKey: ['recommendations'],
     queryFn: () => api.get<{ items: RecommendationItem[] }>('/me/recommendations'),
-    enabled: user?.role === 'STUDENT',
+    enabled: user?.role === 'STUDENT' || user?.role === 'SCHOOLCHILD',
   });
 
   if (user?.role === 'ADMIN') return <Navigate to="/admin" replace />;
+  if (user?.role === 'PARTNER') return <Navigate to="/partner" replace />;
 
   if (dashboard.isLoading) return <Spinner />;
   if (dashboard.error) return <div className="text-[var(--color-danger)]">{dashboard.error.message}</div>;

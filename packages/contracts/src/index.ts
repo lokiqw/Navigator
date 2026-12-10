@@ -1,7 +1,10 @@
 import { z } from 'zod';
 
-export const RoleSchema = z.enum(['STUDENT', 'ADMIN']);
+export const RoleSchema = z.enum(['SCHOOLCHILD', 'STUDENT', 'PARTNER', 'ADMIN']);
 export type Role = z.infer<typeof RoleSchema>;
+
+export const FundingTypeSchema = z.enum(['FREE', 'PAID', 'BOTH']);
+export type FundingType = z.infer<typeof FundingTypeSchema>;
 
 export const OpportunityTypeSchema = z.enum([
   'OLYMPIAD',
@@ -43,8 +46,11 @@ export const RegisterSchema = z.object({
   password: z.string().min(8, 'Минимум 8 символов'),
   firstName: z.string().min(1, 'Укажите имя'),
   lastName: z.string().min(1, 'Укажите фамилию'),
-  birthDate: z.string().min(10, 'Укажите дату рождения'),
+  birthDate: z.string().optional(),
   region: z.string().min(1, 'Укажите регион'),
+  role: z.enum(['SCHOOLCHILD', 'STUDENT', 'PARTNER']),
+  organizationName: z.string().optional(),
+  organizationType: z.enum(['UNIVERSITY', 'COLLEGE', 'COMPANY', 'PLATFORM']).optional(),
   guardianConsent: z.boolean().optional(),
   guardianName: z.string().optional(),
 });
@@ -129,6 +135,7 @@ export const OpportunityInputSchema = z.object({
   category: z.string().min(1),
   subjectArea: z.string().optional(),
   format: z.string().default('ONLINE'),
+  funding: FundingTypeSchema.optional(),
   cost: z.number().int().min(0).default(0),
   region: z.string().optional(),
   ageMin: z.number().int().min(0).optional(),
@@ -139,7 +146,11 @@ export const OpportunityInputSchema = z.object({
   registrationDeadline: z.string().optional(),
   duration: z.string().optional(),
   results: z.string().optional(),
-  sourceUrl: z.string().optional(),
+  sourceUrl: z
+    .string()
+    .url()
+    .refine((value) => /^https?:\/\//i.test(value), 'Ссылка должна начинаться с http:// или https://')
+    .optional(),
   lastVerifiedAt: z.string().optional(),
   validUntil: z.string().optional(),
   status: OpportunityStatusSchema.default('DRAFT'),
@@ -174,10 +185,17 @@ export const CalendarEventInputSchema = z.object({
 });
 export type CalendarEventInput = z.infer<typeof CalendarEventInputSchema>;
 
+export const AchievementFromOpportunitySchema = z.object({
+  opportunityId: z.string().min(1),
+  outcome: z.enum(['COMPLETED', 'ADMITTED']),
+});
+export type AchievementFromOpportunityInput = z.infer<typeof AchievementFromOpportunitySchema>;
+
 export interface AuthUser {
   id: string;
   email: string;
   role: Role;
+  organizationId?: string | null;
   firstName?: string;
 }
 

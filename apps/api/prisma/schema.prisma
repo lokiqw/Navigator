@@ -8,8 +8,16 @@ datasource db {
 }
 
 enum Role {
+  SCHOOLCHILD
   STUDENT
+  PARTNER
   ADMIN
+}
+
+enum FundingType {
+  FREE
+  PAID
+  BOTH
 }
 
 enum OpportunityType {
@@ -74,9 +82,11 @@ model User {
   passwordHash String
   role         Role     @default(STUDENT)
   isBlocked    Boolean  @default(false)
+  organizationId String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  organization           Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   profile                Profile?
   consents               Consent[]
   goals                  Goal[]
@@ -103,7 +113,7 @@ model Profile {
   userId          String   @unique
   firstName       String
   lastName        String
-  birthDate       DateTime
+  birthDate       DateTime?
   region          String
   educationLevel  String?
   institution     String?
@@ -157,8 +167,13 @@ model Achievement {
   result      String
   subjectArea String?
   comment     String?
+  source      String  @default("USER")
+  opportunityId String?
 
-  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profile     Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  opportunity Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@unique([profileId, opportunityId, type])
 }
 
 model Project {
@@ -179,6 +194,7 @@ model Organization {
   website  String?
   city     String?
 
+  users        User[]
   opportunities Opportunity[]
 }
 
@@ -188,6 +204,7 @@ model Opportunity {
   description          String
   type                 OpportunityType
   status               OpportunityStatus @default(DRAFT)
+  funding              FundingType?
   organizationId       String?
   category             String
   subjectArea          String?
@@ -213,9 +230,11 @@ model Opportunity {
   requirements OpportunityRequirement[]
   goals        Goal[]
   tasks        RoadmapTask[]
+  achievements Achievement[]
 
   @@index([status, type])
   @@index([registrationDeadline])
+  @@index([funding])
 }
 
 model OpportunityRequirement {
