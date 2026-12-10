@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "source": "vuzopedia.ru",
+    "saved_at": "2026-12-10T09:31:14Z",
+    "count": 1
+  },
+  "universities": [
+    {
+      "id": "108",
+      "url": "https://vuzopedia.ru/vuz/108",
+      "name": "Московский государственный институт культуры",
+      "short_name": "МГИК",
+      "city": "",
+      "type": "",
+      "website": "",
+      "logo": "https://i.vuzopedia.ru/storage/app/uploads/public/5c3/ce6/69e/5c3ce669e566f119786978.jpg",
+      "directions": [
+        "https://vuzopedia.ru/vuz/108/napr/101",
+        "https://vuzopedia.ru/vuz/108/napr/103",
+        "https://vuzopedia.ru/vuz/108/napr/110",
+        "https://vuzopedia.ru/vuz/108/napr/121",
+        "https://vuzopedia.ru/vuz/108/napr/144",
+        "https://vuzopedia.ru/vuz/108/napr/158",
+        "https://vuzopedia.ru/vuz/108/napr/163",
+        "https://vuzopedia.ru/vuz/108/napr/17",
+        "https://vuzopedia.ru/vuz/108/napr/175",
+        "https://vuzopedia.ru/vuz/108/napr/188",
+        "https://vuzopedia.ru/vuz/108/napr/202",
+        "https://vuzopedia.ru/vuz/108/napr/206",
+        "https://vuzopedia.ru/vuz/108/napr/22",
+        "https://vuzopedia.ru/vuz/108/napr/224",
+        "https://vuzopedia.ru/vuz/108/napr/234",
+        "https://vuzopedia.ru/vuz/108/napr/235",
+        "https://vuzopedia.ru/vuz/108/napr/27",
+        "https://vuzopedia.ru/vuz/108/napr/28",
+        "https://vuzopedia.ru/vuz/108/napr/287",
+        "https://vuzopedia.ru/vuz/108/napr/29",
+        "https://vuzopedia.ru/vuz/108/napr/291",
+        "https://vuzopedia.ru/vuz/108/napr/298",
+        "https://vuzopedia.ru/vuz/108/napr/308",
+        "https://vuzopedia.ru/vuz/108/napr/310",
+        "https://vuzopedia.ru/vuz/108/napr/311",
+        "https://vuzopedia.ru/vuz/108/napr/32",
+        "https://vuzopedia.ru/vuz/108/napr/327",
+        "https://vuzopedia.ru/vuz/108/napr/33",
+        "https://vuzopedia.ru/vuz/108/napr/332",
+        "https://vuzopedia.ru/vuz/108/napr/341",
+        "https://vuzopedia.ru/vuz/108/napr/346",
+        "https://vuzopedia.ru/vuz/108/napr/351",
+        "https://vuzopedia.ru/vuz/108/napr/353",
+        "https://vuzopedia.ru/vuz/108/napr/360",
+        "https://vuzopedia.ru/vuz/108/napr/369",
+        "https://vuzopedia.ru/vuz/108/napr/383",
+        "https://vuzopedia.ru/vuz/108/napr/392",
+        "https://vuzopedia.ru/vuz/108/napr/41",
+        "https://vuzopedia.ru/vuz/108/napr/415",
+        "https://vuzopedia.ru/vuz/108/napr/44",
+        "https://vuzopedia.ru/vuz/108/napr/440",
+        "https://vuzopedia.ru/vuz/108/napr/45",
+        "https://vuzopedia.ru/vuz/108/napr/453",
+        "https://vuzopedia.ru/vuz/108/napr/457",
+        "https://vuzopedia.ru/vuz/108/napr/459",
+        "https://vuzopedia.ru/vuz/108/napr/46",
+        "https://vuzopedia.ru/vuz/108/napr/48",
+        "https://vuzopedia.ru/vuz/108/napr/52",
+        "https://vuzopedia.ru/vuz/108/napr/66",
+        "https://vuzopedia.ru/vuz/108/napr/75",
+        "https://vuzopedia.ru/vuz/108/napr/76",
+        "https://vuzopedia.ru/vuz/108/napr/78",
+        "https://vuzopedia.ru/vuz/108/napr/9"
+      ],
+      "directions_data": [
+        {
+          "url": "https://vuzopedia.ru/vuz/108/napr/101",
+          "code": "",
+          "name": "Психолого-педагогическое образование в МГИК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                108
+              ],
+              [
+                101
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/108/napr/103",
+          "code": "",
+          "name": "Реклама и связи с общественностью в МГИК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                245
+              ],
+              [
+                231
+              ],
+              [
+                215
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/108/napr/110",
+          "code": "",
+          "name": "Режиссура театрализованных представлений и праздников в МГИК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                269
+              ],
+              [
+                258
+              ],
+              [
+                238
+              ]
+            ]
+          }
+        }
+      ],
+      "individual_achievements": [],
+      "last_seen": "2026-12-10T09:27:59Z",
+      "runs_seen": 1,
+      "runs_missing": 0,
+      "is_active": false,
+      "first_seen": "2026-12-10T09:27:59Z",
+      "deleted": true,
+      "deleted_at": "2026-12-10T09:31:14Z"
+    }
+  ]
+}

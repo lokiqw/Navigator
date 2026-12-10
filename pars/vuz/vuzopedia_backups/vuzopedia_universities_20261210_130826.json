@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "source": "vuzopedia.ru",
+    "saved_at": "2026-12-10T09:57:23Z",
+    "count": 4
+  },
+  "universities": [
+    {
+      "id": "108",
+      "url": "https://vuzopedia.ru/vuz/108",
+      "name": "Московский государственный институт культуры",
+      "short_name": "МГИК",
+      "city": "",
+      "type": "",
+      "website": "",
+      "logo": "https://i.vuzopedia.ru/storage/app/uploads/public/5c3/ce6/69e/5c3ce669e566f119786978.jpg",
+      "directions": [
+        "https://vuzopedia.ru/vuz/108/napr/101",
+        "https://vuzopedia.ru/vuz/108/napr/103",
+        "https://vuzopedia.ru/vuz/108/napr/110",
+        "https://vuzopedia.ru/vuz/108/napr/121",
+        "https://vuzopedia.ru/vuz/108/napr/144",
+        "https://vuzopedia.ru/vuz/108/napr/158",
+        "https://vuzopedia.ru/vuz/108/napr/163",
+        "https://vuzopedia.ru/vuz/108/napr/17",
+        "https://vuzopedia.ru/vuz/108/napr/175",
+        "https://vuzopedia.ru/vuz/108/napr/188",
+        "https://vuzopedia.ru/vuz/108/napr/202",
+        "https://vuzopedia.ru/vuz/108/napr/206",
+        "https://vuzopedia.ru/vuz/108/napr/22",
+        "https://vuzopedia.ru/vuz/108/napr/224",
+        "https://vuzopedia.ru/vuz/108/napr/234",
+        "https://vuzopedia.ru/vuz/108/napr/235",
+        "https://vuzopedia.ru/vuz/108/napr/27",
+        "https://vuzopedia.ru/vuz/108/napr/28",
+        "https://vuzopedia.ru/vuz/108/napr/287",
+        "https://vuzopedia.ru/vuz/108/napr/29",
+        "https://vuzopedia.ru/vuz/108/napr/291",
+        "https://vuzopedia.ru/vuz/108/napr/298",
+        "https://vuzopedia.ru/vuz/108/napr/308",
+        "https://vuzopedia.ru/vuz/108/napr/310",
+        "https://vuzopedia.ru/vuz/108/napr/311",
+        "https://vuzopedia.ru/vuz/108/napr/32",
+        "https://vuzopedia.ru/vuz/108/napr/327",
+        "https://vuzopedia.ru/vuz/108/napr/33",
+        "https://vuzopedia.ru/vuz/108/napr/332",
+        "https://vuzopedia.ru/vuz/108/napr/341",
+        "https://vuzopedia.ru/vuz/108/napr/346",
+        "https://vuzopedia.ru/vuz/108/napr/351",
+        "https://vuzopedia.ru/vuz/108/napr/353",
+        "https://vuzopedia.ru/vuz/108/napr/360",
+        "https://vuzopedia.ru/vuz/108/napr/369",
+        "https://vuzopedia.ru/vuz/108/napr/383",
+        "https://vuzopedia.ru/vuz/108/napr/392",
+        "https://vuzopedia.ru/vuz/108/napr/41",
+        "https://vuzopedia.ru/vuz/108/napr/415",
+        "https://vuzopedia.ru/vuz/108/napr/44",
+        "https://vuzopedia.ru/vuz/108/napr/440",
+        "https://vuzopedia.ru/vuz/108/napr/45",
+        "https://vuzopedia.ru/vuz/108/napr/453",
+        "https://vuzopedia.ru/vuz/108/napr/457",
+        "https://vuzopedia.ru/vuz/108/napr/459",
+        "https://vuzopedia.ru/vuz/108/napr/46",
+        "https://vuzopedia.ru/vuz/108/napr/48",
+        "https://vuzopedia.ru/vuz/108/napr/52",
+        "https://vuzopedia.ru/vuz/108/napr/66",
+        "https://vuzopedia.ru/vuz/108/napr/75",
+        "https://vuzopedia.ru/vuz/108/napr/76",
+        "https://vuzopedia.ru/vuz/108/napr/78",
+        "https://vuzopedia.ru/vuz/108/napr/9"
+      ],
+      "directions_data": [
+        {
+          "url": "https://vuzopedia.ru/vuz/108/napr/101",
+          "code": "",
+          "name": "Психолого-педагогическое образование в МГИК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                108
+              ],
+              [
+                101
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/108/napr/103",
+          "code": "",
+          "name": "Реклама и связи с общественностью в МГИК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                245
+              ],
+              [
+                231
+              ],
+              [
+                215
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/108/napr/110",
+          "code": "",
+          "name": "Режиссура театрализованных представлений и праздников в МГИК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                269
+              ],
+              [
+                258
+              ],
+              [
+                238
+              ]
+            ]
+          }
+        }
+      ],
+      "individual_achievements": [],
+      "last_seen": "2026-12-10T09:57:23Z",
+      "runs_seen": 1,
+      "runs_missing": 0,
+      "is_active": true,
+      "first_seen": "2026-12-10T09:27:59Z",
+      "deleted": false
+    },
+    {
+      "id": "126",
+      "url": "https://vuzopedia.ru/vuz/126",
+      "name": "Московский государственный лингвистический университет",
+      "short_name": "МГЛУ",
+      "city": "",
+      "type": "",
+      "website": "",
+      "logo": "https://i.vuzopedia.ru/storage/app/uploads/public/59d/48a/f51/59d48af51916c459698522.jpg",
+      "directions": [
+        "https://vuzopedia.ru/vuz/126/napr/103",
+        "https://vuzopedia.ru/vuz/126/napr/117",
+        "https://vuzopedia.ru/vuz/126/napr/137",
+        "https://vuzopedia.ru/vuz/126/napr/151",
+        "https://vuzopedia.ru/vuz/126/napr/171",
+        "https://vuzopedia.ru/vuz/126/napr/221",
+        "https://vuzopedia.ru/vuz/126/napr/222",
+        "https://vuzopedia.ru/vuz/126/napr/25",
+        "https://vuzopedia.ru/vuz/126/napr/294",
+        "https://vuzopedia.ru/vuz/126/napr/312",
+        "https://vuzopedia.ru/vuz/126/napr/317",
+        "https://vuzopedia.ru/vuz/126/napr/33",
+        "https://vuzopedia.ru/vuz/126/napr/332",
+        "https://vuzopedia.ru/vuz/126/napr/335",
+        "https://vuzopedia.ru/vuz/126/napr/339",
+        "https://vuzopedia.ru/vuz/126/napr/34",
+        "https://vuzopedia.ru/vuz/126/napr/363",
+        "https://vuzopedia.ru/vuz/126/napr/368",
+        "https://vuzopedia.ru/vuz/126/napr/383",
+        "https://vuzopedia.ru/vuz/126/napr/39",
+        "https://vuzopedia.ru/vuz/126/napr/399",
+        "https://vuzopedia.ru/vuz/126/napr/416",
+        "https://vuzopedia.ru/vuz/126/napr/450",
+        "https://vuzopedia.ru/vuz/126/napr/453",
+        "https://vuzopedia.ru/vuz/126/napr/52",
+        "https://vuzopedia.ru/vuz/126/napr/61",
+        "https://vuzopedia.ru/vuz/126/napr/73",
+        "https://vuzopedia.ru/vuz/126/napr/96"
+      ],
+      "directions_data": [
+        {
+          "url": "https://vuzopedia.ru/vuz/126/napr/103",
+          "code": "",
+          "name": "Реклама и связи с общественностью в МГЛУ: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                245
+              ],
+              [
+                231
+              ],
+              [
+                215
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/126/napr/117",
+          "code": "",
+          "name": "Социология в МГЛУ: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                249
+              ],
+              [
+                255
+              ],
+              [
+                255
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/126/napr/137",
+          "code": "",
+          "name": "Теология в МГЛУ: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": null,
+          "price_rub": null,
+          "exams": [],
+          "passing_scores": {
+            "table": [
+              [
+                360
+              ],
+              [
+                365
+              ],
+              [
+                362
+              ]
+            ]
+          }
+        }
+      ],
+      "individual_achievements": [],
+      "last_seen": "2026-12-10T09:57:23Z",
+      "runs_seen": 1,
+      "runs_missing": 0,
+      "is_active": true,
+      "first_seen": "2026-12-10T09:46:08Z",
+      "deleted": false
+    },
+    {
+      "id": "13",
+      "url": "https://vuzopedia.ru/vuz/13",
+      "name": "Российский национальный исследовательский медицинский университет имени Н. И. Пирогова",
+      "short_name": "Российский национальный исследовательский медицинский университет имени Н. И. Пирогова",
+      "city": "Москва",
+      "type": "Государственная",
+      "website": "",
+      "logo": "https://i.vuzopedia.ru/storage/app/uploads/public/59c/a77/c75/59ca77c755290128087771.jpg",
+      "description": "Хотите поступить в РНИМУ им. Н.И. Пирогова, Российский национальный исследовательский медицинский университет имени Н. И. Пирогова 2026? Перед вами вся информация в удобном виде. Проходной балл РНИМУ им. Н.И. Пирогова, стоимость обучения, отзывы. Подберите подходящую специальность в РНИМУ им. Н.И. Пирогова с калькулятором ЕГЭ РНИМУ им. Н.И. Пирогова",
+      "founded": 1906,
+      "directions": [
+        "https://vuzopedia.ru/vuz/13/napr/201",
+        "https://vuzopedia.ru/vuz/13/napr/203",
+        "https://vuzopedia.ru/vuz/13/napr/204",
+        "https://vuzopedia.ru/vuz/13/napr/208",
+        "https://vuzopedia.ru/vuz/13/napr/211",
+        "https://vuzopedia.ru/vuz/13/napr/227",
+        "https://vuzopedia.ru/vuz/13/napr/232",
+        "https://vuzopedia.ru/vuz/13/napr/245",
+        "https://vuzopedia.ru/vuz/13/napr/263",
+        "https://vuzopedia.ru/vuz/13/napr/286",
+        "https://vuzopedia.ru/vuz/13/napr/289",
+        "https://vuzopedia.ru/vuz/13/napr/381",
+        "https://vuzopedia.ru/vuz/13/napr/396",
+        "https://vuzopedia.ru/vuz/13/napr/398",
+        "https://vuzopedia.ru/vuz/13/napr/399",
+        "https://vuzopedia.ru/vuz/13/napr/450",
+        "https://vuzopedia.ru/vuz/13/napr/506",
+        "https://vuzopedia.ru/vuz/13/napr/700"
+      ],
+      "directions_data": [
+        {
+          "url": "https://vuzopedia.ru/vuz/13/napr/201",
+          "code": "",
+          "name": "Клиническая психология в РНИМУ им. Н.И. Пирогова: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": 80,
+          "paid_places": 6000,
+          "price_rub": 600000,
+          "exams": [
+            "Русский",
+            "Математика",
+            "Биология",
+            "Обществознание"
+          ],
+          "passing_scores": {}
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/13/napr/203",
+          "code": "",
+          "name": "Лечебное дело в РНИМУ им. Н.И. Пирогова: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": 772,
+          "paid_places": 8000,
+          "price_rub": 800000,
+          "exams": [
+            "Русский",
+            "Химия",
+            "Биология"
+          ],
+          "passing_scores": {}
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/13/napr/204",
+          "code": "",
+          "name": "Медицинская биохимия в РНИМУ им. Н.И. Пирогова: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": 37,
+          "paid_places": 6000,
+          "price_rub": 600000,
+          "exams": [
+            "Химия"
+          ],
+          "passing_scores": {}
+        }
+      ],
+      "individual_achievements": [],
+      "last_seen": "2026-12-10T09:57:23Z",
+      "runs_seen": 1,
+      "runs_missing": 0,
+      "is_active": true,
+      "first_seen": "2026-12-10T09:50:53Z",
+      "deleted": false
+    },
+    {
+      "id": "137",
+      "url": "https://vuzopedia.ru/vuz/137",
+      "name": "Российский университет спорта «ГЦОЛИФК»",
+      "short_name": "ГЦОЛИФК",
+      "city": "Москва",
+      "type": "Государственная",
+      "website": "",
+      "logo": "https://i.vuzopedia.ru/storage/app/uploads/public/642/520/bfd/642520bfd783d506463123.jpg",
+      "description": "Хотите поступить в ГЦОЛИФК, Российский университет спорта «ГЦОЛИФК» 2026? Перед вами вся информация в удобном виде. Проходной балл ГЦОЛИФК, стоимость обучения, отзывы. Подберите подходящую специальность в ГЦОЛИФК с калькулятором ЕГЭ ГЦОЛИФК",
+      "founded": 1918,
+      "directions": [
+        "https://vuzopedia.ru/vuz/137/napr/103",
+        "https://vuzopedia.ru/vuz/137/napr/110",
+        "https://vuzopedia.ru/vuz/137/napr/111",
+        "https://vuzopedia.ru/vuz/137/napr/149",
+        "https://vuzopedia.ru/vuz/137/napr/156",
+        "https://vuzopedia.ru/vuz/137/napr/349",
+        "https://vuzopedia.ru/vuz/137/napr/399",
+        "https://vuzopedia.ru/vuz/137/napr/400",
+        "https://vuzopedia.ru/vuz/137/napr/429",
+        "https://vuzopedia.ru/vuz/137/napr/434",
+        "https://vuzopedia.ru/vuz/137/napr/485",
+        "https://vuzopedia.ru/vuz/137/napr/69",
+        "https://vuzopedia.ru/vuz/137/napr/83"
+      ],
+      "directions_data": [
+        {
+          "url": "https://vuzopedia.ru/vuz/137/napr/103",
+          "code": "",
+          "name": "Реклама и связи с общественностью в ГЦОЛИФК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": null,
+          "paid_places": 1100,
+          "price_rub": 310000,
+          "exams": [
+            "Русский",
+            "История",
+            "Обществознание",
+            "Иностранный"
+          ],
+          "passing_scores": {}
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/137/napr/110",
+          "code": "",
+          "name": "Режиссура театрализованных представлений и праздников в ГЦОЛИФК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": 23,
+          "paid_places": 1100,
+          "price_rub": 340600,
+          "exams": [
+            "Русский",
+            "Литература"
+          ],
+          "passing_scores": {}
+        },
+        {
+          "url": "https://vuzopedia.ru/vuz/137/napr/111",
+          "code": "",
+          "name": "Рекреация и спортивно-оздоровительный туризм в ГЦОЛИФК: программы, проходные баллы, бюджетные места",
+          "form": "",
+          "budget_places": 15,
+          "paid_places": 1000,
+          "price_rub": 425000,
+          "exams": [
+            "Русский",
+            "Биология"
+          ],
+          "passing_scores": {}
+        }
+      ],
+      "individual_achievements": [],
+      "last_seen": "2026-12-10T09:57:23Z",
+      "runs_seen": 1,
+      "runs_missing": 0,
+      "is_active": true,
+      "first_seen": "2026-12-10T09:57:23Z"
+    }
+  ]
+}

@@ -1,0 +1,3707 @@
+[
+  {
+    "id": "5c8994df-96d0-4588-89f1-f41c19978682",
+    "external_id": 4443,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=5c8994df-96d0-4588-89f1-f41c19978682",
+    "slug": null,
+    "title": "Стажёр в дирекцию продвинутой аналитики рисков",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-12-09T16:31:11.213607Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Data Science"
+    ],
+    "directions": [
+      "Data Science"
+    ],
+    "direction_id": 25,
+    "key_skills": [],
+    "technologies": [
+      "LightGBM",
+      "Python",
+      "SQL",
+      "SciPy",
+      "XGBoost",
+      "pandas",
+      "scikit-learn"
+    ],
+    "requirements": [
+      "Выпускник или студент последних курсов по направлению \"Физика\", \"Математика\" и смежных специальностей",
+      "Знание методов машинного обучения",
+      "Развитое логическое мышление",
+      "Умение работать с данными (анализ очистка подготовка отбор и создание признаков)",
+      "Базовое знание Python в частности библиотек для анализа данных (scipy pandas scikit-learn xgboost lightgbm и другие)",
+      "Владение английским языком на уровне позволяющем свободно читать специализированную литературу и техническую документацию"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Разрабатывать обновления моделей выручки для ИП и юридических лиц",
+      "Обновлять модели PD для среднего бизнеса и ММБ",
+      "Писать документацию по текущим и разрабатываемым моделям поточного кредитования"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве Питере Екатеринбурге и Сочи",
+      "Корпоративы тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nВыпускник или студент последних курсов по направлению \"Физика\", \"Математика\" и смежных специальностей\r\nХорошие знания теории вероятностей и математической статистики\r\nЗнание методов машинного обучения\r\nРазвитое логическое мышление\r\nУмение работать с данными (анализ очистка подготовка отбор и создание признаков)\r\nБазовые навыки написания SQL-запросов\r\nБазовое знание Python в частности библиотек для анализа данных (scipy pandas scikit-learn xgboost lightgbm и другие)\r\nВладение английским языком на уровне позволяющем свободно читать специализированную литературу и техническую документацию\r\nНавыки работы с PySpark будут преимуществом\n\nОбязанности:\nРазрабатывать обновления моделей выручки для ИП и юридических лиц\r\nОбновлять модели PD для среднего бизнеса и ММБ\r\nВыполнять инфраструктурные задачи по наполнению Feature Store\r\nПисать документацию по текущим и разрабатываемым моделям поточного кредитования\n\nУсловия:\nТрудоустройство по ТК \r\nДМС с топовыми клиниками с первого дня работы \r\nМодный офис в Москве Питере Екатеринбурге и Сочи \r\nКорпоративы тусовки и фирменный мерч в подарок \r\nВозможность поработать над продуктами с миллионной аудиторией \r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:49Z",
+    "deleted": false
+  },
+  {
+    "id": "f320e167-64f5-45ce-9b88-8ebc76870fbc",
+    "external_id": 4531,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=f320e167-64f5-45ce-9b88-8ebc76870fbc",
+    "slug": null,
+    "title": "Стажёр в направление прямых продаж",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-09T12:11:47.559979Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Розничные продажи"
+    ],
+    "directions": [
+      "Розничные продажи"
+    ],
+    "direction_id": 36,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Грамотная и уверенная речь",
+      "Готовность искать индивидуальный подход к клиенту"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Назначать встречи потенциальным клиентам",
+      "Координировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в Банк",
+      "Участвовать во встречах с клиентами совместно с действующими менеджерами канала"
+    ],
+    "conditions": [
+      "Официальное трудоустройство по ТК РФ",
+      "ДМС со страховкой от топовых клиник",
+      "Современный офис",
+      "Участие в проектах с многомиллионной аудиторией"
+    ],
+    "stack": [],
+    "about_company": "Корпоративные мероприятия и фирменный мерч",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nГрамотная и уверенная речь\r\nГотовность искать индивидуальный подход к клиенту\r\nНавыки планирования своего времени\r\nБудет преимуществом Знание основных этапов продаж\n\nОбязанности:\nНазначать встречи потенциальным клиентам\r\nКоординировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в Банк\r\nУчаствовать во встречах с клиентами совместно с действующими менеджерами канала\n\nУсловия:\nОфициальное трудоустройство по ТК РФ\nДМС со страховкой от топовых клиник\nСовременный офис \nУчастие в проектах с многомиллионной аудиторией\nПомощь и поддержка персонального наставника\nКорпоративные мероприятия и фирменный мерч",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "ok"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:49Z",
+    "deleted": false
+  },
+  {
+    "id": "3a48c1ee-ff37-4db9-9a54-5364f2a8d701",
+    "external_id": 4530,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=3a48c1ee-ff37-4db9-9a54-5364f2a8d701",
+    "slug": null,
+    "title": "Стажёр в отдел трансфертного ценообразования",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-12-09T11:52:18.957805Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Финансовая аналитика"
+    ],
+    "directions": [
+      "Финансовая аналитика"
+    ],
+    "direction_id": 18,
+    "key_skills": [],
+    "technologies": [
+      "Python",
+      "SQL"
+    ],
+    "requirements": [
+      "Статус студента старших курсов или выпускника вуза приоритетных направлений (РЭШ, ВШЭ, МФТИ, МГУ)",
+      "Обучение по специальностям математики, прикладной математики, экономики, физики или прикладной физики, финансов и кредита, банковского дела и т.д.",
+      "Аналитический склад ума",
+      "Умение уверенно работать в MS Office"
+    ],
+    "requirements_plus": [
+      "Готовность к работе 40 часов в неделю"
+    ],
+    "responsibilities": [
+      "Подготавливать слайды и аналитические отчёты для руководства Банка и бизнес-подразделений на тему трансфертного ценообразования",
+      "Подготавливать материалы на заседания КУАП и другие коллегиальные органы банка на тему трансфертного ценообразования",
+      "Проводить аналитические исследования по банковским продуктам, собирать информацию по ценообразованию продуктов из различных источников, искать противоречия, несоответствия и серые зоны в существующей документации и её реализации",
+      "Поддерживать в актуальном состоянии методологическую документацию о порядке трансфертного ценообразования и реестр поручений КУАП",
+      "Участвовать во внедрении IT-систем поддержки деятельности Казначейства в части постановки задачи на автоматизацию алгоритмов расчета трансфертных ставок, верификации ТЗ и тестирования результатов",
+      "Участвовать в расчете трансфертных ставок для прогноза бюджета Банка и автоматизации текущего процесса",
+      "Участвовать во внедрении ИИ-инструмента Банка в процессы отдела для их автоматизации в части постановки требований и тестирования результатов"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nСтатус студента старших курсов или выпускника вуза приоритетных направлений (РЭШ, ВШЭ, МФТИ, МГУ)\r\nОбучение по специальностям математики, прикладной математики, экономики, физики или прикладной физики, финансов и кредита, банковского дела и т.д.\r\nАналитический склад ума\r\nБазовые знания SQL, VBA и Python\r\nУмение уверенно работать в MS Office\r\nЗнание финансовых рынков будет преимуществом\r\nГотовность к работе 40 часов в неделю\r\nОпыт работы/стажировок в сфере Банков и финансов приветствуется\n\nОбязанности:\nПодготавливать слайды и аналитические отчёты для руководства Банка и бизнес-подразделений на тему трансфертного ценообразования\r\nПодготавливать материалы на заседания КУАП и другие коллегиальные органы банка на тему трансфертного ценообразования\r\nПроводить аналитические исследования по банковским продуктам, собирать информацию по ценообразованию продуктов из различных источников, искать противоречия, несоответствия и серые зоны в существующей документации и её реализации\r\nПоддерживать в актуальном состоянии методологическую документацию о порядке трансфертного ценообразования и реестр поручений КУАП\r\nУчаствовать во внедрении IT-систем поддержки деятельности Казначейства в части постановки задачи на автоматизацию алгоритмов расчета трансфертных ставок, верификации ТЗ и тестирования результатов\r\nУчаствовать в расчете трансфертных ставок для прогноза бюджета Банка и автоматизации текущего процесса  \r\nУчаствовать во внедрении ИИ-инструмента Банка в процессы отдела для их автоматизации в части постановки требований и тестирования результатов \r\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "ok",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:49Z",
+    "deleted": false
+  },
+  {
+    "id": "73338436-53d6-4cb3-a0f3-784c15cc30bc",
+    "external_id": 4529,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=73338436-53d6-4cb3-a0f3-784c15cc30bc",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Калининград (Калининградская область)",
+      "city": "Калининград (Калининградская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-08T16:43:52.101630Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Желание развиваться в сфере продаж",
+      "Аналитический склад ума"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением Банка",
+      "Проводить консультации по банковским продуктам",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nЖелание развиваться в сфере продаж\r\nАналитический склад ума\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением Банка\r\nПроводить консультации по банковским продуктам\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:49Z",
+    "deleted": false
+  },
+  {
+    "id": "3d8983d6-7a87-4657-8298-82e43a477765",
+    "external_id": 4528,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=3d8983d6-7a87-4657-8298-82e43a477765",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Барнаул (Алтайский край)",
+      "city": "Барнаул (Алтайский край)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-08T16:41:52.972345Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Желание развиваться в сфере продаж",
+      "Аналитический склад ума"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением Банка",
+      "Проводить консультации по банковским продуктам",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nЖелание развиваться в сфере продаж\r\nАналитический склад ума\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением Банка\r\nПроводить консультации по банковским продуктам\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:49Z",
+    "deleted": false
+  },
+  {
+    "id": "563fb50d-cc82-4123-9a82-9d7e47db5e00",
+    "external_id": 4527,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=563fb50d-cc82-4123-9a82-9d7e47db5e00",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Набережные Челны (Татарстан)",
+      "city": "Набережные Челны (Татарстан)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-08T16:40:37.143850Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Желание развиваться в сфере продаж",
+      "Аналитический склад ума"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением Банка",
+      "Проводить консультации по банковским продуктам",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nЖелание развиваться в сфере продаж\r\nАналитический склад ума\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением Банка\r\nПроводить консультации по банковским продуктам\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "138bb002-1c94-4395-8104-53d04266cf37",
+    "external_id": 4526,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=138bb002-1c94-4395-8104-53d04266cf37",
+    "slug": null,
+    "title": "Стажёр канала привлечения в департамент продаж и развития малого и микробизнеса",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Кемерово (Кемеровская область)",
+      "city": "Кемерово (Кемеровская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-08T16:35:31.068356Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Грамотная и уверенная речь",
+      "Готовность искать индивидуальный подход к клиенту",
+      "Будет преимуществом знание основных этапов продаж; опыт в сфере продаж; опыт сервисно-информационного обслуживания клиентов в телефонном центре"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Назначать встречи потенциальным клиентам",
+      "Координировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в банк",
+      "Участвовать во встречах с клиентами совместно с действующими менеджерами канала"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nГрамотная и уверенная речь\r\nГотовность искать индивидуальный подход к клиенту\r\nНавыки планирования своего времени\r\nБудет преимуществом знание основных этапов продаж; опыт в сфере продаж; опыт сервисно-информационного обслуживания клиентов в телефонном центре\n\nОбязанности:\nНазначать встречи потенциальным клиентам\r\nКоординировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в банк\r\nУчаствовать во встречах с клиентами совместно с действующими менеджерами канала\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "512f7057-1921-49fa-a986-bb2bd31a0107",
+    "external_id": 4525,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=512f7057-1921-49fa-a986-bb2bd31a0107",
+    "slug": null,
+    "title": "Стажёр в дирекцию по разработке лингвистических моделей",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "2026-12-08T13:03:11.019647Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Data Science"
+    ],
+    "directions": [
+      "Data Science"
+    ],
+    "direction_id": 25,
+    "key_skills": [],
+    "technologies": [
+      "LLM",
+      "Python",
+      "RAG"
+    ],
+    "requirements": [
+      "Понимание архитектуры transformer моделей",
+      "Владение Python и ML-стеком на уровне написания кастомных пайплайнов обучения и инференса",
+      "Наличие практического опыта в работе с NLP моделями: учебные проекты /соревнования / стажировки / хакатоны",
+      "Опыт построения агентов"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Проводить модельные эксперименты для проверки продуктовых гипотез",
+      "Улучшать качество текущих моделей",
+      "Интегрировать разработанные модели в прод совместно с командой MLOps",
+      "Заниматься построением и дообучением NLP моделей",
+      "Настраивать и оценивать LLM агенты"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nПонимание архитектуры transformer моделей\r\nОпыт работы с RAG системами\r\nВладение Python и ML-стеком на уровне написания кастомных пайплайнов обучения и инференса\r\nНаличие практического опыта в работе с NLP моделями: учебные проекты /соревнования / стажировки / хакатоны\r\nОпыт построения агентов\n\nОбязанности:\nПроводить модельные эксперименты для проверки продуктовых гипотез\r\nУлучшать качество текущих моделей\r\nИнтегрировать разработанные модели в прод совместно с командой MLOps\r\nЗаниматься построением и дообучением NLP моделей\r\nНастраивать и оценивать LLM агенты\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "a078e5e8-3dfc-4f2c-bbd3-2da22d2a3ded",
+    "external_id": 4384,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=a078e5e8-3dfc-4f2c-bbd3-2da22d2a3ded",
+    "slug": null,
+    "title": "Стажёр в центр компетенций Natural Language Processing",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "2026-12-08T12:55:31.531560Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Data Science"
+    ],
+    "directions": [
+      "Data Science"
+    ],
+    "direction_id": 25,
+    "key_skills": [],
+    "technologies": [
+      "Git",
+      "PyTorch",
+      "Python",
+      "SQL",
+      "numpy",
+      "pandas",
+      "scikit-learn"
+    ],
+    "requirements": [
+      "Наличие опыта с PyTorch и способность написать train loop",
+      "Опыт работы с классическим ML и DL (пет-проекты, учебные задачи, соревнования)",
+      "Знание и опыт работы с моделями GPT, BERT, понимание выбора архитектур под задачи",
+      "Владение технологическим стеком: Python, PyTorch, Transformers, sklearn, pandas, numpy, SQL, Git",
+      "Умение выбирать метрику под бизнес-задачу"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Дообучать модели под банковский домен",
+      "Внедрять разработанные модели в продакшн",
+      "Поддерживать в продакшне выведенные модели",
+      "Работать в кросс-функциональной команде совместно с MLOPS, DE, разметчиками и командой мониторинга моделирования"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nНаличие опыта с PyTorch и способность написать train loop\r\nОпыт работы с классическим ML и DL (пет-проекты, учебные задачи, соревнования)\r\nЗнание и опыт работы с моделями GPT, BERT, понимание выбора архитектур под задачи\r\nВладение технологическим стеком: Python, PyTorch, Transformers, sklearn, pandas, numpy, SQL, Git\r\nУмение выбирать метрику под бизнес-задачу\r\nНавыки работы с инструментами Spark, Hadoop, Hive будут преимуществом\n\nОбязанности:\nДообучать модели под банковский домен\r\nВнедрять разработанные модели в продакшн\r\nПоддерживать в продакшне выведенные модели\r\nРаботать в кросс-функциональной команде совместно с MLOPS, DE, разметчиками и командой мониторинга моделирования\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "dee2eb5b-3a15-4136-b253-18174456001e",
+    "external_id": 4524,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=dee2eb5b-3a15-4136-b253-18174456001e",
+    "slug": null,
+    "title": "Стажёр в отдел аналитики и моделирования",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-12-08T10:05:29.426886Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Аналитика данных"
+    ],
+    "directions": [
+      "Аналитика данных"
+    ],
+    "direction_id": 3,
+    "key_skills": [],
+    "technologies": [
+      "Excel",
+      "Python",
+      "SQL"
+    ],
+    "requirements": [
+      "Знание SQL на хорошем уровне (SELECT, оконные функции, подзапросы)",
+      "Базовое знание Python (типы данных, написание функций)"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Описывать метрики и поддерживать документацию",
+      "Решать аналитические задачи (формирование выгрузок, анализ данных, описание результатов и выводов)",
+      "Анализировать метрики и проверять гипотезы",
+      "Автоматизировать рутинные процессы"
+    ],
+    "conditions": [
+      "Официальное трудоустройство по ТК РФ",
+      "Полный рабочий день с возможностью гибкого графика",
+      "ДМС со страховкой от топовых клиник",
+      "Современный офис в Москве, Санкт-Петербурге, Екатеринбурге или Сочи",
+      "Участие в проектах с многомиллионной аудиторией"
+    ],
+    "stack": [],
+    "about_company": "Корпоративные мероприятия и фирменный мерч",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание SQL на хорошем уровне (SELECT, оконные функции, подзапросы)\r\nНавыки работы с MS Excel (ВПР, сводные таблицы)\r\nБазовое знание Python (типы данных, написание функций)\n\nОбязанности:\nОписывать метрики и поддерживать документацию\r\nРешать аналитические задачи (формирование выгрузок, анализ данных, описание результатов и выводов)\r\nАнализировать метрики и проверять гипотезы\r\nАвтоматизировать рутинные процессы\n\nУсловия:\nОфициальное трудоустройство по ТК РФ\r\nПолный рабочий день с возможностью гибкого графика\r\nДМС со страховкой от топовых клиник\r\nСовременный офис в Москве, Санкт-Петербурге, Екатеринбурге или Сочи\r\nУчастие в проектах с многомиллионной аудиторией\r\nПомощь и поддержка персонального наставника\r\nКорпоративные мероприятия и фирменный мерч",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "ok"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "6370d7f5-99e1-40d7-9e48-07b143ef6def",
+    "external_id": 4523,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=6370d7f5-99e1-40d7-9e48-07b143ef6def",
+    "slug": null,
+    "title": "Стажёр канала привлечение lite",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Самара (Самарская область)",
+      "city": "Самара (Самарская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-07T16:08:36.623513Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Грамотная и уверенная речь",
+      "Готовность искать индивидуальный подход к клиенту",
+      "Будет преимуществом: знание основных этапов продаж, опыт в сфере продаж, опыт сервисно-информационного обслуживания клиентов в телефонном центре"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Назначать встречи потенциальным клиентам",
+      "Координировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в Банк",
+      "Участвовать во встречах с клиентами совместно с действующими менеджерами канала"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nГрамотная и уверенная речь\r\nГотовность искать индивидуальный подход к клиенту\r\nНавыки планирования своего времени\r\nБудет преимуществом: знание основных этапов продаж, опыт в сфере продаж, опыт сервисно-информационного обслуживания клиентов в телефонном центре\r\n\nОбязанности:\nНазначать встречи потенциальным клиентам\r\nКоординировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в Банк\r\nУчаствовать во встречах с клиентами совместно с действующими менеджерами канала\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "8925e3f4-8b74-4eb7-9e72-a6330e5ad285",
+    "external_id": 4522,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=8925e3f4-8b74-4eb7-9e72-a6330e5ad285",
+    "slug": null,
+    "title": "Стажёр в дирекция по разработке моделей розничного бизнеса",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-12-07T13:22:50.304336Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Data Science"
+    ],
+    "directions": [
+      "Data Science"
+    ],
+    "direction_id": 25,
+    "key_skills": [],
+    "technologies": [
+      "LLM",
+      "LightGBM",
+      "Python",
+      "RAG",
+      "XGBoost",
+      "numpy",
+      "pandas",
+      "scikit-learn"
+    ],
+    "requirements": [
+      "Аналитический склад ума и системное мышление",
+      "Широкий кругозор и насмотренность в современных технологиях",
+      "Опыт успешного участия в кейс-чемпионатах",
+      "Уверенное знание Python",
+      "Владение классическим ML: lightgbm/xgboost/catboost, Scikit-Learn, Pandas, Numpy"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Помогать в подготовке MVP и тестировании сценариев анализа текстов (выделение параметров, суммаризация, классификация, сравнение документов)",
+      "Улучшать стабильность и качество текущих сценариев анализа текстов под руководством опытных коллег",
+      "Применять LLM для решения кейсов, использовать NLP-инструменты, разрабатывать RAG-пайплайны, писать промпты"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nАналитический склад ума и системное мышление\r\nШирокий кругозор и насмотренность в современных технологиях\r\nСпособность быстро учиться и осваивать новые инструменты\r\nБазовые навыки работы с MS Office, понимание простых бизнес-процессов\r\nОпыт успешного участия в кейс-чемпионатах\r\nУверенное знание Python\r\nВладение классическим ML: lightgbm/xgboost/catboost, Scikit-Learn, Pandas, Numpy\r\nПрименение LLM в пайплайнах, опыт решения NLP-задач — будет преимуществом\n\nОбязанности:\nПомогать в подготовке MVP и тестировании сценариев анализа текстов (выделение параметров, суммаризация, классификация, сравнение документов)\r\nУлучшать стабильность и качество текущих сценариев анализа текстов под руководством опытных коллег\r\nПрименять LLM для решения кейсов, использовать NLP-инструменты, разрабатывать RAG-пайплайны, писать промпты\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "deabea39-0e6c-493f-9411-36b98b98626b",
+    "external_id": 4521,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=deabea39-0e6c-493f-9411-36b98b98626b",
+    "slug": null,
+    "title": "Стажёр в отдел сопровождения платежных сервисов",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "2026-12-07T13:17:06.707529Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "DevOps"
+    ],
+    "directions": [
+      "DevOps"
+    ],
+    "direction_id": 26,
+    "key_skills": [],
+    "technologies": [
+      "Confluence",
+      "Elasticsearch",
+      "Grafana",
+      "Jira",
+      "Linux",
+      "MS SQL",
+      "MySQL",
+      "Oracle",
+      "Prometheus",
+      "SQL"
+    ],
+    "requirements": [
+      "Понимание работы Linux, веб-серверов (Nginx, Apache), веб-приложений (Weblogic, Jetty, Tomcat)",
+      "Администрирование реляционных БД (Oracle, MySQL, MSSQL, Cache)",
+      "Владение SQL на начальном уровне",
+      "Работа с протоколами SSL/TLS, понимание принципов криптографической защиты данных"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Обеспечивать стабильную работу микросервисных архитектур в режиме 24/7, управлять инцидентами и авариями, взаимодействовать с вендором",
+      "Участвовать в выстраивании релизной политики, устанавливать релизы и патчи на production",
+      "Анализировать метрики и логи, проактивно выявлять и решать проблемы",
+      "Вести и актуализировать документацию в Confluence и Jira, разрабатывать инструкции для пользователей, готовить отчёты",
+      "Принимать и обрабатывать запросы, консультировать клиентов, взаимодействовать с другими подразделениями для решения проблем"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [
+      "Владение инструментами мониторинга (Zabbix, Elasticsearch, Prometheus, Grafana/Kibana)",
+      "Ответственность, коммуникабельность, аналитический склад ума"
+    ],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nПонимание работы Linux, веб-серверов (Nginx, Apache), веб-приложений (Weblogic, Jetty, Tomcat)\r\nАдминистрирование реляционных БД (Oracle, MySQL, MSSQL, Cache)\r\nВладение SQL на начальном уровне\r\nРабота с протоколами SSL/TLS, понимание принципов криптографической защиты данных\r\nЗнание стека TCP/IP, HTTP, HTTPS\r\nВладение инструментами мониторинга (Zabbix, Elasticsearch, Prometheus, Grafana/Kibana)\r\nОтветственность, коммуникабельность, аналитический склад ума\n\nОбязанности:\nОбеспечивать стабильную работу микросервисных архитектур в режиме 24/7, управлять инцидентами и авариями, взаимодействовать с вендором\r\nУчаствовать в выстраивании релизной политики, устанавливать релизы и патчи на production\r\nАнализировать метрики и логи, проактивно выявлять и решать проблемы\r\nВести и актуализировать документацию в Confluence и Jira, разрабатывать инструкции для пользователей, готовить отчёты\r\nПринимать и обрабатывать запросы, консультировать клиентов, взаимодействовать с другими подразделениями для решения проблем\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "ok",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "8a2da733-3d32-4b96-b7cf-4e6f0d405e6f",
+    "external_id": 4520,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=8a2da733-3d32-4b96-b7cf-4e6f0d405e6f",
+    "slug": null,
+    "title": "Стажёр в отдел развития инвестиционных продуктов",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-07T13:08:26.817416Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Маркетинг"
+    ],
+    "directions": [
+      "Маркетинг"
+    ],
+    "direction_id": 8,
+    "key_skills": [],
+    "technologies": [
+      "Figma"
+    ],
+    "requirements": [
+      "Студент последнего курса или выпускник ВУЗа",
+      "Понимание основ банковского и инвестиционного бизнеса, инвестиционных продуктов",
+      "Опыт подготовки презентаций",
+      "Владение Figma"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Подготавливать контент для Telegram-канала для сотрудников по инвестиционным продуктам, включая отрисовку баннеров и презентаций",
+      "Готовить маркетинговые и обучающие презентации по инвестиционным продуктам",
+      "Участвовать в проекте \"Конкурентный анализ инвестиционных продуктов и услуг\"",
+      "Участвовать в инициативах, связанных с инвестиционными продуктами и процессами внутренних партнёров"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nСтудент последнего курса или выпускник ВУЗа\r\nПонимание основ банковского и инвестиционного бизнеса, инвестиционных продуктов\r\nОпыт подготовки презентаций\r\nВладение Figma\r\nНавыки генерации контента с помощью AI\r\nОпыт в дизайне — будет преимуществом\n\nОбязанности:\nПодготавливать контент для Telegram-канала для сотрудников по инвестиционным продуктам, включая отрисовку баннеров и презентаций\r\nГотовить маркетинговые и обучающие презентации по инвестиционным продуктам\r\nУчаствовать в проекте \"Конкурентный анализ инвестиционных продуктов и услуг\"\r\nУчаствовать в инициативах, связанных с инвестиционными продуктами и процессами внутренних партнёров\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "d61afb82-7e67-47f8-91d3-31b7dec3d8f2",
+    "external_id": 4519,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=d61afb82-7e67-47f8-91d3-31b7dec3d8f2",
+    "slug": null,
+    "title": "Стажёр по клиентскому обслуживанию и операционной поддержке в департамент офлайн продаж",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Ижевск (Удмуртия)",
+      "city": "Ижевск (Удмуртия)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "2026-12-07T12:57:26.560523Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Работа в отделении"
+    ],
+    "directions": [
+      "Работа в отделении"
+    ],
+    "direction_id": 35,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Высокий уровень самоорганизации",
+      "Навык работы с большим объемом информации"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Сопровождать и консультировать клиентов на всех этапах взаимодействия с банком",
+      "Обучать клиентов работе в удаленных каналах самообслуживания (вывод в УКД)",
+      "Соблюдать стандарты сервиса",
+      "Поддерживать высокий уровень знаний продуктов и процессов банка"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nВысокий уровень самоорганизации\r\nНавык работы с большим объемом информации\n\nОбязанности:\nСопровождать и консультировать клиентов на всех этапах взаимодействия с банком\r\nОбучать клиентов работе в удаленных каналах самообслуживания (вывод в УКД)\r\nСоблюдать стандарты сервиса\r\nПоддерживать высокий уровень знаний продуктов и процессов банка\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:50Z",
+    "deleted": false
+  },
+  {
+    "id": "8d2abe94-b81e-425c-ac3d-e2a5f1dd5d08",
+    "external_id": 4518,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=8d2abe94-b81e-425c-ac3d-e2a5f1dd5d08",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке (м. Раменки)",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-07T12:20:43.302693Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Грамотная речь",
+      "Проактивность",
+      "Желание работать с людьми"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов и консультировать их по продуктам Банка",
+      "Проводить звонки с клиентами о наличии вторичных предложений и их параметров",
+      "Помогать с формированием справок и выписок, просмотром зарегистрированных обращений, мониторингом вторичных предложений",
+      "Помогать клиентам проводить банковские операции на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nГрамотная речь\r\nПроактивность\r\nЖелание работать с людьми\r\nБудет плюсом образование в сфере финансов, экономики или юриспруденции\n\nОбязанности:\nРаботать с входящим потоком клиентов и консультировать их по продуктам Банка\r\nПроводить звонки с клиентами о наличии вторичных предложений и их параметров\r\nПомогать с формированием справок и выписок, просмотром зарегистрированных обращений, мониторингом вторичных предложений\r\nПомогать клиентам проводить банковские операции на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:51Z",
+    "deleted": false
+  },
+  {
+    "id": "daf7e983-cb44-4161-9bf2-cba687a35b1c",
+    "external_id": 4517,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=daf7e983-cb44-4161-9bf2-cba687a35b1c",
+    "slug": null,
+    "title": "Стажёр канала привлечение lite",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-12-07T12:10:30.773447Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Желание развиваться в сфере продаже",
+      "Аналитический склад ума"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением Банка",
+      "Проводить консультации по продуктам Банка",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nЖелание развиваться в сфере продаже\r\nАналитический склад ума\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением Банка\r\nПроводить консультации по продуктам Банка\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:51Z",
+    "deleted": false
+  },
+  {
+    "id": "820510f7-0c1e-4f01-963f-0e88ff03ef55",
+    "external_id": 4514,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=820510f7-0c1e-4f01-963f-0e88ff03ef55",
+    "slug": null,
+    "title": "Стажёр в отдел методологического сопровождения персональных данных",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "2026-12-07T11:58:15.603734Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Юриспруденция"
+    ],
+    "directions": [
+      "Юриспруденция"
+    ],
+    "direction_id": 20,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Базовое знание законодательства РФ о персональных данных",
+      "Интерес к работе с аналитической информацией",
+      "Умение анализировать большой объём информации",
+      "Опыт подготовки и проведения презентаций",
+      "Пройденные курсы по персональным данным будут преимуществом"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Анализировать применимое законодательство в области персональных данных",
+      "Подготавливать различные заключения по вопросам ПДн",
+      "Участвовать в процессах по реагированию на обращения по ПДн",
+      "Разрабатывать обучающие материалы (презентации, статьи, инструкции) по персональным данным",
+      "Участвовать в конференциях, митапах и иных мероприятиях по вопросам обработки ПДн (внутренних и внешних)",
+      "Подготавливать проекты документов (договоры, согласия на обработку персональных данных и т. п.)",
+      "Участвовать в анализе и оптимизации внутренних процессов",
+      "Участвовать во взаимодействии с надзорными органами"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nБазовое знание законодательства РФ о персональных данных \r\nИнтерес к работе с аналитической информацией \r\nУмение анализировать большой объём информации \r\nОпыт подготовки и проведения презентаций\r\nПройденные курсы по персональным данным будут преимуществом\n\nОбязанности:\nАнализировать применимое законодательство в области персональных данных \r\nПодготавливать различные заключения по вопросам ПДн \r\nУчаствовать в процессах по реагированию на обращения по ПДн \r\nРазрабатывать обучающие материалы (презентации, статьи, инструкции) по персональным данным \r\nУчаствовать в конференциях, митапах и иных мероприятиях по вопросам обработки ПДн (внутренних и внешних) \r\nПодготавливать проекты документов (договоры, согласия на обработку персональных данных и т. п.) \r\nУчаствовать в анализе и оптимизации внутренних процессов \r\nУчаствовать во взаимодействии с надзорными органами \n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:51Z",
+    "deleted": false
+  },
+  {
+    "id": "728ccb7e-2eb2-4db9-97dc-c5abe8be4116",
+    "external_id": 4383,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=728ccb7e-2eb2-4db9-97dc-c5abe8be4116",
+    "slug": null,
+    "title": "Стажёр в управление маркетинговых исследований",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-12-03T14:49:42.026845Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Стратегия"
+    ],
+    "directions": [
+      "Стратегия"
+    ],
+    "direction_id": 15,
+    "key_skills": [],
+    "technologies": [
+      "Excel",
+      "Python"
+    ],
+    "requirements": [
+      "Студент последнего курса или выпускник вуза по специальностям: социология, аналитика клиентских данных, маркетинговые исследования, экономическая социология",
+      "Активное использование ИИ в жизни, учёбе, рабочих проектах"
+    ],
+    "requirements_plus": [
+      "Желание и умение работать с визуализацией данных"
+    ],
+    "responsibilities": [
+      "Включаться в процессы команды и помогать с ведением проектов",
+      "Проводить количественные опросы (полный цикл: от брифа до создания презентаций и написания отчётов)",
+      "Вести библиотеки бенчмарков и проведённых исследований",
+      "Работать с визуализацией данных",
+      "Вести деловую переписку"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nСтудент последнего курса или выпускник вуза по специальностям: социология, аналитика клиентских данных, маркетинговые исследования, экономическая социология\nАктивное использование ИИ в жизни, учёбе, рабочих проектах\nПродвинутое владение MS Excel (знание макросов будет преимуществом)\nЖелание и умение работать с визуализацией данных\nБазовое владение Python, вайбкодингом будет преимуществом\n\nОбязанности:\nВключаться в процессы команды и помогать с ведением проектов\r\nПроводить количественные опросы (полный цикл: от брифа до создания презентаций и написания отчётов)\r\nВести библиотеки бенчмарков и проведённых исследований\r\nРаботать с визуализацией данных\r\nВести деловую переписку\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "ok",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:51Z",
+    "deleted": false
+  },
+  {
+    "id": "7c72f673-f877-4b4f-84f4-a5d96c57066b",
+    "external_id": 4433,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=7c72f673-f877-4b4f-84f4-a5d96c57066b",
+    "slug": null,
+    "title": "Стажёр в департамент CRM, персонализации и платформенных решений",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "2026-11-25T18:24:07.193859Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Data Engineering"
+    ],
+    "directions": [
+      "Data Engineering"
+    ],
+    "direction_id": 24,
+    "key_skills": [],
+    "technologies": [
+      "LLM",
+      "Python",
+      "RAG",
+      "SQL"
+    ],
+    "requirements": [
+      "Аналитический подход к решению задач, изучение документации и выстраивание коммуникаций с коллегами",
+      "Знание Python на начальном уровне (базовые структуры данных, стандартная библиотека, способность разобраться в существующем коде)",
+      "Понимание общих принципов реляционных баз данных (таблица данных, первичный и внешний ключи, индексы, связи между таблицами)",
+      "Знание SQL и умение выполнять SQL-запросы к базам данных",
+      "Будет преимуществом базовые знания Apache Spark, общее представление о потоковой репликации и обработке данных в реальном времени, понимание концепций генеративных моделей (LLM) и принципов методологии RAG"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Обрабатывать текстовые данные и прикреплённые к ним изображения для добавления в векторные базы данных платформы RAG",
+      "Участвовать в разработке инструментов и сервисов векторизации данных для RAG",
+      "Эффективно взаимодействовать в составе команды со специалистами по анализу данных и специалистами по развитию инфраструктуры"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nАналитический подход к решению задач, изучение документации и выстраивание коммуникаций с коллегами\r\nЗнание Python на начальном уровне (базовые структуры данных, стандартная библиотека, способность разобраться в существующем коде)\r\nПонимание общих принципов реляционных баз данных (таблица данных, первичный и внешний ключи, индексы, связи между таблицами)\r\nЗнание SQL и умение выполнять SQL-запросы к базам данных\r\nБудет преимуществом базовые знания Apache Spark, общее представление о потоковой репликации и обработке данных в реальном времени, понимание концепций генеративных моделей (LLM) и принципов методологии RAG\r\n\nОбязанности:\nОбрабатывать текстовые данные и прикреплённые к ним изображения для добавления в векторные базы данных платформы RAG\r\nУчаствовать в разработке инструментов и сервисов векторизации данных для RAG\r\nЭффективно взаимодействовать в составе команды со специалистами по анализу данных и специалистами по развитию инфраструктуры\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:04:51Z",
+    "deleted": false
+  },
+  {
+    "id": "a47b6d31-23ce-4655-931a-aece1c0f5a8c",
+    "external_id": 4434,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=a47b6d31-23ce-4655-931a-aece1c0f5a8c",
+    "slug": null,
+    "title": "Стажёр Data Engineer в департамент CRM, персонализации и платформенных решений",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-11-25T16:21:38.537436Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Data Engineering"
+    ],
+    "directions": [
+      "Data Engineering"
+    ],
+    "direction_id": 24,
+    "key_skills": [],
+    "technologies": [
+      "Confluence",
+      "LLM",
+      "Python",
+      "SQL"
+    ],
+    "requirements": [
+      "Опыт работы с большими данными и знание программных инструментов для анализа данных",
+      "Базовые знания реляционных баз данных и понимание различий между типами СУБД",
+      "Аналитический склад ума и способность анализировать большой объём информации",
+      "Понимание нормативных требований в области обработки данных, включая конфиденциальность и безопасность",
+      "Умение запрашивать и обрабатывать обратную связь от наставников",
+      "Будет преимуществом работа со Spark, HDFS, Airflow и опыт применения LLM в задачах"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Исправлять существующие фичи: выявлять причины остановки наполнения, исправлять логику и ставить задачи технической команде",
+      "Создавать новые фичи: определять требования к данным, формулировать прототип и ставить задачи в бэклог",
+      "Оценивать финансовую эффективность применения фичей (количество выдач, время обработки заявок, точность прогнозов и другие показатели)",
+      "Документировать информацию о новых и изменённых фичах в Confluence",
+      "Организовывать контроли качества данных: готовить бизнес-описание проверок и писать простые SQL-скрипты"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nБазовые знания SQL, Python\r\nОпыт работы с большими данными и знание программных инструментов для анализа данных\r\nБазовые знания реляционных баз данных и понимание различий между типами СУБД\r\nАналитический склад ума и способность анализировать большой объём информации\r\nНавыки межличностного общения для взаимодействия с разными отделами Банка\r\nПонимание нормативных требований в области обработки данных, включая конфиденциальность и безопасность\r\nУмение запрашивать и обрабатывать обратную связь от наставников\r\nБудет преимуществом работа со Spark, HDFS, Airflow и опыт применения LLM в задачах\n\nОбязанности:\nИсправлять существующие фичи: выявлять причины остановки наполнения, исправлять логику и ставить задачи технической команде\r\nСоздавать новые фичи: определять требования к данным, формулировать прототип и ставить задачи в бэклог\r\nОценивать финансовую эффективность применения фичей (количество выдач, время обработки заявок, точность прогнозов и другие показатели)\r\nДокументировать информацию о новых и изменённых фичах в Confluence\r\nОрганизовывать контроли качества данных: готовить бизнес-описание проверок и писать простые SQL-скрипты\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:06Z",
+    "deleted": false
+  },
+  {
+    "id": "463cade3-0642-475d-8100-ab63dcae7272",
+    "external_id": 4442,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=463cade3-0642-475d-8100-ab63dcae7272",
+    "slug": null,
+    "title": "Стажёр в управление инфраструктурных проектов",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-11-24T10:52:31.797151Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Работа в отделении"
+    ],
+    "directions": [
+      "Работа в отделении"
+    ],
+    "direction_id": 35,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание нормативной базы (СНиП, СП, ГОСТ, требования пожарной безопасности и санитарные правила)",
+      "Владение программами для архитектурного проектирования и BIM-моделирования (Revit, ArchiCAD) и инструментами для создания рабочих чертежей (AutoCAD)",
+      "Умение работать в SketchUp и 3ds Max для 3D-моделирования и визуализации"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Разрабатывать планировочные решения",
+      "Создавать визуализации и рабочую документацию раздела АР для офисов Банка",
+      "Выполнять поручения наставника и руководителя дирекции"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание нормативной базы (СНиП, СП, ГОСТ, требования пожарной безопасности и санитарные правила)\r\nВладение программами для архитектурного проектирования и BIM-моделирования (Revit, ArchiCAD) и инструментами для создания рабочих чертежей (AutoCAD)\r\nУмение работать в SketchUp и 3ds Max для 3D-моделирования и визуализации\n\nОбязанности:\nРазрабатывать планировочные решения \r\nСоздавать визуализации и рабочую документацию раздела АР для офисов Банка\r\nВыполнять поручения наставника и руководителя дирекции\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:06Z",
+    "deleted": false
+  },
+  {
+    "id": "58e478ae-8ba9-48f3-9f70-8b7f65347213",
+    "external_id": 4402,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=58e478ae-8ba9-48f3-9f70-8b7f65347213",
+    "slug": null,
+    "title": "Стажёр бизнес аналитик в департамент развития кредитования малого бизнеса",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (Москва)",
+      "city": "Москва (Москва)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "2026-11-09T15:12:42.037621Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Аналитика бизнес-процессов"
+    ],
+    "directions": [
+      "Аналитика бизнес-процессов"
+    ],
+    "direction_id": 2,
+    "key_skills": [],
+    "technologies": [
+      "Excel",
+      "PowerPoint",
+      "Python",
+      "SQL"
+    ],
+    "requirements": [
+      "Экономическое образование (в том числе финансовое дело, анализ и аудит)",
+      "Обучение на последнем курсе или недавнее окончание университета",
+      "Знание форм кредитования и понимание их отличий",
+      "Опыт анализа рынка и составления сводных отчётов",
+      "Опыт разработки, составления и согласования внутренних регламентных документов",
+      "Опыт создания презентаций, схем, аналитических и сводных таблиц в MS Excel",
+      "Уверенное владение MS Word, MS Excel, MS PowerPoint, Visio, SQL, Python"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Проводить аналитику по действующим процессам",
+      "Готовить аналитическую записку по итогам аналитики",
+      "Формировать предложения по изменению процесса и составлять бэклог",
+      "Производить расчёт эффектов",
+      "Подготавливать схему изменений, необходимых в процессе",
+      "Согласовывать изменения со смежными подразделениями",
+      "Сопровождать изменения в процессе",
+      "Участвовать в разработке сопутствующих процессов, в том числе отчётности и доработок смежных подразделений"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЭкономическое образование (в том числе финансовое дело, анализ и аудит)\r\nОбучение на последнем курсе или недавнее окончание университета\r\nЗнание форм кредитования и понимание их отличий\r\nОпыт анализа рынка и составления сводных отчётов\r\nОпыт разработки, составления и согласования внутренних регламентных документов\r\nОпыт создания презентаций, схем, аналитических и сводных таблиц в MS Excel\r\nУверенное владение MS Word, MS Excel, MS PowerPoint, Visio, SQL, Python\r\nНавыки описания бизнес-процессов и составления технических заданий\r\nНавыки проведения презентаций и встреч\r\nНавыки коммуникации\r\n\nОбязанности:\nПроводить аналитику по действующим процессам\r\nГотовить аналитическую записку по итогам аналитики\r\nФормировать предложения по изменению процесса и составлять бэклог\r\nПроизводить расчёт эффектов\r\nПодготавливать схему изменений, необходимых в процессе\r\nСогласовывать изменения со смежными подразделениями\r\nСопровождать изменения в процессе\r\nУчаствовать в разработке сопутствующих процессов, в том числе отчётности и доработок смежных подразделений\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:06Z",
+    "deleted": false
+  },
+  {
+    "id": "0223a962-f96f-49fa-970d-33e688ab8625",
+    "external_id": 4385,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=0223a962-f96f-49fa-970d-33e688ab8625",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Курган (Курганская область)",
+      "city": "Курган (Курганская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-11-05T14:21:10.614093Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Аналитический склад ума",
+      "Желание развиваться в сфере продаж"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением банка",
+      "Проводить консультации по продуктам банка",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nАналитический склад ума\r\nЖелание развиваться в сфере продаж\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением банка\r\nПроводить консультации по продуктам банка\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:06Z",
+    "deleted": false
+  },
+  {
+    "id": "1f603a6c-40ce-4596-9f2c-ef109922cf68",
+    "external_id": 4183,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=1f603a6c-40ce-4596-9f2c-ef109922cf68",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Курган (Курганская область)",
+      "city": "Курган (Курганская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-09-30T15:34:31.990473Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Работа в отделении"
+    ],
+    "directions": [
+      "Работа в отделении"
+    ],
+    "direction_id": 35,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Желание развиваться в сфере продаж",
+      "Аналитический склад ума"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением Банка",
+      "Проводить консультации по продуктам Банка",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nЖелание развиваться в сфере продаж\r\nАналитический склад ума\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением Банка\r\nПроводить консультации по продуктам Банка\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:06Z",
+    "deleted": false
+  },
+  {
+    "id": "037942a1-093d-4f38-87fc-d447a6528169",
+    "external_id": 4182,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=037942a1-093d-4f38-87fc-d447a6528169",
+    "slug": null,
+    "title": "Стажёр по операционно-сервисной поддержке",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Абакан (Хакасия)",
+      "city": "Абакан (Хакасия)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-09-03T09:37:43.499609Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Работа в отделении"
+    ],
+    "directions": [
+      "Работа в отделении"
+    ],
+    "direction_id": 35,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Знание MS Office",
+      "Желание развиваться в сфере продаж",
+      "Аналитический склад ума"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Работать с входящим потоком клиентов",
+      "Работать с терминалом и приложением Банка",
+      "Проводить консультации по продуктам Банка",
+      "Помогать клиентам в проведении банковских операций на клиентских устройствах"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nЗнание MS Office\r\nНавыки ведения переговоров\r\nЖелание развиваться в сфере продаж\r\nАналитический склад ума\n\nОбязанности:\nРаботать с входящим потоком клиентов\r\nРаботать с терминалом и приложением Банка\r\nПроводить консультации по продуктам Банка\r\nПомогать клиентам в проведении банковских операций на клиентских устройствах\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:07Z",
+    "deleted": false
+  },
+  {
+    "id": "a673ed50-604c-426c-a456-00cc84dc0634",
+    "external_id": 4093,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=a673ed50-604c-426c-a456-00cc84dc0634",
+    "slug": null,
+    "title": "Стажер канала привлечение",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Смоленск (Смоленская область)",
+      "city": "Смоленск (Смоленская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-08-18T12:12:44.453143Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Грамотная и уверенная речь",
+      "Готовность искать индивидуальный подход к клиенту"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Назначать встречи потенциальным клиентам",
+      "Координировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в Банк",
+      "Участвовать во встречах с клиентами совместно с действующими менеджерами канала"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nГрамотная и уверенная речь\nГотовность искать индивидуальный подход к клиенту\nНавыки планирования своего времени\nЗнание основных этапов продаж будет преимуществом\nОпыт в сфере продаж будет преимуществом\nОпыт сервисно-информационного обслуживания клиентов в телефонном центре будет преимуществом\n\nОбязанности:\nНазначать встречи потенциальным клиентам\r\nКоординировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в Банк\r\nУчаствовать во встречах с клиентами совместно с действующими менеджерами канала\n\nУсловия:\nТрудоустройство по ТК\nДМС с топовыми клиниками с первого дня работы\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\nКорпоративы, тусовки и фирменный мерч в подарок\nВозможность поработать над продуктами с миллионной аудиторией\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:07Z",
+    "deleted": false
+  },
+  {
+    "id": "094bd159-279d-41d7-b0d9-ec9ec7e2afcb",
+    "external_id": 3284,
+    "url": "https://alfabank.ru/alfafuture/ichoosealfa/vacancies/?rp-vacancy=094bd159-279d-41d7-b0d9-ec9ec7e2afcb",
+    "slug": null,
+    "title": "Стажёр канала привлечения в департамент продаж и развития малого и микробизнеса",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": "https://alfabank.ru",
+      "logo": null
+    },
+    "employer_id": "alfa",
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Калуга (Калужская область)",
+      "city": "Калуга (Калужская область)",
+      "metro": []
+    },
+    "experience": {
+      "raw": "Без опыта",
+      "min_years": 0,
+      "max_years": 0,
+      "level": "intern"
+    },
+    "employment": "INTERNSHIP",
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "2026-07-13T13:39:18.120038Z",
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [
+      "Корпоративные продажи"
+    ],
+    "directions": [
+      "Корпоративные продажи"
+    ],
+    "direction_id": 7,
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Грамотная и уверенная речь",
+      "Готовность искать индивидуальный подход к клиенту",
+      "Будет преимуществом знание основных этапов продаж; опыт в сфере продаж; опыт сервисно-информационного обслуживания клиентов в телефонном центре"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Назначать встречи потенциальным клиентам",
+      "Координировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в банк",
+      "Участвовать во встречах с клиентами совместно с действующими менеджерами канала"
+    ],
+    "conditions": [
+      "Трудоустройство по ТК",
+      "ДМС с топовыми клиниками с первого дня работы",
+      "Модный офис в Москве, Питере, Екатеринбурге и Сочи",
+      "Корпоративы, тусовки и фирменный мерч в подарок",
+      "Возможность поработать над продуктами с миллионной аудиторией",
+      "Поддержка и помощь персонального ментора"
+    ],
+    "stack": [],
+    "about_company": "",
+    "general_info": [],
+    "notes": [],
+    "other_sections": [],
+    "description": "Требования:\nГрамотная и уверенная речь\r\nГотовность искать индивидуальный подход к клиенту\r\nНавыки планирования своего времени\r\nБудет преимуществом знание основных этапов продаж; опыт в сфере продаж; опыт сервисно-информационного обслуживания клиентов в телефонном центре\n\nОбязанности:\nНазначать встречи потенциальным клиентам\r\nКоординировать закреплённую территорию с целью проведения деловых встреч и привлечения клиентов в банк\r\nУчаствовать во встречах с клиентами совместно с действующими менеджерами канала\n\nУсловия:\nТрудоустройство по ТК\r\nДМС с топовыми клиниками с первого дня работы\r\nМодный офис в Москве, Питере, Екатеринбурге и Сочи\r\nКорпоративы, тусовки и фирменный мерч в подарок\r\nВозможность поработать над продуктами с миллионной аудиторией\r\nПоддержка и помощь персонального ментора",
+    "raw_api_keys": {
+      "list": [
+        "businessLine",
+        "city",
+        "direction",
+        "externalId",
+        "name",
+        "salary",
+        "type",
+        "updatedAt",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ],
+      "detail": [
+        "active",
+        "businessLine",
+        "city",
+        "conditions",
+        "direction",
+        "name",
+        "requirements",
+        "responsibilities",
+        "salary",
+        "type",
+        "uuid",
+        "workExperience",
+        "workFormat",
+        "workType"
+      ]
+    },
+    "search_scope": "alfa",
+    "parse_meta": {
+      "quality": 100,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-10T07:07:18Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-10T07:07:07Z",
+    "deleted": false
+  }
+]
