@@ -16,19 +16,17 @@
 # 1. Переменные окружения (если файла ещё нет)
 copy apps/api/.env.example apps/api/.env
 
-# 2. База данных
-docker compose up -d db
-
-# 3. Зависимости
+# 2. Зависимости
 npm install
 
-# 4. Схема и демо-данные
-npm run db:migrate
-npm run db:seed
+# 3. База данных, схема и демо-данные (4 учётные записи)
+npm run db:setup
 
-# 5. Запуск frontend + backend
+# 4. Запуск frontend + backend
 npm run dev
 ```
+
+`db:setup` пересоздаёт демо-данные и создаёт все четыре учётные записи. Если нужно применить только миграции, без сброса данных: `npm run db:deploy`.
 
 Откройте:
 
@@ -125,7 +123,8 @@ npm run db:reset       # сброс схемы и данных
 ## Troubleshooting
 
 - **Порт 6432 занят:** измените порт в `docker-compose.yml` и `apps/api/.env`.
-- **Docker не запущен:** откройте Docker Desktop и повторите `docker compose up -d db`.
-- **База пустая:** выполните `npm run db:migrate && npm run db:seed`.
+- **Docker не запущен:** откройте Docker Desktop и повторите `npm run db:up`.
+- **База пустая:** выполните `npm run db:setup`.
+- **На другом компьютере не входят партнёр или школьник:** значит, база осталась от старой версии. Выполните `npm run db:deploy && npm run db:seed` — миграция добавит роли, а seed создаст все 4 учётные записи. Seed пересоздаёт демо-данные.
 - **Frontend не видит API:** проверьте, что API работает на `http://localhost:3000`, и что Vite proxy `/api` настроен.
 - **Ошибка Prisma:** `npm run prisma:generate -w @tvia/api`.

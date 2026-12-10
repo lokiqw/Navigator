@@ -11,9 +11,11 @@
     "dev:web": "npm run dev -w @tvia/web",
     "dev:api": "npm run start:dev -w @tvia/api",
     "build": "npm run build -w @tvia/contracts && npm run build -w @tvia/api && npm run build -w @tvia/web",
-    "db:up": "docker compose up -d db",
+    "db:up": "docker compose up -d --wait db",
     "db:down": "docker compose down",
     "db:migrate": "npm run prisma:migrate -w @tvia/api",
+    "db:deploy": "npm run prisma:deploy -w @tvia/api",
+    "db:setup": "npm run db:up && npm run db:deploy && npm run db:seed",
     "db:seed": "npm run prisma:seed -w @tvia/api",
     "db:reset": "npm run prisma:reset -w @tvia/api"
   },

@@ -5,12 +5,12 @@
 ## 1. Запуск
 
 ```bash
-docker compose up -d db
 npm install
-npm run db:migrate
-npm run db:seed
+npm run db:setup
 npm run dev
 ```
+
+`db:setup` поднимает PostgreSQL, применяет миграции и пересоздаёт демо-данные вместе с четырьмя учётными записями. Если данные сбрасывать нельзя, используйте `npm run db:deploy`.
 
 Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 
