@@ -18,6 +18,7 @@ export class AdminService {
         role: true,
         isBlocked: true,
         createdAt: true,
+        organization: { select: { id: true, name: true, type: true } },
         profile: {
           select: {
             firstName: true,
@@ -36,7 +37,16 @@ export class AdminService {
     const profile = await this.prisma.profile.findUnique({
       where: { userId },
       include: {
-        user: { select: { id: true, email: true, role: true, isBlocked: true, createdAt: true } },
+        user: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isBlocked: true,
+            createdAt: true,
+            organization: { select: { id: true, name: true, type: true } },
+          },
+        },
         skills: true,
         exams: true,
         achievements: true,
@@ -75,7 +85,7 @@ export class AdminService {
   async stats() {
     const [users, students, opportunities, published, goals, tasks] = await Promise.all([
       this.prisma.user.count(),
-      this.prisma.user.count({ where: { role: 'STUDENT' } }),
+      this.prisma.user.count({ where: { role: { in: ['SCHOOLCHILD', 'STUDENT'] } } }),
       this.prisma.opportunity.count(),
       this.prisma.opportunity.count({ where: { status: 'PUBLISHED' } }),
       this.prisma.goal.count({ where: { status: 'ACTIVE' } }),

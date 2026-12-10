@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
+import { useAuth } from '../lib/auth';
 import { Badge, Button, Card, ErrorText, PageHeader, Spinner } from '../components/ui';
 import { formatDate, importanceLabels, typeLabels } from '../lib/labels';
 
@@ -23,6 +24,7 @@ interface Opportunity {
   category: string;
   subjectArea?: string | null;
   format: string;
+  funding?: string | null;
   cost: number;
   region?: string | null;
   ageMin?: number | null;
@@ -44,6 +46,8 @@ const importanceOrder = ['MANDATORY', 'DESIRABLE', 'ADVANTAGE'];
 export default function OpportunityPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { user } = useAuth();
   const [message, setMessage] = useState('');
   const opportunity = useQuery({
     queryKey: ['opportunity', id],
@@ -62,6 +66,15 @@ export default function OpportunityPage() {
     onSuccess: () => {
       setMessage('Цель добавлена. Переходим к целям…');
       setTimeout(() => navigate('/goals'), 700);
+    },
+  });
+
+  const addAchievement = useMutation({
+    mutationFn: ({ opportunityId, outcome }: { opportunityId: string; outcome: 'COMPLETED' | 'ADMITTED' }) =>
+      api.post('/me/profile/achievements/from-opportunity', { opportunityId, outcome }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['profile'] });
+      setMessage('Достижение добавлено в профиль');
     },
   });
 
@@ -93,8 +106,20 @@ export default function OpportunityPage() {
                 <dd className="font-semibold text-right">{item.organization?.name ?? '—'}</dd>
               </div>
               <div className="flex justify-between gap-3">
+                <dt className="muted">Основа обучения</dt>
+                <dd className="font-semibold">
+                  {item.funding === 'BOTH'
+                    ? 'Бюджет и платно'
+                    : item.funding === 'FREE'
+                      ? 'Бесплатно'
+                      : item.funding === 'PAID'
+                        ? 'Платно'
+                        : '—'}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
                 <dt className="muted">Стоимость</dt>
-                <dd className="font-semibold">{item.cost === 0 ? 'Бесплатно' : `${item.cost} ₽`}</dd>
+                <dd className="font-semibold">{item.cost === 0 ? 'Уточняйте на сайте' : `${item.cost} ₽`}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="muted">Регистрация до</dt>
@@ -125,11 +150,42 @@ export default function OpportunityPage() {
           </Card>
 
           <Card>
-            <Button className="w-full" onClick={() => addGoal.mutate(item)} disabled={addGoal.isPending}>
-              {addGoal.isPending ? 'Добавляем…' : 'Добавить в цели'}
-            </Button>
-            {message ? <div className="text-sm font-semibold mt-3">{message}</div> : null}
+            {user?.role !== 'PARTNER' ? (
+              <Button className="w-full" onClick={() => addGoal.mutate(item)} disabled={addGoal.isPending}>
+                {addGoal.isPending ? 'Добавляем…' : 'Добавить в цели'}
+              </Button>
+            ) : null}
+
+            {user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT' ? (
+              <div className="grid gap-2 mt-3">
+                {item.type === 'COURSE' || item.type === 'INTERNSHIP' ? (
+                  <Button
+                    variant="secondary"
+                    className="w-full"
+                    style={{ background: '#fff' }}
+                    onClick={() => addAchievement.mutate({ opportunityId: item.id, outcome: 'COMPLETED' })}
+                    disabled={addAchievement.isPending}
+                  >
+                    Я прошёл(а)
+                  </Button>
+                ) : null}
+                {item.type === 'PROGRAM' ? (
+                  <Button
+                    variant="secondary"
+                    className="w-full"
+                    style={{ background: '#fff' }}
+                    onClick={() => addAchievement.mutate({ opportunityId: item.id, outcome: 'ADMITTED' })}
+                    disabled={addAchievement.isPending}
+                  >
+                    Я поступил(а)
+                  </Button>
+                ) : null}
+              </div>
+            ) : null}
+
+            {message ? <div className="text-sm text-[var(--color-success)] mt-3">{message}</div> : null}
             {addGoal.error ? <ErrorText>{addGoal.error.message}</ErrorText> : null}
+            {addAchievement.error ? <ErrorText>{addAchievement.error.message}</ErrorText> : null}
             {item.sourceUrl ? (
               <a
                 href={item.sourceUrl}

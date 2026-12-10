@@ -1,4 +1,4 @@
-# Реализация demo-scope T-Via (09.12.2026)
+# Реализация demo-scope T-Via (10.12.2026)
 
 **Назначение:** зафиксировать, что реально реализовано к защите, чем demo отличается от целевой архитектуры и какие шаги остаются после 12.12.2026.
 
@@ -15,19 +15,21 @@ npm run dev
 Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 
 Демо-доступы:
-- студент: `student@tvia.local` / `student12345`;
+- школьник: `student@tvia.local` / `student12345`;
+- партнёр: `partner@tvia.local` / `partner12345`;
 - администратор: `admin@tvia.local` / `admin12345`.
 
 ## 2. Реализованные модули
 
 | Модуль | Что реализовано |
 |---|---|
-| Auth | Регистрация с 14 лет, согласие для 14–17, вход, JWT, роли, блокировка |
-| Profile | Основные данные, образование, интересы, свободные навыки, экзамены, достижения, проекты, предпочтения, полнота профиля |
-| Catalog | 20+ демо-возможностей, поиск, фильтры, карточка, организации, требования трёх уровней |
+| Auth | Регистрация с 14 лет, согласие для 14–17, вход, JWT, роли Школьник/Студент/Партнёр/Администратор, блокировка |
+| Profile | Основные данные, образование, интересы, свободные навыки, экзамены, достижения (self-declared и по действию на платформе), проекты, предпочтения, полнота профиля |
+| Catalog | 24 реальные возможности, разделы «Образование»/«Стажировки», поиск, фильтры, основа обучения, карточка, организации, требования трёх уровней |
+| Partner | Кабинет организации, публикация и редактирование активностей, привязка к своей организации |
 | Recommendation | Детерминированный движок, обязательные/желательные/преимущества, объяснения, `INSUFFICIENT_DATA`, ранжирование |
-| Planning | До трёх целей, основная цель, генерация и пересборка траектории, статусы задач, прогресс |
-| Calendar | Месячная сетка, дедлайны, задачи, in-app напоминания, пользовательские события |
+| Planning | До трёх целей, основная цель, генерация и пересборка траектории, статусы задач, удаление задач, прогресс |
+| Calendar | Месячная сетка, дедлайны, задачи, in-app напоминания, создание и удаление пользовательских событий |
 | Admin | Пользователи, блокировка, просмотр профиля с аудитом, каталог, публикация/архив, статистика, аудит |
 | Ingestion | CSV/JSON/RSS, источники, ручной запуск, staging, дедупликация, одобрение/отклонение |
 | Audit | `ADMIN_VIEW_PROFILE`, `ADMIN_BLOCK_USER`, `ADMIN_RUN_IMPORT`, `ADMIN_APPROVE_IMPORT`, `ADMIN_REJECT_IMPORT` |
@@ -47,14 +49,20 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 - `POST /api/v1/me/profile/exams`
 - `DELETE /api/v1/me/profile/exams/:id`
 - `POST /api/v1/me/profile/achievements`
+- `POST /api/v1/me/profile/achievements/from-opportunity`
 - `DELETE /api/v1/me/profile/achievements/:id`
 - `POST /api/v1/me/profile/projects`
 - `DELETE /api/v1/me/profile/projects/:id`
 
 ### Catalog
-- `GET /api/v1/opportunities`
+- `GET /api/v1/opportunities` (`group=education|internship`, `funding=FREE|PAID|BOTH`)
 - `GET /api/v1/opportunities/:id`
 - `GET /api/v1/opportunities/organizations`
+
+### Partner
+- `GET /api/v1/partner/opportunities`
+- `POST /api/v1/partner/opportunities`
+- `PATCH /api/v1/partner/opportunities/:id`
 
 ### Recommendations
 - `GET /api/v1/me/recommendations`
@@ -67,6 +75,7 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 - `POST /api/v1/me/goals/:id/roadmap`
 - `GET /api/v1/me/roadmaps/:id`
 - `PATCH /api/v1/me/roadmaps/:id/tasks/:taskId`
+- `DELETE /api/v1/me/roadmaps/:id/tasks/:taskId`
 - `GET /api/v1/me/dashboard`
 
 ### Calendar

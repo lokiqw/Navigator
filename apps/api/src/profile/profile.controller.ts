@@ -4,6 +4,8 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { ZodPipe } from '../common/zod.pipe';
 import {
+  AchievementFromOpportunityInput,
+  AchievementFromOpportunitySchema,
   AchievementInput,
   AchievementInputSchema,
   AuthUser,
@@ -61,6 +63,14 @@ export class ProfileController {
     @Body(new ZodPipe(AchievementInputSchema)) input: AchievementInput,
   ) {
     return this.profile.addAchievement(user.id, input);
+  }
+
+  @Post('achievements/from-opportunity')
+  addAchievementFromOpportunity(
+    @CurrentUser() user: AuthUser,
+    @Body(new ZodPipe(AchievementFromOpportunitySchema)) input: AchievementFromOpportunityInput,
+  ) {
+    return this.profile.addAchievementFromOpportunity(user.id, input);
   }
 
   @Delete('achievements/:id')

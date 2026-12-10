@@ -8,6 +8,8 @@ export interface SessionUser {
   role: Role;
   firstName: string;
   lastName: string;
+  organizationId?: string | null;
+  organizationName?: string | null;
 }
 
 interface AuthContextValue {

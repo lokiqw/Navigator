@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { evaluateOpportunity, GoalSnapshot, OpportunitySnapshot, ProfileSnapshot } from './recommendation.engine';
 
@@ -12,6 +12,7 @@ export class RecommendationService {
       include: { skills: true, exams: true },
     });
     if (!profile) throw new NotFoundException('Профиль не найден');
+    if (!profile.birthDate) throw new BadRequestException('Укажите дату рождения в профиле');
 
     const goals = await this.prisma.goal.findMany({
       where: { userId, status: 'ACTIVE' },

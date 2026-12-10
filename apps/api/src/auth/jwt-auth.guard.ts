@@ -26,7 +26,12 @@ export class JwtAuthGuard implements CanActivate {
       if (!user || user.isBlocked) {
         throw new UnauthorizedException('Сессия недействительна');
       }
-      request.user = { id: user.id, email: user.email, role: user.role };
+      request.user = {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+        organizationId: user.organizationId,
+      };
       return true;
     } catch {
       throw new UnauthorizedException('Сессия недействительна');

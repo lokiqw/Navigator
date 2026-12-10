@@ -58,6 +58,15 @@ export default function GoalDetailPage() {
     },
   });
 
+  const deleteTask = useMutation({
+    mutationFn: (taskId: string) => api.del(`/me/roadmaps/${roadmap?.id}/tasks/${taskId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['calendar'] });
+    },
+  });
+
   if (goals.isLoading) return <Spinner />;
   if (!goal) {
     return (
@@ -181,6 +190,15 @@ export default function GoalDetailPage() {
                         Пропустить
                       </Button>
                     ) : null}
+                    <Button
+                      variant="danger"
+                      className="text-xs"
+                      onClick={() => {
+                        if (window.confirm('Удалить задачу?')) deleteTask.mutate(task.id);
+                      }}
+                    >
+                      Удалить
+                    </Button>
                   </div>
                 </div>
               </div>

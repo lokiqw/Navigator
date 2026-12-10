@@ -2,7 +2,7 @@ import { FormEvent, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { Badge, Button, Card, ErrorText, PageHeader, Spinner } from '../components/ui';
-import { formatDate, formatDateTime, typeLabels } from '../lib/labels';
+import { formatDateTime, opportunityStatusLabels, roleLabels, typeLabels } from '../lib/labels';
 
 interface Stats {
   users: number;
@@ -19,6 +19,7 @@ interface AdminUser {
   role: string;
   isBlocked: boolean;
   createdAt: string;
+  organization?: { id: string; name: string; type: string } | null;
   profile?: {
     firstName: string;
     lastName: string;
@@ -221,7 +222,7 @@ export default function AdminPage() {
       <div className="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6">
         {[
           ['Пользователи', stats.data?.users ?? 0],
-          ['Студенты', stats.data?.students ?? 0],
+          ['Учащиеся', stats.data?.students ?? 0],
           ['Возможности', stats.data?.opportunities ?? 0],
           ['Опубликовано', stats.data?.published ?? 0],
           ['Цели', stats.data?.goals ?? 0],
@@ -272,8 +273,11 @@ export default function AdminPage() {
                         {user.profile ? `${user.profile.firstName} ${user.profile.lastName}` : 'Без профиля'}
                       </div>
                       <div className="text-xs muted">{user.email}</div>
+                      {user.organization ? (
+                        <div className="text-xs muted">{user.organization.name}</div>
+                      ) : null}
                     </td>
-                    <td>{user.role}</td>
+                    <td>{roleLabels[user.role] ?? user.role}</td>
                     <td>
                       <Badge tone={user.isBlocked ? 'red' : 'green'}>
                         {user.isBlocked ? 'Заблокирован' : 'Активен'}
@@ -342,7 +346,7 @@ export default function AdminPage() {
                       <td>{typeLabels[item.type] ?? item.type}</td>
                       <td>
                         <Badge tone={item.status === 'PUBLISHED' ? 'green' : item.status === 'ARCHIVED' ? 'red' : 'yellow'}>
-                          {item.status}
+                          {opportunityStatusLabels[item.status] ?? item.status}
                         </Badge>
                       </td>
                       <td>

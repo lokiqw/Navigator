@@ -15,6 +15,8 @@ export class CatalogService {
     educationLevel?: string;
     region?: string;
     sort?: string;
+    group?: string;
+    funding?: string;
   }) {
     const where: Prisma.OpportunityWhereInput = { status: 'PUBLISHED' };
     if (query.q) {
@@ -25,6 +27,18 @@ export class CatalogService {
       ];
     }
     if (query.type) where.type = query.type as never;
+    if (query.group === 'internship') {
+      where.type = 'INTERNSHIP';
+    } else if (query.group === 'education') {
+      where.type = { in: ['OLYMPIAD', 'CONTEST', 'HACKATHON', 'COURSE', 'PROGRAM'] };
+    }
+    if (query.funding === 'FREE') {
+      where.funding = { in: ['FREE', 'BOTH'] };
+    } else if (query.funding === 'PAID') {
+      where.funding = { in: ['PAID', 'BOTH'] };
+    } else if (query.funding === 'BOTH') {
+      where.funding = 'BOTH';
+    }
     if (query.format) where.format = query.format;
     if (query.maxCost) where.cost = { lte: Number(query.maxCost) };
     if (query.educationLevel) where.educationLevel = { contains: query.educationLevel, mode: 'insensitive' };
@@ -64,6 +78,30 @@ export class CatalogService {
       orderBy: { updatedAt: 'desc' },
       include: { organization: true, _count: { select: { requirements: true } } },
     });
+  }
+
+  async partnerList(organizationId: string) {
+    return this.prisma.opportunity.findMany({
+      where: { organizationId },
+      orderBy: { updatedAt: 'desc' },
+      include: { organization: true, _count: { select: { requirements: true } } },
+    });
+  }
+
+  async createForOrganization(organizationId: string, input: OpportunityInput) {
+    return this.create({
+      ...input,
+      organizationId,
+      status: 'PUBLISHED',
+    });
+  }
+
+  async updateForOrganization(organizationId: string, id: string, input: OpportunityInput) {
+    const existing = await this.prisma.opportunity.findUnique({ where: { id } });
+    if (!existing || existing.organizationId !== organizationId) {
+      throw new NotFoundException('Возможность не найдена');
+    }
+    return this.update(id, { ...input, organizationId });
   }
 
   async create(input: OpportunityInput) {
@@ -118,6 +156,7 @@ export class CatalogService {
       description: input.description,
       type: input.type as never,
       status: input.status as never,
+      funding: input.funding as never,
       category: input.category,
       subjectArea: input.subjectArea,
       format: input.format,

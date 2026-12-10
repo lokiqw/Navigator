@@ -54,6 +54,11 @@ export default function CalendarPage() {
     },
   });
 
+  const deleteEvent = useMutation({
+    mutationFn: (eventId: string) => api.del(`/me/calendar/events/${eventId}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['calendar'] }),
+  });
+
   const grouped = useMemo(() => {
     const map = new Map<string, CalendarEvent[]>();
     for (const event of calendar.data?.events ?? []) {
@@ -166,8 +171,20 @@ export default function CalendarPage() {
               <div className="space-y-2">
                 {selectedEvents.map((event) => (
                   <div key={event.id} className="rounded-xl border border-[var(--color-border)] p-3">
-                    <div className="text-sm font-semibold">{event.title}</div>
-                    <div className="text-xs muted mt-1">{event.type === 'TASK' ? 'Задача' : event.type === 'DEADLINE' ? 'Дедлайн' : 'Событие'}</div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-semibold">{event.title}</div>
+                        <div className="text-xs muted mt-1">{event.type === 'TASK' ? 'Задача' : event.type === 'DEADLINE' ? 'Дедлайн' : 'Событие'}</div>
+                      </div>
+                      {event.sourceType === 'CUSTOM' && event.sourceId ? (
+                        <button
+                          className="text-xs text-[var(--color-danger)]"
+                          onClick={() => deleteEvent.mutate(event.sourceId!)}
+                        >
+                          Удалить
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
                 ))}
               </div>

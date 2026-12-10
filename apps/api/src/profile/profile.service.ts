@@ -1,7 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import {
+  AchievementFromOpportunityInput,
   AchievementInput,
   ExamInput,
   ProfileUpdateInput,
@@ -19,7 +20,10 @@ export class ProfileService {
       include: {
         skills: { orderBy: { name: 'asc' } },
         exams: { orderBy: { year: 'desc' } },
-        achievements: { orderBy: { year: 'desc' } },
+        achievements: {
+          orderBy: { year: 'desc' },
+          include: { opportunity: { select: { id: true, title: true, type: true } } },
+        },
         projects: { orderBy: { title: 'asc' } },
       },
     });
@@ -97,6 +101,42 @@ export class ProfileService {
     return this.prisma.achievement.create({ data: { ...input, profileId: profile.id } });
   }
 
+  async addAchievementFromOpportunity(userId: string, input: AchievementFromOpportunityInput) {
+    const profile = await this.requireProfile(userId);
+    const opportunity = await this.prisma.opportunity.findUnique({
+      where: { id: input.opportunityId },
+      select: { id: true, title: true, type: true, subjectArea: true },
+    });
+    if (!opportunity) throw new NotFoundException('Возможность не найдена');
+
+    const isAdmission = input.outcome === 'ADMITTED';
+    if (isAdmission && opportunity.type !== 'PROGRAM') {
+      throw new BadRequestException('Поступление доступно только для образовательных программ');
+    }
+    if (!isAdmission && !['COURSE', 'INTERNSHIP'].includes(opportunity.type)) {
+      throw new BadRequestException('Прохождение доступно для курсов и стажировок');
+    }
+
+    const type = isAdmission ? 'Поступление' : 'Прохождение';
+    const existing = await this.prisma.achievement.findFirst({
+      where: { profileId: profile.id, opportunityId: opportunity.id, type },
+    });
+    if (existing) return existing;
+
+    return this.prisma.achievement.create({
+      data: {
+        profileId: profile.id,
+        opportunityId: opportunity.id,
+        title: `${type}: ${opportunity.title}`,
+        type,
+        year: new Date().getFullYear(),
+        result: isAdmission ? 'Зачислен' : 'Завершено',
+        subjectArea: opportunity.subjectArea,
+        source: 'PLATFORM_ACTION',
+      },
+    });
+  }
+
   async removeAchievement(userId: string, achievementId: string) {
     const profile = await this.requireProfile(userId);
     const item = await this.prisma.achievement.findFirst({
@@ -137,7 +177,7 @@ export class ProfileService {
   private completeness(profile: {
     firstName: string;
     lastName: string;
-    birthDate: Date;
+    birthDate: Date | null;
     region: string;
     educationLevel: string | null;
     institution: string | null;
