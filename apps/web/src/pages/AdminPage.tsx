@@ -240,7 +240,7 @@ export default function AdminPage() {
             key={item.key}
             onClick={() => setTab(item.key)}
             className={`rounded-full px-4 py-2 text-sm font-semibold ${
-              tab === item.key ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
+              tab === item.key ? 'bg-black text-white' : 'bg-[var(--color-surface)]'
             }`}
           >
             {item.label}

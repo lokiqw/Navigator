@@ -310,9 +310,10 @@ export default function ProfilePage() {
               <div key={exam.id} className="flex items-center justify-between rounded-xl border border-[var(--color-border)] px-3 py-2">
                 <div>
                   <span className="font-semibold">{exam.subject}</span>
-                  <span className="text-xs muted ml-2">
-                    {exam.score}/{exam.maxScore}, {exam.year}
+                  <span className="text-sm font-bold text-[var(--color-text)] ml-2">
+                    {exam.score}/{exam.maxScore}
                   </span>
+                  <span className="text-xs muted ml-1">, {exam.year}</span>
                 </div>
                 <button className="text-xs text-[var(--color-danger)]" onClick={() => removeExam.mutate(exam.id)}>
                   Удалить

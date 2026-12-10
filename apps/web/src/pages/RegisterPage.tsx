@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { RegisterInput, RegisterSchema, ageFromBirthDate } from '@tvia/contracts';
 import { useAuth } from '../lib/auth';
 import { Button, ErrorText, Input } from '../components/ui';
+import { PublicHeader } from '../components/PublicHeader';
 
 export default function RegisterPage() {
   const { register: registerUser } = useAuth();
@@ -45,42 +46,15 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[1fr_1.1fr]">
-      <div className="hidden lg:flex flex-col justify-between bg-black text-white p-12">
-        <div className="flex items-center gap-3">
-          <div className="h-12 w-12 rounded-2xl bg-[var(--color-primary)] text-black flex items-center justify-center font-black text-2xl">
-            T
-          </div>
-          <span className="text-2xl font-black">T-Via</span>
-        </div>
-        <div>
-          <div className="text-5xl font-black leading-[1.05] max-w-lg">
-            Соберите профиль.
-            <br />
-            Получите план.
-          </div>
-          <ul className="mt-8 space-y-3 text-white/80">
-            <li>• Олимпиады, курсы, программы и стажировки</li>
-            <li>• Объяснимые рекомендации по вашим требованиям</li>
-            <li>• Траектория с задачами и дедлайнами</li>
-          </ul>
-        </div>
-        <div className="text-sm text-white/50">
-          Регистрация с 14 лет. Для 14–17 лет требуется согласие законного представителя.
-        </div>
-      </div>
-
-      <div className="flex items-center justify-center p-6">
-        <div className="w-full max-w-xl">
-          <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="h-10 w-10 rounded-xl bg-[var(--color-primary)] flex items-center justify-center font-black text-xl">
-              T
-            </div>
-            <span className="text-xl font-black">T-Via</span>
-          </div>
-
+    <div className="auth-page">
+      <PublicHeader />
+      <main className="auth-main page-shell">
+        <div className="auth-card auth-card--wide">
           <h1 className="text-3xl font-extrabold tracking-tight">Регистрация</h1>
-          <p className="muted mt-2 mb-8">Заполните основные данные. Профиль можно уточнить позже.</p>
+          <p className="muted mt-2 mb-8">
+            Заполните основные данные. Профиль можно уточнить позже.
+            Для пользователей 14–17 лет требуется согласие законного представителя.
+          </p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
@@ -123,7 +97,7 @@ export default function RegisterPage() {
             </div>
 
             {isMinor ? (
-              <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-primary-soft)] p-4 space-y-3">
+              <div className="rounded-2xl bg-white p-4 space-y-3">
                 <div className="text-sm font-semibold">
                   Вам {age} лет. Для регистрации нужно согласие законного представителя.
                 </div>
@@ -150,12 +124,12 @@ export default function RegisterPage() {
 
           <div className="mt-6 text-sm muted">
             Уже есть аккаунт?{' '}
-            <Link to="/login" className="font-semibold text-black underline decoration-[var(--color-primary)] decoration-2 underline-offset-4">
+            <Link to="/login" className="font-semibold text-[var(--color-accent)]">
               Войти
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

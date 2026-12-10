@@ -20,6 +20,13 @@ interface Opportunity {
   _count?: { requirements: number };
 }
 
+function typeBadgeClass(type: string) {
+  if (type === 'HACKATHON' || type === 'PROGRAM') return 'badge-type-purple';
+  if (type === 'OLYMPIAD' || type === 'COURSE') return 'badge-type-yellow';
+  if (type === 'INTERNSHIP') return 'badge-type-dark';
+  return '';
+}
+
 export default function CatalogPage() {
   const [q, setQ] = useState('');
   const [type, setType] = useState('');
@@ -82,12 +89,14 @@ export default function CatalogPage() {
         {(opportunities.data?.items ?? []).map((item) => (
           <Link key={item.id} to={`/catalog/${item.id}`} className="card p-5 hover:shadow-md transition-shadow flex flex-col">
             <div className="flex items-start justify-between gap-3">
-              <Badge tone="yellow">{typeLabels[item.type] ?? item.type}</Badge>
-              {item.cost === 0 ? <Badge tone="green">Бесплатно</Badge> : <Badge>{item.cost} ₽</Badge>}
+              <Badge className={typeBadgeClass(item.type)}>{typeLabels[item.type] ?? item.type}</Badge>
+              <Badge className={item.cost === 0 ? 'badge-free' : 'badge-paid'}>
+                {item.cost === 0 ? 'Бесплатно' : `${item.cost} ₽`}
+              </Badge>
             </div>
             <h2 className="text-lg font-extrabold mt-3 leading-tight">{item.title}</h2>
             <div className="text-sm muted mt-1">{item.organization?.name ?? 'Организатор не указан'}</div>
-            <p className="text-sm muted mt-3 line-clamp-3 flex-1">{item.description}</p>
+            <p className="text-sm text-[var(--color-text)] mt-3 line-clamp-3 flex-1">{item.description}</p>
             <div className="flex flex-wrap gap-2 mt-4 text-xs muted">
               <span>{item.format === 'ONLINE' ? 'Онлайн' : item.format === 'OFFLINE' ? 'Офлайн' : 'Гибрид'}</span>
               {item.subjectArea ? <span>· {item.subjectArea}</span> : null}

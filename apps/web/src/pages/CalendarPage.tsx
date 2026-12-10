@@ -134,7 +134,7 @@ export default function CalendarPage() {
                   onClick={() => setSelected(day)}
                   className={`min-h-20 rounded-xl border p-1.5 text-left align-top ${
                     isSelected
-                      ? 'border-black bg-[var(--color-primary-soft)]'
+                      ? 'border-[var(--color-accent)] bg-white'
                       : 'border-[var(--color-border)] bg-white'
                   } ${inMonth ? '' : 'opacity-40'}`}
                 >
@@ -143,7 +143,7 @@ export default function CalendarPage() {
                   </div>
                   <div className="mt-1 space-y-0.5">
                     {events.slice(0, 2).map((event) => (
-                      <div key={event.id} className="truncate rounded bg-[var(--color-primary)] px-1 text-[10px] font-semibold">
+                      <div key={event.id} className="truncate rounded bg-[var(--color-surface)] px-1 text-[10px] font-semibold">
                         {event.title}
                       </div>
                     ))}
@@ -178,7 +178,7 @@ export default function CalendarPage() {
             <h2 className="section-title mb-3">Напоминания</h2>
             <div className="space-y-2">
               {(calendar.data?.reminders ?? []).slice(0, 8).map((reminder) => (
-                <div key={reminder.id} className="rounded-xl bg-[var(--color-primary-soft)] p-3">
+                <div key={reminder.id} className="rounded-xl bg-white p-3">
                   <div className="text-sm font-semibold">{reminder.title}</div>
                   <div className="text-xs muted mt-1">{formatDate(reminder.remindAt)}</div>
                 </div>

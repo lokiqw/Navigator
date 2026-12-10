@@ -73,7 +73,7 @@ export default function GoalDetailPage() {
   return (
     <div>
       <div className="mb-4">
-        <Link to="/goals" className="text-sm font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-4">
+        <Link to="/goals" className="text-link">
           ← Все цели
         </Link>
       </div>
@@ -101,7 +101,7 @@ export default function GoalDetailPage() {
             </div>
             <ProgressBar value={goal.progress} />
           </div>
-          <Badge tone={goal.isPrimary ? 'yellow' : 'default'}>
+          <Badge className={goal.isPrimary ? 'badge-primary' : ''}>
             {goal.isPrimary ? 'Основная цель' : 'Дополнительная'}
           </Badge>
         </div>

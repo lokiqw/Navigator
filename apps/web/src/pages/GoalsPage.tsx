@@ -99,7 +99,7 @@ export default function GoalsPage() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <Badge tone={goal.isPrimary ? 'yellow' : 'default'}>
+                    <Badge className={goal.isPrimary ? 'badge-primary' : ''}>
                       {goal.isPrimary ? 'Основная цель' : goalTypeLabels[goal.type] ?? goal.type}
                     </Badge>
                     {goal.deadline ? <span className="text-xs muted">до {formatDate(goal.deadline)}</span> : null}

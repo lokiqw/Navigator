@@ -75,7 +75,7 @@ export default function DashboardPage() {
         <Card className="md:col-span-2">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="text-sm muted">Основная цель</div>
+              <Badge className="badge-primary mb-3">Основная цель</Badge>
               <div className="text-xl font-extrabold mt-1">
                 {data.mainGoal?.title ?? 'Цель пока не выбрана'}
               </div>
@@ -111,7 +111,7 @@ export default function DashboardPage() {
         </Card>
 
         <Card>
-          <div className="text-sm muted mb-3">Ближайшие дедлайны</div>
+          <div className="text-sm font-bold text-[var(--color-accent)] mb-3">Ближайшие дедлайны</div>
           {data.upcoming.length === 0 ? (
             <div className="text-sm muted">Пока нет задач со сроками.</div>
           ) : (
@@ -131,7 +131,7 @@ export default function DashboardPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <h2 className="section-title">Цели</h2>
-            <Link to="/goals" className="text-sm font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-4">
+            <Link to="/goals" className="text-link">
               Все цели
             </Link>
           </div>
@@ -157,7 +157,7 @@ export default function DashboardPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <h2 className="section-title">Подходящее вам</h2>
-            <Link to="/recommendations" className="text-sm font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-4">
+            <Link to="/recommendations" className="text-link">
               Все
             </Link>
           </div>
@@ -172,9 +172,7 @@ export default function DashboardPage() {
                       {typeLabels[item.opportunity.type] ?? item.opportunity.type} · {item.opportunity.organization?.name ?? 'Организатор'}
                     </div>
                   </div>
-                  <Badge tone={item.status === 'ELIGIBLE' ? 'green' : item.status === 'CONDITIONAL' ? 'orange' : 'yellow'}>
-                    {item.score}
-                  </Badge>
+                  <div className="text-xl font-black text-[var(--color-text)]">{item.score}</div>
                 </div>
                 <div className="text-xs muted mt-2">{statusLabels[item.status] ?? item.status}</div>
               </Link>

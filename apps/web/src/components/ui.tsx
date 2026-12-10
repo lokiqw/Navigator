@@ -29,11 +29,13 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 export function Badge({
   children,
   tone = 'default',
+  className = '',
 }: {
   children: ReactNode;
   tone?: 'default' | 'yellow' | 'green' | 'red' | 'orange';
+  className?: string;
 }) {
-  return <span className={`badge ${tone === 'default' ? '' : `badge-${tone}`}`}>{children}</span>;
+  return <span className={`badge ${tone === 'default' ? '' : `badge-${tone}`} ${className}`}>{children}</span>;
 }
 
 export function ProgressBar({ value }: { value: number }) {
@@ -54,10 +56,10 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-      <div>
-        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">{title}</h1>
-        {subtitle ? <p className="muted mt-1 text-sm md:text-base">{subtitle}</p> : null}
+    <div className="flex flex-wrap items-start justify-between gap-6 mb-10">
+      <div className="max-w-3xl">
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-[-0.04em]">{title}</h1>
+        {subtitle ? <p className="muted mt-3 text-sm md:text-base leading-7">{subtitle}</p> : null}
       </div>
       {action}
     </div>

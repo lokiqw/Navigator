@@ -58,7 +58,9 @@ export default function RecommendationsPage() {
             key={item.key}
             onClick={() => setTab(item.key)}
             className={`rounded-full px-4 py-2 text-sm font-semibold ${
-              tab === item.key ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
+              tab === item.key
+                ? 'bg-black text-white'
+                : 'bg-[var(--color-surface)] text-[var(--color-text)]'
             }`}
           >
             {item.label}
@@ -66,75 +68,57 @@ export default function RecommendationsPage() {
         ))}
       </div>
 
-      <div className="space-y-4">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
         {items.map((item) => (
-          <Card key={item.opportunity.id}>
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <Badge tone="yellow">{typeLabels[item.opportunity.type] ?? item.opportunity.type}</Badge>
-                  <Badge
-                    tone={
-                      item.status === 'ELIGIBLE'
-                        ? 'green'
-                        : item.status === 'CONDITIONAL'
-                          ? 'orange'
-                          : 'yellow'
-                    }
-                  >
-                    {statusLabels[item.status] ?? item.status}
-                  </Badge>
-                  {item.deadlineDays != null ? (
-                    <span className="text-xs muted">до дедлайна {item.deadlineDays} дн.</span>
-                  ) : null}
-                </div>
+          <Link
+            key={item.opportunity.id}
+            to={`/catalog/${item.opportunity.id}`}
+            className="card p-6 flex flex-col min-h-[300px] transition-colors hover:bg-[var(--color-surface-hover)]"
+          >
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <Badge>{typeLabels[item.opportunity.type] ?? item.opportunity.type}</Badge>
+              <Badge>
+                {statusLabels[item.status] ?? item.status}
+              </Badge>
+            </div>
 
-                <Link to={`/catalog/${item.opportunity.id}`} className="text-xl font-extrabold hover:underline">
-                  {item.opportunity.title}
-                </Link>
-                <div className="text-sm muted mt-1">
-                  {item.opportunity.organization?.name ?? 'Организатор'} · {item.opportunity.category}
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4 mt-4">
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wide muted mb-2">Почему предложено</div>
-                    <ul className="space-y-1 text-sm">
-                      {item.reasons.map((reason, index) => (
-                        <li key={index} className="flex gap-2">
-                          <span className="text-[var(--color-success)]">✓</span>
-                          <span>{reason}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wide muted mb-2">Что учесть</div>
-                    {item.gaps.length === 0 ? (
-                      <div className="text-sm text-[var(--color-success)]">Обязательных пробелов нет</div>
-                    ) : (
-                      <ul className="space-y-1 text-sm">
-                        {item.gaps.slice(0, 5).map((gap, index) => (
-                          <li key={index} className="flex gap-2">
-                            <span className="text-[var(--color-warning)]">!</span>
-                            <span>{gap}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </div>
+            <div className="text-xl font-extrabold leading-tight">
+              {item.opportunity.title}
+            </div>
+            <div className="text-sm text-black mt-2">
+              {item.opportunity.organization?.name ?? 'Организатор'} · {item.opportunity.category}
+            </div>
+            {item.deadlineDays != null ? (
+              <div className="text-sm font-semibold text-[var(--color-accent)] mt-3">
+                До дедлайна {item.deadlineDays} дн.
               </div>
+            ) : null}
 
-              <div className="shrink-0 flex lg:flex-col items-center gap-3 rounded-2xl bg-[#f7f7f5] p-4 min-w-28">
-                <div className="text-3xl font-black">{item.score}</div>
-                <div className="text-[11px] muted text-center">балл соответствия</div>
-                <Link to={`/catalog/${item.opportunity.id}`} className="btn btn-secondary text-xs">
-                  Открыть
-                </Link>
+            <div className="mt-5 space-y-4 flex-1">
+              <div>
+                <div className="text-xs font-bold text-[var(--color-accent)] mb-1">Почему подходит</div>
+                <p className="text-sm leading-6 text-black">
+                  {item.reasons[0] ?? 'Совпадает с вашей текущей целью.'}
+                </p>
+              </div>
+              <div>
+                <div className="text-xs font-bold text-[var(--color-accent)] mb-1">Что учесть</div>
+                <p className="text-sm leading-6 text-black">
+                  {item.gaps[0] ?? 'Обязательных пробелов нет.'}
+                </p>
               </div>
             </div>
-          </Card>
+
+            <div className="flex items-end justify-between gap-4 mt-6">
+              <div>
+                <div className="text-2xl font-black">{item.score}</div>
+                <div className="text-[11px] muted">балл соответствия</div>
+              </div>
+              <span className="text-link">
+                Подробнее
+              </span>
+            </div>
+          </Link>
         ))}
       </div>
 

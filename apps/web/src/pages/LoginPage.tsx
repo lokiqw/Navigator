@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { Button, ErrorText, Input } from '../components/ui';
+import { PublicHeader } from '../components/PublicHeader';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -26,38 +27,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[1.1fr_1fr]">
-      <div className="hidden lg:flex flex-col justify-between bg-[var(--color-primary)] p-12">
-        <div className="flex items-center gap-3">
-          <div className="h-12 w-12 rounded-2xl bg-black text-[var(--color-primary)] flex items-center justify-center font-black text-2xl">
-            T
-          </div>
-          <span className="text-2xl font-black">T-Via</span>
-        </div>
-        <div>
-          <div className="text-5xl font-black leading-[1.05] max-w-xl">
-            Не просто каталог.
-            <br />
-            Навигатор к цели.
-          </div>
-          <p className="mt-6 max-w-md text-black/70 text-lg">
-            Профиль, требования, рекомендации и понятный план действий — в одном месте.
-          </p>
-        </div>
-        <div className="text-sm text-black/60">
-          Демонстрационная версия. Рекомендации не являются гарантией поступления.
-        </div>
-      </div>
-
-      <div className="flex items-center justify-center p-6">
-        <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="h-10 w-10 rounded-xl bg-[var(--color-primary)] flex items-center justify-center font-black text-xl">
-              T
-            </div>
-            <span className="text-xl font-black">T-Via</span>
-          </div>
-
+    <div className="auth-page">
+      <PublicHeader />
+      <main className="auth-main page-shell">
+        <div className="auth-card">
           <h1 className="text-3xl font-extrabold tracking-tight">Вход</h1>
           <p className="muted mt-2 mb-8">Продолжите работу со своим профилем.</p>
 
@@ -96,18 +69,18 @@ export default function LoginPage() {
 
           <div className="mt-6 text-sm muted">
             Нет аккаунта?{' '}
-            <Link to="/register" className="font-semibold text-black underline decoration-[var(--color-primary)] decoration-2 underline-offset-4">
+            <Link to="/register" className="font-semibold text-[var(--color-accent)]">
               Зарегистрироваться
             </Link>
           </div>
 
-          <div className="mt-10 rounded-2xl border border-[var(--color-border)] bg-white p-4 text-sm">
+          <div className="auth-demo">
             <div className="font-semibold mb-2">Демо-доступы</div>
             <div className="muted">Студент: student@tvia.local / student12345</div>
             <div className="muted">Администратор: admin@tvia.local / admin12345</div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

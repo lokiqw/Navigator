@@ -72,7 +72,7 @@ export default function OpportunityPage() {
   return (
     <div>
       <div className="mb-4">
-        <Link to="/catalog" className="text-sm font-semibold underline decoration-[var(--color-primary)] decoration-2 underline-offset-4">
+        <Link to="/catalog" className="text-link">
           ← Назад в каталог
         </Link>
       </div>
@@ -83,49 +83,7 @@ export default function OpportunityPage() {
         action={<Badge tone="yellow">{item.format === 'ONLINE' ? 'Онлайн' : item.format === 'OFFLINE' ? 'Офлайн' : 'Гибрид'}</Badge>}
       />
 
-      <div className="grid lg:grid-cols-[2fr_1fr] gap-6">
-        <div className="space-y-5">
-          <Card>
-            <h2 className="section-title mb-3">Описание</h2>
-            <p className="text-sm leading-6 text-[#3f3f46] whitespace-pre-line">{item.description}</p>
-            {item.results ? (
-              <div className="mt-5 rounded-xl bg-[var(--color-primary-soft)] p-4">
-                <div className="text-xs font-bold uppercase tracking-wide text-[#6b5b00]">Что даёт</div>
-                <div className="text-sm mt-1">{item.results}</div>
-              </div>
-            ) : null}
-          </Card>
-
-          <Card>
-            <h2 className="section-title mb-4">Требования</h2>
-            <div className="space-y-4">
-              {importanceOrder.map((importance) => {
-                const items = item.requirements.filter((r) => r.importance === importance);
-                if (items.length === 0) return null;
-                return (
-                  <div key={importance}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge tone={importance === 'MANDATORY' ? 'red' : importance === 'DESIRABLE' ? 'orange' : 'yellow'}>
-                        {importanceLabels[importance]}
-                      </Badge>
-                      <span className="text-xs muted">{items.length}</span>
-                    </div>
-                    <ul className="space-y-1 text-sm">
-                      {items.map((r) => (
-                        <li key={r.id} className="flex gap-2">
-                          <span className="text-[var(--color-primary)]">•</span>
-                          <span>{r.value}{r.minLevel ? `, уровень ${r.minLevel}+` : ''}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-              {item.requirements.length === 0 ? <div className="text-sm muted">Особые требования не указаны.</div> : null}
-            </div>
-          </Card>
-        </div>
-
+      <div className="grid lg:grid-cols-[1fr_1.8fr] gap-6">
         <div className="space-y-5">
           <Card>
             <h2 className="section-title mb-3">Условия</h2>
@@ -170,20 +128,64 @@ export default function OpportunityPage() {
             <Button className="w-full" onClick={() => addGoal.mutate(item)} disabled={addGoal.isPending}>
               {addGoal.isPending ? 'Добавляем…' : 'Добавить в цели'}
             </Button>
-            {message ? <div className="text-sm text-[var(--color-success)] mt-3">{message}</div> : null}
+            {message ? <div className="text-sm font-semibold mt-3">{message}</div> : null}
             {addGoal.error ? <ErrorText>{addGoal.error.message}</ErrorText> : null}
             {item.sourceUrl ? (
               <a
                 href={item.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="block text-center text-sm font-semibold mt-3 underline decoration-[var(--color-primary)] decoration-2 underline-offset-4"
+                className="block text-center text-sm font-semibold mt-3 text-[var(--color-accent)]"
               >
                 Официальный источник
               </a>
             ) : null}
             <div className="text-[11px] muted mt-3">
-              Данные демонстрационные. Проверяйте условия на официальном сайте организации.
+              Проверяйте условия на официальном сайте организации.
+            </div>
+          </Card>
+        </div>
+
+        <div className="space-y-5">
+          <Card>
+            <h2 className="section-title mb-3">Описание</h2>
+            <p className="text-sm leading-6 text-[#30343a] whitespace-pre-line">{item.description}</p>
+            {item.results ? (
+              <div className="mt-5 rounded-xl bg-white p-4">
+                <div className="text-xs font-bold uppercase tracking-wide text-[var(--color-accent)]">Что даёт</div>
+                <div className="text-sm mt-1">{item.results}</div>
+              </div>
+            ) : null}
+          </Card>
+
+          <Card>
+            <h2 className="section-title mb-4">Требования</h2>
+            <div className="space-y-4">
+              {importanceOrder.map((importance) => {
+                const items = item.requirements.filter((r) => r.importance === importance);
+                if (items.length === 0) return null;
+                return (
+                  <div key={importance}>
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge
+                        className={importance === 'MANDATORY' ? 'badge-mandatory' : ''}
+                      >
+                        {importanceLabels[importance]}
+                      </Badge>
+                      <span className="text-xs muted">{items.length}</span>
+                    </div>
+                    <ul className="space-y-1 text-sm">
+                      {items.map((r) => (
+                        <li key={r.id} className="flex gap-2">
+                          <span className="text-[var(--color-accent)]">•</span>
+                          <span>{r.value}{r.minLevel ? `, уровень ${r.minLevel}+` : ''}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+              {item.requirements.length === 0 ? <div className="text-sm muted">Особые требования не указаны.</div> : null}
             </div>
           </Card>
         </div>
