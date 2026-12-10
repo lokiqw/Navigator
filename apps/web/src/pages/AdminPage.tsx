@@ -381,6 +381,8 @@ export default function AdminPage() {
                 <option value="COURSE">Курс</option>
                 <option value="PROGRAM">Программа</option>
                 <option value="INTERNSHIP">Стажировка</option>
+                <option value="EVENT">Мероприятие</option>
+                <option value="JOB">Вакансия</option>
               </select>
               <input className="input" placeholder="Категория" value={oppCategory} onChange={(e) => setOppCategory(e.target.value)} />
               <input className="input" type="date" value={oppDeadline} onChange={(e) => setOppDeadline(e.target.value)} />

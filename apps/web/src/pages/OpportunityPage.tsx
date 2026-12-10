@@ -135,7 +135,13 @@ export default function OpportunityPage() {
               <div className="flex justify-between gap-3">
                 <dt className="muted">Возраст</dt>
                 <dd className="font-semibold">
-                  {item.ageMin ?? '—'}–{item.ageMax ?? '—'}
+                  {item.ageMin && item.ageMax
+                    ? `${item.ageMin}–${item.ageMax}`
+                    : item.ageMin
+                      ? `${item.ageMin}+`
+                      : item.ageMax
+                        ? `до ${item.ageMax}`
+                        : '—'}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">

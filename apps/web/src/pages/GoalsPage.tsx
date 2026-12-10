@@ -57,6 +57,16 @@ export default function GoalsPage() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['goals'] }),
   });
 
+  const deleteGoal = useMutation({
+    mutationFn: (id: string) => api.del(`/me/goals/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['calendar'] });
+    },
+    onError: (e: Error) => setError(e.message),
+  });
+
   const buildRoadmap = useMutation({
     mutationFn: (id: string) => api.post<{ id: string; goalId: string }>(`/me/goals/${id}/roadmap`),
     onSuccess: (roadmap) => {
@@ -131,6 +141,18 @@ export default function GoalsPage() {
                       Сделать основной
                     </Button>
                   ) : null}
+                  <Button
+                    variant="danger"
+                    className="text-xs"
+                    onClick={() => {
+                      if (window.confirm('Удалить цель и связанную траекторию?')) {
+                        deleteGoal.mutate(goal.id);
+                      }
+                    }}
+                    disabled={deleteGoal.isPending}
+                  >
+                    Удалить цель
+                  </Button>
                 </div>
               </div>
             </Card>

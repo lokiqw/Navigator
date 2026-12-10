@@ -12,6 +12,8 @@ export const typeLabels: Record<string, string> = {
   COURSE: 'Курс',
   PROGRAM: 'Программа',
   INTERNSHIP: 'Стажировка',
+  EVENT: 'Мероприятие',
+  JOB: 'Работа',
 };
 
 export const statusLabels: Record<string, string> = {

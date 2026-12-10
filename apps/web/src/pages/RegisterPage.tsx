@@ -33,7 +33,7 @@ export default function RegisterPage() {
     formState: { errors },
   } = useForm<RegisterInput>({
     resolver: zodResolver(RegisterSchema),
-    defaultValues: { role: 'SCHOOLCHILD', guardianConsent: false },
+    defaultValues: { role: 'SCHOOLCHILD', policyAccepted: false, guardianConsent: false },
   });
 
   const role = watch('role');
@@ -56,6 +56,12 @@ export default function RegisterPage() {
 
   async function onSubmit(data: RegisterInput) {
     setError('');
+    if (!data.policyAccepted) {
+      setFieldError('policyAccepted', {
+        message: 'Необходимо принять Политику информационной безопасности и Политику пользования',
+      });
+      return;
+    }
     if (!isPartner && !data.birthDate) {
       setFieldError('birthDate', { message: 'Укажите дату рождения' });
       return;
@@ -261,7 +267,8 @@ export default function RegisterPage() {
                     <label className="flex items-start gap-3 text-sm">
                       <input type="checkbox" className="mt-1 h-4 w-4" {...register('guardianConsent')} />
                       <span>
-                        Подтверждаю согласие родителя или законного представителя на обработку персональных данных.
+                        Подтверждаю согласие родителя или законного представителя на обработку персональных
+                        данных и принятие Политик T-Via.
                       </span>
                     </label>
                     {errors.guardianConsent ? <ErrorText>{errors.guardianConsent.message}</ErrorText> : null}
@@ -273,6 +280,25 @@ export default function RegisterPage() {
                 ) : null}
               </>
             )}
+
+            <div className="rounded-2xl border border-[var(--color-border)] bg-white p-4 space-y-2">
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" className="mt-1 h-4 w-4" {...register('policyAccepted')} />
+                <span>
+                  Я ознакомился(ась) и принимаю{' '}
+                  <Link
+                    to="/security"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-[var(--color-accent)] underline underline-offset-2"
+                  >
+                    Политику информационной безопасности и Политику пользования
+                  </Link>{' '}
+                  T-Via.
+                </span>
+              </label>
+              {errors.policyAccepted ? <ErrorText>{errors.policyAccepted.message}</ErrorText> : null}
+            </div>
 
             {error ? <ErrorText>{error}</ErrorText> : null}
 

@@ -24,9 +24,9 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 
 | Модуль | Что реализовано |
 |---|---|
-| Auth | Регистрация с 14 лет, согласие для 14–17, вход, JWT, роли Школьник/Студент/Партнёр/Администратор, блокировка |
+| Auth | Регистрация с 14 лет, согласие для 14–17, акцепт Политики информационной безопасности и Политики пользования, вход, JWT, роли Школьник/Студент/Партнёр/Администратор, блокировка |
 | Profile | Основные данные, образование, интересы, свободные навыки, экзамены, достижения (self-declared и по действию на платформе), проекты, предпочтения, полнота профиля |
-| Catalog | 24 реальные возможности, разделы «Образование»/«Стажировки», поиск, фильтры, основа обучения, карточка, организации, требования трёх уровней |
+| Catalog | 71 реальная возможность, разделы «Образование»/«Мероприятия»/«Стажировки»/«Работа», поиск, фильтры, основа обучения, карточка, организации, требования трёх уровней. Данные Т-Банка — `apps/api/prisma/data/tbank.ts` |
 | Partner | Кабинет организации, публикация и редактирование активностей, привязка к своей организации |
 | Recommendation | Детерминированный движок, обязательные/желательные/преимущества, объяснения, `INSUFFICIENT_DATA`, ранжирование |
 | Planning | До трёх целей, основная цель, генерация и пересборка траектории, статусы задач, удаление задач, прогресс |
@@ -34,6 +34,17 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 | Admin | Пользователи, блокировка, просмотр профиля с аудитом, каталог, публикация/архив, статистика, аудит |
 | Ingestion | CSV/JSON/RSS, источники, ручной запуск, staging, дедупликация, одобрение/отклонение |
 | Audit | `ADMIN_VIEW_PROFILE`, `ADMIN_BLOCK_USER`, `ADMIN_RUN_IMPORT`, `ADMIN_APPROVE_IMPORT`, `ADMIN_REJECT_IMPORT` |
+
+### Источники данных Т-Банка
+
+- мероприятия: `https://education.tbank.ru/activities/events/`;
+- вакансии: `https://www.tbank.ru/career/vacancies/all/moscow/`;
+- стажировки: `https://education.tbank.ru/start/`;
+- школьникам: `https://education.tbank.ru/school/`;
+- ИТ-курсы: `https://education.tbank.ru/it-courses/`;
+- студентам: `https://education.tbank.ru/academy/`.
+
+Данные собраны 10.12.2026 с официальных страниц; каждая карточка хранит прямую ссылку на свой источник.
 
 ## 3. Основные API-эндпоинты
 
@@ -56,7 +67,7 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 - `DELETE /api/v1/me/profile/projects/:id`
 
 ### Catalog
-- `GET /api/v1/opportunities` (`group=education|internship`, `funding=FREE|PAID|BOTH`)
+- `GET /api/v1/opportunities` (`group=education|event|internship|job`, `funding=FREE|PAID|BOTH`)
 - `GET /api/v1/opportunities/:id`
 - `GET /api/v1/opportunities/organizations`
 
@@ -131,3 +142,4 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 6. Подготовить Dockerfile для API/Web и production-подобный Compose.
 7. Закрыть юридические вопросы: оператор ПДн, согласия, политика, хостинг в РФ.
 8. Добавить MFA для администратора перед пилотом с реальными данными.
+

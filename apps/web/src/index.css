@@ -572,6 +572,16 @@ textarea {
   background: #f2edff;
 }
 
+.btn-danger {
+  background: #fbe9eb;
+  border-color: transparent;
+  color: var(--color-danger);
+}
+
+.btn-danger:hover {
+  background: #f7d9dd;
+}
+
 .input,
 .select,
 .textarea {

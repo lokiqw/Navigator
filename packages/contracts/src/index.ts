@@ -13,6 +13,8 @@ export const OpportunityTypeSchema = z.enum([
   'COURSE',
   'PROGRAM',
   'INTERNSHIP',
+  'EVENT',
+  'JOB',
 ]);
 export type OpportunityType = z.infer<typeof OpportunityTypeSchema>;
 
@@ -51,6 +53,9 @@ export const RegisterSchema = z.object({
   role: z.enum(['SCHOOLCHILD', 'STUDENT', 'PARTNER']),
   organizationName: z.string().optional(),
   organizationType: z.enum(['UNIVERSITY', 'COLLEGE', 'COMPANY', 'PLATFORM']).optional(),
+  policyAccepted: z
+    .boolean()
+    .refine((value) => value === true, 'Необходимо принять Политику информационной безопасности и Политику пользования'),
   guardianConsent: z.boolean().optional(),
   guardianName: z.string().optional(),
 });

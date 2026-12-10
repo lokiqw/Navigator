@@ -15,6 +15,10 @@ export class AuthService {
     const role = input.role ?? 'STUDENT';
     const isPartner = role === 'PARTNER';
 
+    if (!input.policyAccepted) {
+      throw new BadRequestException('Необходимо принять Политику информационной безопасности и Политику пользования');
+    }
+
     if (isPartner && !input.organizationName?.trim()) {
       throw new BadRequestException('Для партнёра укажите название организации');
     }
@@ -65,7 +69,8 @@ export class AuthService {
         },
         consents: {
           create: {
-            version: '2026-12-09',
+            version: '1.0',
+            policyAccepted: true,
             guardianConsent: Boolean(input.guardianConsent),
             guardianName: input.guardianName,
           },

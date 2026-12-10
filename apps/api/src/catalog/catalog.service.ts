@@ -29,6 +29,10 @@ export class CatalogService {
     if (query.type) where.type = query.type as never;
     if (query.group === 'internship') {
       where.type = 'INTERNSHIP';
+    } else if (query.group === 'event') {
+      where.type = 'EVENT';
+    } else if (query.group === 'job') {
+      where.type = 'JOB';
     } else if (query.group === 'education') {
       where.type = { in: ['OLYMPIAD', 'CONTEST', 'HACKATHON', 'COURSE', 'PROGRAM'] };
     }

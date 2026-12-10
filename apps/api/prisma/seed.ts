@@ -6,6 +6,7 @@ import {
   FundingType,
 } from '@prisma/client';
 import argon2 from 'argon2';
+import { tbankOpportunities } from './data/tbank';
 
 const prisma = new PrismaClient();
 const now = new Date();
@@ -100,7 +101,7 @@ async function main() {
           interests: [],
         },
       },
-      consents: { create: { version: '2026-12-09', guardianConsent: false } },
+      consents: { create: { version: '1.0', policyAccepted: true, guardianConsent: false } },
     },
   });
 
@@ -127,7 +128,8 @@ async function main() {
       },
       consents: {
         create: {
-          version: '2026-12-09',
+          version: '1.0',
+          policyAccepted: true,
           guardianConsent: true,
           guardianName: 'Петрова А. И.',
         },
@@ -157,7 +159,7 @@ async function main() {
           preferredFormat: 'HYBRID',
         },
       },
-      consents: { create: { version: '2026-12-09', guardianConsent: false } },
+      consents: { create: { version: '1.0', policyAccepted: true, guardianConsent: false } },
     },
     include: { profile: true },
   });
@@ -748,31 +750,6 @@ async function main() {
       ],
     },
     {
-      title: 'Т-Старт — стажировка Т-Банка',
-      description: 'Оплачиваемая стажировка в IT и продуктовых командах Т-Банка. Реальные задачи, наставники, возможность присоединиться к команде.',
-      type: 'INTERNSHIP',
-      organizationId: tbank.id,
-      category: 'Стажировки',
-      subjectArea: 'Программирование',
-      format: 'HYBRID',
-      cost: 0,
-      region: 'Москва',
-      ageMin: 18,
-      educationLevel: 'Вуз',
-      registrationDeadline: days(50),
-      startDate: days(65),
-      endDate: days(155),
-      duration: '3 месяца',
-      results: 'Опыт, ментор, возможность оффера',
-      sourceUrl: 'https://education.tbank.ru/start',
-      requirements: [
-        { importance: 'MANDATORY', type: 'AGE_MIN', value: '18' },
-        { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: 'Вуз' },
-        { importance: 'MANDATORY', type: 'SKILL', value: 'Python', skillName: 'Python', minLevel: 2 },
-        { importance: 'DESIRABLE', type: 'SKILL', value: 'Git', skillName: 'Git', minLevel: 2 },
-      ],
-    },
-    {
       title: 'Стажировка VK',
       description: 'Стажировки в VK для студентов и начинающих специалистов: разработка, аналитика, дизайн, продуктовые направления. Актуальные вакансии — на карьерном сайте.',
       type: 'INTERNSHIP',
@@ -822,6 +799,12 @@ async function main() {
         { importance: 'DESIRABLE', type: 'SKILL', value: 'SQL', skillName: 'SQL', minLevel: 2 },
       ],
     },
+    ...tbankOpportunities.map((item) => ({
+      ...item,
+      organizationId: tbank.id,
+      registrationDeadline:
+        item.registrationDeadline ?? (item.type === 'EVENT' ? item.startDate : undefined),
+    })),
   ];
 
   const created: Record<string, string> = {};

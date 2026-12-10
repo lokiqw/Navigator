@@ -29,9 +29,9 @@ const fundingLabels: Record<string, string> = {
 };
 
 function typeBadgeClass(type: string) {
-  if (type === 'HACKATHON' || type === 'PROGRAM') return 'badge-type-purple';
+  if (type === 'HACKATHON' || type === 'PROGRAM' || type === 'EVENT') return 'badge-type-purple';
   if (type === 'OLYMPIAD' || type === 'COURSE') return 'badge-type-yellow';
-  if (type === 'INTERNSHIP') return 'badge-type-dark';
+  if (type === 'INTERNSHIP' || type === 'JOB') return 'badge-type-dark';
   return '';
 }
 
@@ -45,7 +45,7 @@ function fundingBadgeLabel(item: Opportunity) {
   if (item.funding === 'BOTH') return fundingLabels.BOTH;
   if (item.funding === 'PAID') return fundingLabels.PAID;
   if (item.funding === 'FREE') return fundingLabels.FREE;
-  if (item.type === 'INTERNSHIP') return null;
+  if (item.type === 'INTERNSHIP' || item.type === 'JOB') return null;
   return item.cost === 0 ? 'Бесплатно' : `${item.cost} ₽`;
 }
 
@@ -74,7 +74,7 @@ export default function CatalogPage() {
     <div>
       <PageHeader
         title="Каталог возможностей"
-        subtitle="Образование и стажировки: олимпиады, курсы, программы, хакатоны и реальные предложения."
+        subtitle="Образование, мероприятия, стажировки и работа: олимпиады, курсы, программы, хакатоны и реальные предложения."
       />
 
       <div className="flex flex-wrap gap-2 mb-4">
@@ -101,13 +101,45 @@ export default function CatalogPage() {
         >
           Стажировки
         </button>
+        <button
+          onClick={() => {
+            setGroup('event');
+            setType('');
+            setFunding('');
+          }}
+          className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
+            group === 'event' ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
+          }`}
+        >
+          Мероприятия
+        </button>
+        <button
+          onClick={() => {
+            setGroup('job');
+            setType('');
+            setFunding('');
+          }}
+          className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
+            group === 'job' ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
+          }`}
+        >
+          Работа
+        </button>
       </div>
 
       <Card className="mb-5">
         <div className="grid md:grid-cols-2 xl:grid-cols-5 gap-3">
           <input
             className="input md:col-span-2"
-            placeholder={group === 'education' ? 'Поиск: олимпиада, Python, вуз…' : 'Поиск: стажировка, аналитика, Python…'}
+            placeholder={
+              group === 'education'
+                ? 'Поиск: олимпиада, Python, вуз…'
+                : group === 'event'
+                  ? 'Поиск: лекция, экскурсия, город…'
+                  : group === 'job'
+                    ? 'Поиск: вакансия, аналитика, город…'
+                    : 'Поиск: стажировка, аналитика, Python…'
+            }
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />

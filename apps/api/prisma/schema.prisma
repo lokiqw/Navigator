@@ -27,6 +27,8 @@ enum OpportunityType {
   COURSE
   PROGRAM
   INTERNSHIP
+  EVENT
+  JOB
 }
 
 enum OpportunityStatus {
@@ -100,7 +102,8 @@ model User {
 model Consent {
   id              String   @id @default(cuid())
   userId          String
-  version         String   @default("2026-12-09")
+  version         String   @default("1.0")
+  policyAccepted  Boolean  @default(false)
   guardianConsent Boolean  @default(false)
   guardianName    String?
   acceptedAt      DateTime @default(now())
