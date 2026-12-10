@@ -15,7 +15,8 @@ npm run dev
 Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 
 Демо-доступы:
-- школьник: `student@tvia.local` / `student12345`;
+- школьник: `schoolchild@tvia.local` / `schoolchild12345`;
+- студент: `student@tvia.local` / `student12345`;
 - партнёр: `partner@tvia.local` / `partner12345`;
 - администратор: `admin@tvia.local` / `admin12345`.
 

@@ -40,7 +40,8 @@ npm run dev
 
 | Роль | Email | Пароль |
 |---|---|---|
-| Школьник | `student@tvia.local` | `student12345` |
+| Школьник | `schoolchild@tvia.local` | `schoolchild12345` |
+| Студент | `student@tvia.local` | `student12345` |
 | Партнёр | `partner@tvia.local` | `partner12345` |
 | Администратор | `admin@tvia.local` | `admin12345` |
 

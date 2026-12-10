@@ -76,7 +76,8 @@ export default function LoginPage() {
 
           <div className="auth-demo">
             <div className="font-semibold mb-2">Демо-доступы</div>
-            <div className="muted">Школьник: student@tvia.local / student12345</div>
+            <div className="muted">Школьник: schoolchild@tvia.local / schoolchild12345</div>
+            <div className="muted">Студент: student@tvia.local / student12345</div>
             <div className="muted">Партнёр: partner@tvia.local / partner12345</div>
             <div className="muted">Администратор: admin@tvia.local / admin12345</div>
           </div>

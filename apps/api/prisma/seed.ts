@@ -68,7 +68,8 @@ async function main() {
   await prisma.user.deleteMany();
   await prisma.catalogState.deleteMany();
 
-  const password = await argon2.hash('student12345');
+  const schoolchildPassword = await argon2.hash('schoolchild12345');
+  const studentPassword = await argon2.hash('student12345');
   const adminPassword = await argon2.hash('admin12345');
   const partnerPassword = await argon2.hash('partner12345');
 
@@ -81,7 +82,6 @@ async function main() {
       name: 'Технопарк «Вектор» (демо-партнёр)',
       type: 'PLATFORM',
       city: 'Москва',
-      website: 'https://example.com/vector',
     },
   });
 
@@ -104,10 +104,10 @@ async function main() {
     },
   });
 
-  const student = await prisma.user.create({
+  const schoolchild = await prisma.user.create({
     data: {
-      email: 'student@tvia.local',
-      passwordHash: password,
+      email: 'schoolchild@tvia.local',
+      passwordHash: schoolchildPassword,
       role: 'SCHOOLCHILD',
       profile: {
         create: {
@@ -136,7 +136,64 @@ async function main() {
     include: { profile: true },
   });
 
-  const profileId = student.profile!.id;
+  const student = await prisma.user.create({
+    data: {
+      email: 'student@tvia.local',
+      passwordHash: studentPassword,
+      role: 'STUDENT',
+      profile: {
+        create: {
+          firstName: 'Мария',
+          lastName: 'Соколова',
+          birthDate: at('2005-03-12'),
+          region: 'Новосибирск',
+          educationLevel: 'Вуз',
+          institution: 'НГУ',
+          specialty: 'Прикладная информатика',
+          course: '2',
+          interests: ['анализ данных', 'Python', 'стажировки'],
+          budget: 'бесплатно',
+          weeklyHours: 12,
+          preferredFormat: 'HYBRID',
+        },
+      },
+      consents: { create: { version: '2026-12-09', guardianConsent: false } },
+    },
+    include: { profile: true },
+  });
+
+  const studentProfileId = student.profile!.id;
+
+  await prisma.userSkill.createMany({
+    data: [
+      { profileId: studentProfileId, name: 'Python', normalizedName: 'python', level: 4 },
+      { profileId: studentProfileId, name: 'SQL', normalizedName: 'sql', level: 3 },
+      { profileId: studentProfileId, name: 'Excel', normalizedName: 'excel', level: 3 },
+    ],
+  });
+
+  await prisma.project.create({
+    data: {
+      profileId: studentProfileId,
+      title: 'Анализ открытых данных о вакансиях',
+      description: 'Собрала и визуализировала данные по IT-вакансиям Новосибирска.',
+      technologies: ['Python', 'pandas', 'SQL'],
+    },
+  });
+
+  await prisma.achievement.create({
+    data: {
+      profileId: studentProfileId,
+      title: 'Стипендиальная программа вуза',
+      type: 'Стипендия',
+      year: 2026,
+      result: 'Получатель',
+      subjectArea: 'Анализ данных',
+      source: 'USER',
+    },
+  });
+
+  const profileId = schoolchild.profile!.id;
 
   await prisma.userSkill.createMany({
     data: [
@@ -810,7 +867,7 @@ async function main() {
 
   const admissionGoal = await prisma.goal.create({
     data: {
-      userId: student.id,
+      userId: schoolchild.id,
       type: 'ADMISSION',
       title: 'Поступить на «Прикладную математику и информатику» в ВШЭ',
       targetOpportunityId: created['Прикладная математика и информатика — ВШЭ'],
@@ -822,7 +879,7 @@ async function main() {
 
   await prisma.goal.create({
     data: {
-      userId: student.id,
+      userId: schoolchild.id,
       type: 'INTERNSHIP',
       title: 'Получить стажировку в Яндексе',
       targetOpportunityId: created['Стажировка в Яндексе'],
@@ -833,7 +890,7 @@ async function main() {
 
   await prisma.goal.create({
     data: {
-      userId: student.id,
+      userId: schoolchild.id,
       type: 'COMPETENCE',
       title: 'Углубить анализ данных',
       deadline: days(120),
@@ -843,7 +900,7 @@ async function main() {
 
   const roadmap = await prisma.roadmap.create({
     data: {
-      userId: student.id,
+      userId: schoolchild.id,
       goalId: admissionGoal.id,
       title: 'Траектория поступления в ВШЭ',
       status: 'ACTIVE',
@@ -898,7 +955,7 @@ async function main() {
 
   await prisma.calendarEvent.create({
     data: {
-      userId: student.id,
+      userId: schoolchild.id,
       title: 'День открытых дверей в НИУ ВШЭ',
       date: days(10),
       type: 'CUSTOM',
@@ -907,7 +964,7 @@ async function main() {
 
   await prisma.reminder.create({
     data: {
-      userId: student.id,
+      userId: schoolchild.id,
       title: 'Проверить сроки приёма и олимпиад',
       remindAt: days(2),
     },
@@ -927,8 +984,10 @@ async function main() {
 
   console.log('Seed complete.');
   console.log('Admin: admin@tvia.local / admin12345');
+  console.log('Schoolchild: schoolchild@tvia.local / schoolchild12345');
   console.log('Student: student@tvia.local / student12345');
   console.log('Partner: partner@tvia.local / partner12345');
+  console.log(`Schoolchild id: ${schoolchild.id}`);
   console.log(`Student id: ${student.id}`);
   console.log(`Admin id: ${admin.id}`);
   console.log(`Partner id: ${partner.id}`);
