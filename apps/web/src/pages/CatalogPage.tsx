@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import { resolveSource } from '../lib/source';
 import { Badge, Card, PageHeader, Spinner } from '../components/ui';
 import { formatDate, typeLabels } from '../lib/labels';
 
@@ -20,7 +21,8 @@ interface Opportunity {
   educationLevel?: string | null;
   registrationDeadline?: string | null;
   distanceKm?: number | null;
-  organization?: { id: string; name: string; city?: string | null } | null;
+  sourceUrl?: string | null;
+  organization?: { id: string; name: string; city?: string | null; website?: string | null } | null;
   _count?: { requirements: number };
 }
 
@@ -388,6 +390,7 @@ export default function CatalogPage() {
         {(opportunities.data?.items ?? []).map((item) => {
           const fundingLabel = fundingBadgeLabel(item);
           const cityName = item.organization?.city ?? null;
+          const source = resolveSource(item.sourceUrl, item.organization?.website);
           return (
             <article
               key={item.id}
@@ -434,6 +437,22 @@ export default function CatalogPage() {
                 {item.educationLevel ? <span>· {item.educationLevel}</span> : null}
                 {item.registrationDeadline ? <span>· до {formatDate(item.registrationDeadline)}</span> : null}
               </div>
+              {source ? (
+                <div className="text-xs muted mt-3">
+                  Источник:{' '}
+                  <a
+                    href={source.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-[var(--color-accent)] hover:underline"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {source.label}
+                  </a>
+                </div>
+              ) : (
+                <div className="text-xs muted mt-3">Источник уточняется</div>
+              )}
             </article>
           );
         })}

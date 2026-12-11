@@ -9,6 +9,7 @@ import argon2 from 'argon2';
 import { tbankOpportunities } from './data/tbank';
 import { SPO_COLLEGES, SPO_PROGRAMS, SPO_SOURCES } from './spo-dataset';
 import { UNIVERSITIES, UNIVERSITY_PROGRAMS, EMPLOYERS, INTERNSHIPS } from './career-dataset';
+import { ORGANIZATION_SITES } from './organization-sites';
 
 const prisma = new PrismaClient();
 const now = new Date();
@@ -1088,6 +1089,10 @@ async function main() {
   await prisma.source.createMany({ data: sources });
 
   await prisma.catalogState.create({ data: { id: 'singleton', version: 1 } });
+
+  for (const [name, website] of Object.entries(ORGANIZATION_SITES)) {
+    await prisma.organization.updateMany({ where: { name }, data: { website } });
+  }
 
   console.log('Seed complete.');
   console.log('Admin: admin@tvia.local / admin12345');
