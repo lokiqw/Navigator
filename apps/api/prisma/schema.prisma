@@ -258,6 +258,9 @@ model Opportunity {
   registrationDeadline DateTime?
   duration             String?
   results              String?
+  passingScore         Int?
+  passingScoreYear     Int?
+  passingScoreNote     String?
   sourceUrl            String?
   externalId           String?           @unique
   lastVerifiedAt       DateTime?

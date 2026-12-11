@@ -108,6 +108,7 @@ npm run db:migrate     # prisma migrate dev
 npm run db:seed        # демо-данные (перезаписывает данные)
 npm run db:reset       # сброс схемы и данных
 npm run prisma:sites -w @tvia/api   # проставить сайты организаций для ссылок «Источник»
+npm run prisma:admissions -w @tvia/api   # проходные баллы и экзамены вузов
 ```
 
 ---

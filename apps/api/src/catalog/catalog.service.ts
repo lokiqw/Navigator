@@ -26,9 +26,13 @@ const PUBLIC_CARD_SELECT = {
   registrationDeadline: true,
   duration: true,
   results: true,
+  passingScore: true,
+  passingScoreYear: true,
+  passingScoreNote: true,
   sourceUrl: true,
   lastVerifiedAt: true,
   organization: { select: { id: true, name: true, type: true, city: true, website: true } },
+  requirements: { where: { type: 'EXAM' }, select: { id: true, value: true } },
   _count: { select: { requirements: true } },
 } satisfies Prisma.OpportunitySelect;
 

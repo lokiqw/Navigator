@@ -37,6 +37,9 @@ interface Opportunity {
   duration?: string | null;
   results?: string | null;
   sourceUrl?: string | null;
+  passingScore?: number | null;
+  passingScoreYear?: number | null;
+  passingScoreNote?: string | null;
   lastVerifiedAt?: string | null;
   organization?: { name: string; website?: string | null } | null;
   requirements: Requirement[];
@@ -85,6 +88,7 @@ export default function OpportunityPage() {
   if (opportunity.error) return <div className="text-[var(--color-danger)]">{opportunity.error.message}</div>;
   const item = opportunity.data!;
   const source = resolveSource(item.sourceUrl, item.organization?.website);
+  const exams = item.requirements.filter((requirement) => requirement.type === 'EXAM').map((requirement) => requirement.value);
 
   return (
     <div>
@@ -246,6 +250,35 @@ export default function OpportunityPage() {
               </div>
             ) : null}
           </Card>
+
+          {item.passingScore || exams.length > 0 || item.passingScoreNote ? (
+            <Card>
+              <h2 className="section-title mb-3">Поступление</h2>
+              {item.passingScore ? (
+                <div className="text-sm">
+                  <span className="muted">Проходной балл{item.passingScoreYear ? ` ${item.passingScoreYear}` : ''}:</span>{' '}
+                  <span className="font-extrabold text-lg">{item.passingScore}</span>
+                  <span className="text-xs muted block mt-1">Бюджет, сумма баллов за вступительные испытания.</span>
+                </div>
+              ) : item.passingScoreNote ? (
+                <div className="text-sm">
+                  <div className="font-bold">Проходной балл по общему конкурсу не установлен</div>
+                  <div className="text-xs muted mt-1">{item.passingScoreNote}</div>
+                </div>
+              ) : null}
+              {exams.length > 0 ? (
+                <div className="text-sm mt-4">
+                  <div className="text-xs font-bold uppercase tracking-wide text-[var(--color-accent)]">
+                    Вступительные экзамены
+                  </div>
+                  <div className="mt-1">{exams.join(', ')}</div>
+                </div>
+              ) : null}
+              {item.passingScore && item.passingScoreNote ? (
+                <div className="text-xs muted mt-3">{item.passingScoreNote}</div>
+              ) : null}
+            </Card>
+          ) : null}
 
           <Card>
             <h2 className="section-title mb-4">Требования</h2>

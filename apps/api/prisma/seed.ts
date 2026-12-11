@@ -9,6 +9,7 @@ import argon2 from 'argon2';
 import { tbankOpportunities } from './data/tbank';
 import { SPO_COLLEGES, SPO_PROGRAMS, SPO_SOURCES } from './spo-dataset';
 import { UNIVERSITIES, UNIVERSITY_PROGRAMS, EMPLOYERS, INTERNSHIPS } from './career-dataset';
+import { UNIVERSITY_ADMISSIONS } from './admissions-dataset';
 import { ORGANIZATION_SITES } from './organization-sites';
 
 const prisma = new PrismaClient();
@@ -45,6 +46,9 @@ type Opp = {
   duration?: string;
   results?: string;
   sourceUrl?: string;
+  passingScore?: number;
+  passingScoreYear?: number;
+  passingScoreNote?: string;
   requirements: Req[];
 };
 
@@ -349,13 +353,15 @@ async function main() {
     ),
   );
 
-  const universityRequirements: Req[] = [
-    { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: '11 класс' },
-    { importance: 'DESIRABLE', type: 'EXAM', value: 'Математика' },
-  ];
-
   const universityPrograms: Opp[] = UNIVERSITY_PROGRAMS.map((item): Opp => {
     const index = UNIVERSITIES.findIndex((university) => university.name === item.university);
+    const admission = UNIVERSITY_ADMISSIONS.find(
+      (entry) => entry.university === item.university && entry.program === item.program,
+    );
+    const requirements: Req[] = [
+      { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: '11 класс' },
+      ...(admission?.exams ?? []).map((exam): Req => ({ importance: 'MANDATORY', type: 'EXAM', value: exam })),
+    ];
     return {
       title: `${item.program} — ${item.university}`,
       description: `Программа высшего образования «${item.program}». ${item.description} Условия приёма и проходные баллы уточняйте на сайте вуза.`,
@@ -374,7 +380,11 @@ async function main() {
       startDate: at('2027-09-01'),
       duration: item.duration,
       results: 'Диплом бакалавра или специалиста',
-      requirements: universityRequirements,
+      sourceUrl: admission?.sourceUrl,
+      passingScore: admission?.passingScore ?? undefined,
+      passingScoreYear: admission?.year ?? undefined,
+      passingScoreNote: admission?.note,
+      requirements,
     };
   });
 
@@ -959,6 +969,9 @@ async function main() {
         duration: item.duration,
         results: item.results,
         sourceUrl: item.sourceUrl,
+        passingScore: item.passingScore,
+        passingScoreYear: item.passingScoreYear,
+        passingScoreNote: item.passingScoreNote,
         lastVerifiedAt: now,
         validUntil: item.registrationDeadline,
         requirements: {

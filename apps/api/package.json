@@ -12,6 +12,7 @@
     "prisma:seed": "tsx --env-file=.env prisma/seed.ts",
     "prisma:add-coverage": "tsx --env-file=.env prisma/add-coverage.ts",
     "prisma:sites": "tsx --env-file=.env prisma/apply-organization-sites.ts",
+    "prisma:admissions": "tsx --env-file=.env prisma/apply-admissions.ts",
     "prisma:reset": "prisma migrate reset --force && tsx prisma/seed.ts"
   },
   "dependencies": {

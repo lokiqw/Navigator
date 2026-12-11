@@ -23,6 +23,10 @@ interface Opportunity {
   registrationDeadline?: string | null;
   distanceKm?: number | null;
   sourceUrl?: string | null;
+  passingScore?: number | null;
+  passingScoreYear?: number | null;
+  passingScoreNote?: string | null;
+  requirements?: Array<{ id: string; value: string }>;
   organization?: { id: string; name: string; city?: string | null; website?: string | null } | null;
   _count?: { requirements: number };
 }
@@ -539,6 +543,7 @@ export default function CatalogPage() {
           const fundingLabel = fundingBadgeLabel(item);
           const cityName = item.organization?.city ?? null;
           const source = resolveSource(item.sourceUrl, item.organization?.website);
+          const exams = (item.requirements ?? []).map((requirement) => requirement.value);
           return (
             <article
               key={item.id}
@@ -585,6 +590,17 @@ export default function CatalogPage() {
                 {item.educationLevel ? <span>· {item.educationLevel}</span> : null}
                 {item.registrationDeadline ? <span>· до {formatDate(item.registrationDeadline)}</span> : null}
               </div>
+              {item.passingScore ? (
+                <div className="text-xs mt-2">
+                  <span className="muted">Проходной балл{item.passingScoreYear ? ` ${item.passingScoreYear}` : ''}:</span>{' '}
+                  <span className="font-bold">{item.passingScore}</span>
+                </div>
+              ) : item.passingScoreNote ? (
+                <div className="text-xs muted mt-2">Проходной балл по общему конкурсу не установлен</div>
+              ) : null}
+              {exams.length > 0 ? (
+                <div className="text-xs muted mt-1">Экзамены: {exams.join(', ')}</div>
+              ) : null}
               {source ? (
                 <div className="text-xs muted mt-3">
                   Источник:{' '}

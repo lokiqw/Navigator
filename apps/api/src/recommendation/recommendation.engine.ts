@@ -75,6 +75,14 @@ interface RequirementResult {
 const normalize = (value: string) =>
   value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
 
+const examSubjects = (value: string) =>
+  value
+    .replace(/[()]/g, ',')
+    .split(',')
+    .flatMap((part) => part.split(/\s+или\s+/))
+    .map((part) => normalize(part.replace(/по выбору/gi, '').replace(/или/gi, '')))
+    .filter(Boolean);
+
 const ROLE_TYPE_BOOST: Record<string, Record<string, number>> = {
   SCHOOLCHILD: {
     OLYMPIAD: 8,
@@ -392,10 +400,10 @@ function evaluateRequirement(profile: ProfileSnapshot, requirement: RequirementS
         : { status: 'UNMET', label: `Нужен навык «${requirement.value}» уровня ${minLevel}+` };
     }
     case 'EXAM': {
-      const subject = normalize(requirement.value);
+      const subjects = examSubjects(requirement.value);
       const matches = profile.exams.filter((exam) => {
         const name = normalize(exam.subject);
-        return name === subject || name.includes(subject) || subject.includes(name);
+        return subjects.some((subject) => name === subject || name.includes(subject) || subject.includes(name));
       });
       const exam = matches.find((item) => item.type === 'EGE') ?? matches[0];
       if (!exam) {
