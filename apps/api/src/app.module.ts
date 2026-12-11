@@ -10,6 +10,7 @@ import { PlanningModule } from './planning/planning.module';
 import { CalendarModule } from './calendar/calendar.module';
 import { AdminModule } from './admin/admin.module';
 import { IngestionModule } from './ingestion/ingestion.module';
+import { AiModule } from './ai/ai.module';
 
 @Controller('health')
 export class HealthController {
@@ -42,6 +43,7 @@ export class HealthController {
     CalendarModule,
     AdminModule,
     IngestionModule,
+    AiModule,
   ],
   controllers: [HealthController],
 })

@@ -14,7 +14,7 @@ async function bootstrap() {
     credentials: true,
   });
   const port = Number(config.get<string>('PORT') ?? 3000);
-  await app.listen(port);
+  await app.listen(port, '127.0.0.1');
   console.log(`T-Via API: http://localhost:${port}/api/v1`);
 }
 

@@ -25,6 +25,17 @@ interface Recommendation {
   deadlineDays?: number;
 }
 
+interface AiHint {
+  available: boolean;
+  text: string | null;
+  cached: boolean;
+  elapsedMs: number;
+  interests: string[];
+  reason?: 'no_interests' | 'unavailable';
+}
+
+const DEMO_MODE = import.meta.env.VITE_DEMO === '1';
+
 const kindLabels: Record<string, string> = {
   UNIVERSITY: 'Вузы',
   COLLEGE: 'СПО',
@@ -40,9 +51,17 @@ const kindLabels: Record<string, string> = {
 
 export default function RecommendationsPage() {
   const [kind, setKind] = useState('ALL');
+  const [hintRefresh, setHintRefresh] = useState(0);
   const recommendations = useQuery({
     queryKey: ['recommendations'],
     queryFn: () => api.get<{ items: Recommendation[]; profileCompleteness: number }>('/me/recommendations'),
+  });
+  const aiHint = useQuery({
+    queryKey: ['ai-hint', hintRefresh],
+    queryFn: () => api.post<AiHint>('/ai/recommendation', { refresh: hintRefresh > 0 }),
+    enabled: !DEMO_MODE,
+    retry: 0,
+    staleTime: 5 * 60 * 1000,
   });
 
   if (recommendations.isLoading) return <Spinner label="Сопоставляем профиль с требованиями…" />;
@@ -59,6 +78,48 @@ export default function RecommendationsPage() {
         subtitle="Объяснимое соответствие: обязательные требования проверяются отдельно от общего балла."
         action={<Badge tone="yellow">Заполненность профиля — {data.profileCompleteness}%</Badge>}
       />
+
+      {!DEMO_MODE ? (
+        <div
+          className="card p-6 mb-5 border-l-4"
+          style={{ borderLeftColor: 'var(--color-accent)' }}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                ИИ-подсказка T-Via
+              </div>
+              <div className="text-sm muted mt-1">Дружелюбный совет по вашим интересам</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setHintRefresh((value) => value + 1)}
+              disabled={aiHint.isFetching}
+              className="rounded-full px-3 py-1.5 text-xs font-semibold border bg-white border-[var(--color-border)] disabled:opacity-50"
+            >
+              {aiHint.isFetching ? 'Генерируем…' : 'Обновить'}
+            </button>
+          </div>
+
+          {aiHint.isLoading ? (
+            <p className="text-base leading-7">ИИ подбирает формулировку…</p>
+          ) : aiHint.data?.available && aiHint.data.text ? (
+            <p className="text-lg leading-7">{aiHint.data.text}</p>
+          ) : aiHint.data?.reason === 'no_interests' ? (
+            <p className="text-sm leading-6">
+              Добавьте интересы в{' '}
+              <Link to="/profile" className="text-link">
+                профиле
+              </Link>{' '}
+              — и ИИ предложит подходящее направление.
+            </p>
+          ) : (
+            <p className="text-sm leading-6 muted">
+              ИИ-подсказка временно недоступна. Рекомендации ниже работают как обычно.
+            </p>
+          )}
+        </div>
+      ) : null}
 
       {kinds.length > 1 ? (
         <div className="flex flex-wrap gap-2 mb-5">
