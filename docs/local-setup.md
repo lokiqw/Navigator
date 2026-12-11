@@ -10,7 +10,7 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
 ```
 
-Сайт откроется на **http://localhost:8080/**.
+Сайт будет доступен на **http://localhost:8080/**. Первый запуск занимает до минуты: ИИ-сервис прогревает модель.
 
 Остановка:
 

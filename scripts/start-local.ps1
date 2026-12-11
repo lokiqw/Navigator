@@ -58,12 +58,10 @@ function Wait-Http([string]$Url, [int]$Seconds) {
 function Start-Tracked([string]$Name, [string]$FilePath, [string[]]$Arguments, [string]$WorkDir) {
   $outLog = Join-Path $logsDir "$Name.out.log"
   $errLog = Join-Path $logsDir "$Name.err.log"
-  $quoted = @('"' + $FilePath + '"') + ($Arguments | ForEach-Object {
-    if ($_ -match '\s') { '"' + $_ + '"' } else { $_ }
-  })
-  $commandLine = ($quoted -join ' ') + " >> `"$outLog`" 2>> `"$errLog`""
-  $process = Start-Process -FilePath 'cmd.exe' -ArgumentList @('/c', $commandLine) `
-    -WorkingDirectory $WorkDir -WindowStyle Hidden -PassThru
+  $process = Start-Process -FilePath $FilePath -ArgumentList $Arguments `
+    -WorkingDirectory $WorkDir `
+    -RedirectStandardOutput $outLog -RedirectStandardError $errLog `
+    -WindowStyle Hidden -PassThru
   Set-Content -Path (Join-Path $localDir "$Name.pid") -Value $process.Id
   return $process
 }
