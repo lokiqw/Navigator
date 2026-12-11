@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -47,9 +47,11 @@ const importanceOrder = ['MANDATORY', 'DESIRABLE', 'ADVANTAGE'];
 export default function OpportunityPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const [message, setMessage] = useState('');
+  const canGoBack = location.key !== 'default';
   const opportunity = useQuery({
     queryKey: ['opportunity', id],
     queryFn: () => api.get<Opportunity>(`/opportunities/${id}`),
@@ -87,8 +89,16 @@ export default function OpportunityPage() {
   return (
     <div>
       <div className="mb-4">
-        <Link to="/catalog" className="text-link">
-          ← Назад в каталог
+        <Link
+          to="/catalog"
+          className="text-link"
+          onClick={(event) => {
+            event.preventDefault();
+            if (canGoBack) navigate(-1);
+            else navigate('/catalog');
+          }}
+        >
+          ← Назад
         </Link>
       </div>
 

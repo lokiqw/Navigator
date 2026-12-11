@@ -196,8 +196,8 @@ export default function CatalogPage() {
   }, [profile.data, geo.data]);
 
   const profileDefaultsApplied = useRef(false);
-  const profileInstitutionDefault = useRef('');
-  const institutionAutoRelaxed = useRef(false);
+  const profileFallbackStage = useRef<'none' | 'stage1' | 'stage2' | 'stage3' | 'stage4' | 'done'>('none');
+  const profileQuerySettled = useRef(false);
 
   useEffect(() => {
     if (profileDefaultsApplied.current) return;
@@ -208,7 +208,6 @@ export default function CatalogPage() {
     if (!profile.data || geo.isLoading) return;
     profileDefaultsApplied.current = true;
     if (!profileDefaults) return;
-    profileInstitutionDefault.current = profileDefaults.institution;
     if (!institution && profileDefaults.institution) setInstitution(profileDefaults.institution);
     if (!format && profileDefaults.format) setFormat(profileDefaults.format);
     if (!funding && profileDefaults.funding) setFunding(profileDefaults.funding);
@@ -268,19 +267,56 @@ export default function CatalogPage() {
   });
 
   useEffect(() => {
-    if (institutionAutoRelaxed.current) return;
     if (!profileDefaultsApplied.current || !opportunities.data) return;
     if (opportunities.isPlaceholderData) return;
-    if (opportunities.data.total !== 0) {
-      if (institution && institution === profileInstitutionDefault.current) {
-        institutionAutoRelaxed.current = true;
-      }
+    if (opportunities.data.total > 0) {
+      profileQuerySettled.current = true;
       return;
     }
-    if (!institution || institution !== profileInstitutionDefault.current) return;
-    institutionAutoRelaxed.current = true;
-    setInstitution('');
-  }, [opportunities.data, opportunities.isPlaceholderData, institution]);
+    if (profileQuerySettled.current) return;
+
+    let stage = profileFallbackStage.current;
+    if (stage === 'done') return;
+
+    if (stage === 'none') {
+      stage = 'stage1';
+      if (institution) {
+        profileFallbackStage.current = stage;
+        setInstitution('');
+        return;
+      }
+    }
+    if (stage === 'stage1') {
+      stage = 'stage2';
+      if (subject) {
+        profileFallbackStage.current = stage;
+        setSubject('');
+        return;
+      }
+    }
+    if (stage === 'stage2') {
+      stage = 'stage3';
+      if (city || area || radius !== '0') {
+        profileFallbackStage.current = stage;
+        setCity('');
+        setArea('');
+        setRadius('0');
+        return;
+      }
+    }
+    if (stage === 'stage3') {
+      stage = 'stage4';
+      if (funding) {
+        profileFallbackStage.current = stage;
+        setFunding('');
+        return;
+      }
+    }
+    profileFallbackStage.current = 'done';
+  }, [opportunities.data, opportunities.isPlaceholderData, institution, subject, city, area, radius, funding]);
+
+  const profileFallbackPending =
+    profileDefaultsApplied.current && !profileQuerySettled.current && profileFallbackStage.current !== 'done';
 
   return (
     <div>
@@ -588,7 +624,11 @@ export default function CatalogPage() {
         </div>
       ) : null}
 
-      {!opportunities.isLoading && (opportunities.data?.items.length ?? 0) === 0 ? (
+      {profileFallbackPending && (opportunities.data?.items.length ?? 0) === 0 ? (
+        <Spinner label="Подбираем подходящие фильтры…" />
+      ) : null}
+
+      {!opportunities.isLoading && !profileFallbackPending && (opportunities.data?.items.length ?? 0) === 0 ? (
         <div className="card p-8 text-center mt-4">
           <div className="font-bold">Ничего не найдено</div>
           <div className="text-sm muted mt-1">Попробуйте изменить запрос или сбросить фильтры.</div>

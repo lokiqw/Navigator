@@ -25,13 +25,6 @@ interface Recommendation {
   deadlineDays?: number;
 }
 
-const tabs = [
-  { key: 'ALL', label: 'Все' },
-  { key: 'ELIGIBLE', label: 'Подходит' },
-  { key: 'CONDITIONAL', label: 'Нужно условие' },
-  { key: 'INSUFFICIENT_DATA', label: 'Мало данных' },
-];
-
 const kindLabels: Record<string, string> = {
   UNIVERSITY: 'Вузы',
   COLLEGE: 'СПО',
@@ -46,7 +39,6 @@ const kindLabels: Record<string, string> = {
 };
 
 export default function RecommendationsPage() {
-  const [tab, setTab] = useState('ALL');
   const [kind, setKind] = useState('ALL');
   const recommendations = useQuery({
     queryKey: ['recommendations'],
@@ -58,9 +50,7 @@ export default function RecommendationsPage() {
 
   const data = recommendations.data!;
   const kinds = [...new Set(data.items.map((item) => item.kind))].filter((key) => kindLabels[key]);
-  const items = data.items.filter(
-    (item) => (tab === 'ALL' || item.status === tab) && (kind === 'ALL' || item.kind === kind),
-  );
+  const items = data.items.filter((item) => kind === 'ALL' || item.kind === kind);
 
   return (
     <div>
@@ -69,22 +59,6 @@ export default function RecommendationsPage() {
         subtitle="Объяснимое соответствие: обязательные требования проверяются отдельно от общего балла."
         action={<Badge tone="yellow">Заполненность профиля — {data.profileCompleteness}%</Badge>}
       />
-
-      <div className="flex flex-wrap gap-2 mb-3">
-        {tabs.map((item) => (
-          <button
-            key={item.key}
-            onClick={() => setTab(item.key)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${
-              tab === item.key
-                ? 'bg-black text-white'
-                : 'bg-[var(--color-surface)] text-[var(--color-text)]'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
 
       {kinds.length > 1 ? (
         <div className="flex flex-wrap gap-2 mb-5">
@@ -115,6 +89,7 @@ export default function RecommendationsPage() {
           <Link
             key={item.opportunity.id}
             to={`/catalog/${item.opportunity.id}`}
+            state={{ from: '/recommendations' }}
             className="card p-6 flex flex-col min-h-[300px] transition-colors hover:bg-[var(--color-surface-hover)]"
           >
             <div className="flex flex-wrap items-center gap-2 mb-4">
