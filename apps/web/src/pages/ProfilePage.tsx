@@ -83,7 +83,10 @@ export default function ProfilePage() {
 
   const updateProfile = useMutation({
     mutationFn: (body: unknown) => api.patch('/me/profile', body),
-    onSuccess: invalidate,
+    onSuccess: () => {
+      invalidate();
+      sessionStorage.removeItem('tvia_catalog_state');
+    },
   });
   const addSkill = useMutation({
     mutationFn: (body: unknown) => api.post('/me/profile/skills', body),

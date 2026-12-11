@@ -1,4 +1,4 @@
-import { ageFromBirthDate } from '@tvia/contracts';
+import { ageFromBirthDate, subjectSimilarity } from '@tvia/contracts';
 import { opportunityKind as resolveOpportunityKind } from '../catalog/opportunity-kind';
 import { regionTier } from './regions';
 
@@ -272,13 +272,26 @@ export function evaluateOpportunity(
   }
 
   const interestMatch = opportunity.subjectArea
-    ? profile.interests.some((i) => normalize(i) === normalize(opportunity.subjectArea!))
-    : false;
-  if (interestMatch) specifics.push('Совпадает с вашими интересами');
+    ? profile.interests.reduce(
+        (best, interest) => {
+          const similarity = subjectSimilarity(interest, opportunity.subjectArea!);
+          return similarity > best.similarity ? { interest, similarity } : best;
+        },
+        { interest: '', similarity: 0 },
+      )
+    : { interest: '', similarity: 0 };
+  const hasInterestMatch = interestMatch.similarity >= 0.55;
+  if (hasInterestMatch) {
+    specifics.push(
+      interestMatch.similarity >= 0.9
+        ? 'Совпадает с вашими интересами'
+        : `Связано с интересом «${interestMatch.interest}»`,
+    );
+  }
 
   const desirableScore = desirableTotal > 0 ? (desirableMet / desirableTotal) * 15 : 8;
   const advantageScore = Math.min(6, advantageMet * 3);
-  const interestScore = interestMatch ? 6 : 0;
+  const interestScore = hasInterestMatch ? Math.round(10 * interestMatch.similarity) : 0;
 
   let status: RecommendationStatus = 'ELIGIBLE';
   if (mandatoryUnknown > 0) status = 'INSUFFICIENT_DATA';
@@ -356,8 +369,12 @@ function evaluateRequirement(profile: ProfileSnapshot, requirement: RequirementS
       const current = normalize(profile.educationLevel ?? '');
       if (!current) return { status: 'UNKNOWN', label: 'Не указан уровень образования' };
       const parts = requirement.value.split(/[,/]/).map((p) => normalize(p));
-      const matches = parts.some((part) => current.includes(part) || part.includes(current));
-      return matches
+      const directMatch = parts.some((part) => current.includes(part) || part.includes(current));
+      const impliedMatch =
+        (current.includes('вуз') && parts.some((part) => part.includes('11 класс') || part.includes('9 класс'))) ||
+        (current.includes('спо') && parts.some((part) => part.includes('9 класс'))) ||
+        (current.includes('11 класс') && parts.some((part) => part.includes('9 класс')));
+      return directMatch || impliedMatch
         ? { status: 'MET', label: `Образование: ${requirement.value}` }
         : { status: 'UNMET', label: `Требуется образование: ${requirement.value}` };
     }
@@ -389,10 +406,16 @@ function evaluateRequirement(profile: ProfileSnapshot, requirement: RequirementS
       return { status: 'MET', label: `Экзамен «${requirement.value}» — ${exam.score} баллов` };
     }
     case 'INTEREST': {
-      const match = profile.interests.some((i) => normalize(i) === normalize(requirement.value));
-      return match
-        ? { status: 'MET', label: `Интерес «${requirement.value}»` }
-        : { status: 'UNMET', label: `Интерес «${requirement.value}» не указан` };
+      if (profile.interests.length === 0) {
+        return { status: 'UNKNOWN', label: `Интерес «${requirement.value}» не проверен` };
+      }
+      const best = profile.interests.reduce(
+        (max, interest) => Math.max(max, subjectSimilarity(interest, requirement.value)),
+        0,
+      );
+      return best >= 0.55
+        ? { status: 'MET', label: `Близкий интерес: «${requirement.value}»` }
+        : { status: 'UNMET', label: `Нет близкого интереса к «${requirement.value}»` };
     }
     default:
       return { status: 'UNKNOWN', label: 'Неизвестное требование' };

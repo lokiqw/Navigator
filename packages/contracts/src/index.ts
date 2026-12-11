@@ -246,3 +246,5 @@ export function ageFromBirthDate(birthDate: string | Date): number {
   if (month < 0 || (month === 0 && now.getDate() < date.getDate())) age -= 1;
   return age;
 }
+
+export * from './taxonomy';

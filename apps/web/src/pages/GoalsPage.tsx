@@ -55,6 +55,7 @@ export default function GoalsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['goals'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['recommendations'] });
       setTitle('');
       setTargetId('');
       setDeadline('');
@@ -66,7 +67,11 @@ export default function GoalsPage() {
 
   const makePrimary = useMutation({
     mutationFn: (id: string) => api.patch(`/me/goals/${id}`, { isPrimary: true }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['goals'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+    },
   });
 
   const deleteGoal = useMutation({
@@ -75,6 +80,7 @@ export default function GoalsPage() {
       queryClient.invalidateQueries({ queryKey: ['goals'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       queryClient.invalidateQueries({ queryKey: ['calendar'] });
+      queryClient.invalidateQueries({ queryKey: ['recommendations'] });
     },
     onError: (e: Error) => setError(e.message),
   });

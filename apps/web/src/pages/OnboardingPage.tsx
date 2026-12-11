@@ -51,7 +51,10 @@ export default function OnboardingPage() {
 
   const save = useMutation({
     mutationFn: (body: unknown) => api.patch('/me/profile', body),
-    onSuccess: invalidate,
+    onSuccess: () => {
+      invalidate();
+      sessionStorage.removeItem('tvia_catalog_state');
+    },
   });
 
   const finish = useMutation({

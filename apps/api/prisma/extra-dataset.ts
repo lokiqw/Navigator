@@ -1,5 +1,6 @@
 import { EXTRA_JOB_OPPORTUNITIES } from './extra-opportunities-jobs';
 import { EXTRA_EDUCATION_OPPORTUNITIES } from './extra-opportunities-education';
+import { UNIVERSITY_ORGANIZATIONS, UNIVERSITY_PROGRAMS } from './organization-programs';
 import {
   ExtraOrganization,
   ExtraOpportunity,
@@ -55,11 +56,13 @@ export const EXTRA_ORGANIZATIONS: ExtraOrganization[] = [
     city: 'Москва',
     website: 'https://bolshayaperemena.online/',
   },
+  ...UNIVERSITY_ORGANIZATIONS,
 ];
 
 export const EXTRA_OPPORTUNITIES: ExtraOpportunity[] = [
   ...EXTRA_JOB_OPPORTUNITIES,
   ...EXTRA_EDUCATION_OPPORTUNITIES,
+  ...UNIVERSITY_PROGRAMS,
 ];
 
 export function buildExtraOpportunities(): NormalizedExtraOpportunity[] {

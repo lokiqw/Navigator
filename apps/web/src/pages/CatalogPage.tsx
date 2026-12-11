@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { resolveSubject } from '@tvia/contracts';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -170,6 +171,7 @@ export default function CatalogPage() {
         budget?: string | null;
         preferredFormat?: string | null;
         targetEducationLevel?: string | null;
+        interests?: string[] | null;
       }>('/me/profile'),
     enabled: user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT',
     staleTime: 5 * 60 * 1000,
@@ -189,6 +191,7 @@ export default function CatalogPage() {
       funding: budgetValue(profile.data.budget),
       city: location.city,
       area: location.area,
+      subject: (profile.data.interests ?? []).map(resolveSubject).find(Boolean) ?? '',
     };
   }, [profile.data, geo.data]);
 
@@ -209,11 +212,12 @@ export default function CatalogPage() {
     if (!institution && profileDefaults.institution) setInstitution(profileDefaults.institution);
     if (!format && profileDefaults.format) setFormat(profileDefaults.format);
     if (!funding && profileDefaults.funding) setFunding(profileDefaults.funding);
+    if (!subject && profileDefaults.subject) setSubject(profileDefaults.subject);
     if (!city && !area) {
       if (profileDefaults.city) setCity(profileDefaults.city);
       else if (profileDefaults.area) setArea(profileDefaults.area);
     }
-  }, [profile.data, geo.isLoading, profileDefaults, hasStoredState, institution, format, funding, city, area]);
+  }, [profile.data, geo.isLoading, profileDefaults, hasStoredState, institution, format, funding, subject, city, area]);
 
   function resetFilters() {
     setQ('');

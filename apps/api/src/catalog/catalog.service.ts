@@ -4,7 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { isOpportunityKind } from './opportunity-kind';
 import { citiesInRegion, citiesWithin, cityNamesFor, distanceToCity, resolveCity } from './geo';
 import { subjectAreasFor } from './subjects';
-import { OpportunityInput } from '@tvia/contracts';
+import { OpportunityInput, searchTerms } from '@tvia/contracts';
 
 const PUBLIC_CARD_SELECT = {
   id: true,
@@ -63,12 +63,14 @@ export class CatalogService {
     const center = nearCenter ?? resolveCity(query.city);
     const radius = Math.min(Math.max(Number(query.radius) || 100, 1), 2000);
     if (query.q) {
+      const terms = searchTerms(query.q);
       filters.push({
-        OR: [
-          { title: { contains: query.q, mode: 'insensitive' } },
-          { description: { contains: query.q, mode: 'insensitive' } },
-          { category: { contains: query.q, mode: 'insensitive' } },
-        ],
+        OR: terms.flatMap((term) => [
+          { title: { contains: term, mode: 'insensitive' as const } },
+          { description: { contains: term, mode: 'insensitive' as const } },
+          { category: { contains: term, mode: 'insensitive' as const } },
+          { subjectArea: { contains: term, mode: 'insensitive' as const } },
+        ]),
       });
     }
     if (query.type) where.type = query.type as never;

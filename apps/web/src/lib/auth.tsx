@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { api, getToken, setToken } from './api';
 import { LoginInput, RegisterInput, Role } from '@tvia/contracts';
 
@@ -23,6 +24,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,12 +46,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function login(input: LoginInput) {
     const result = await api.post<{ accessToken: string; user: SessionUser }>('/auth/login', input);
+    queryClient.clear();
     setToken(result.accessToken);
     setUser(result.user);
   }
 
   async function register(input: RegisterInput) {
     const result = await api.post<{ accessToken: string; user: SessionUser }>('/auth/register', input);
+    queryClient.clear();
     setToken(result.accessToken);
     setUser(result.user);
   }
@@ -57,11 +61,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   function logout() {
     setToken(null);
     setUser(null);
+    queryClient.clear();
+    sessionStorage.removeItem('tvia_catalog_state');
   }
 
   const value = useMemo(
     () => ({ user, loading, login, register, logout }),
-    [user, loading],
+    [user, loading, queryClient],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
