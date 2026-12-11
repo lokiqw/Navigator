@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -85,6 +85,46 @@ export default function CatalogPage() {
     setSearchParams(nextParams, { replace: true });
   }
 
+  const profile = useQuery({
+    queryKey: ['profile'],
+    queryFn: () => api.get<{ targetEducationLevel?: string | null }>('/me/profile'),
+    enabled: user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT',
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const profileInstitution =
+    profile.data?.targetEducationLevel === 'COLLEGE'
+      ? 'college'
+      : profile.data?.targetEducationLevel === 'UNIVERSITY'
+        ? 'university'
+        : '';
+
+  const profileDefaultsApplied = useRef(false);
+
+  useEffect(() => {
+    if (profileDefaultsApplied.current) return;
+    if (!profile.data) return;
+    profileDefaultsApplied.current = true;
+    if (!institution && profileInstitution) setInstitution(profileInstitution);
+  }, [profile.data, profileInstitution, institution]);
+
+  function resetFilters() {
+    setQ('');
+    setType('');
+    setFormat('');
+    setFunding('');
+    setInstitution(profileInstitution);
+    setCity('');
+    setRadius('0');
+    setArea('');
+    setSubject('');
+    setSearchParams({}, { replace: true });
+  }
+
+  const filtersActive = Boolean(
+    q || type || format || funding || (institution && institution !== profileInstitution) || city || area || subject,
+  );
+
   const geo = useQuery({
     queryKey: ['catalog-geo'],
     queryFn: () =>
@@ -134,12 +174,20 @@ export default function CatalogPage() {
         subtitle="Образование, мероприятия, стажировки и работа: олимпиады, курсы, программы, хакатоны и реальные предложения."
       />
 
+      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 mb-4 text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="font-semibold">Персонализация профиля</span>
+        <span className="muted">в первую очередь влияет на предлагаемые решения в каталоге.</span>
+        <Link to="/profile" className="text-link">
+          Заполнить профиль
+        </Link>
+      </div>
+
       <div className="flex flex-wrap gap-2 mb-4">
         <button
           onClick={() => {
             setGroup('education');
             setType('');
-            setInstitution('');
+            setInstitution(profileInstitution);
           }}
           className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
             group === 'education' ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
@@ -198,8 +246,14 @@ export default function CatalogPage() {
         </button>
       </div>
 
-      <Card className="mb-5">
-        <div className="grid md:grid-cols-2 xl:grid-cols-6 gap-3">
+      <Card className="mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 className="section-title">Фильтры</h2>
+          <button type="button" className="btn btn-ghost text-sm" onClick={resetFilters} disabled={!filtersActive}>
+            Очистить фильтры
+          </button>
+        </div>
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-3">
           <input
             className="input md:col-span-2"
             placeholder={
@@ -305,7 +359,21 @@ export default function CatalogPage() {
             <option value="100">До 100 км</option>
             <option value="250">До 250 км</option>
           </select>
-          <select className="select" value={sort} onChange={(e) => setSort(e.target.value)}>
+        </div>
+      </Card>
+
+      <Card className="mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="section-title">Сортировка</h2>
+            <div className="text-xs muted mt-1">Меняет только порядок выдачи, а не состав подборки.</div>
+          </div>
+          <select
+            className="select max-w-xs"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            aria-label="Сортировка"
+          >
             <option value="deadline">По дедлайну</option>
             <option value="title">По названию</option>
             <option value="new">Новые</option>
@@ -329,15 +397,6 @@ export default function CatalogPage() {
               <div className="flex items-start justify-between gap-3">
                 <Badge className={typeBadgeClass(item.type)}>{typeLabels[item.type] ?? item.type}</Badge>
                 <div className="flex items-center gap-2">
-                  {!user ? (
-                    <Link
-                      to={`/login?next=${encodeURIComponent(`/catalog/${item.id}`)}`}
-                      className="text-link"
-                      onClick={(event) => event.stopPropagation()}
-                    >
-                      Войти
-                    </Link>
-                  ) : null}
                   {fundingLabel ? (
                     <Badge className={fundingBadgeClass(item)}>{fundingLabel}</Badge>
                   ) : null}
