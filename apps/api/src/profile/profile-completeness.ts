@@ -8,6 +8,8 @@ export interface ProfileCompletenessInput {
   specialty?: string | null;
   course?: string | null;
   interests?: string[] | null;
+  budget?: string | null;
+  preferredFormat?: string | null;
   targetEducationLevel?: string | null;
   mobility?: string | null;
   preferredStudyForm?: string | null;
@@ -45,8 +47,8 @@ export function calculateProfileCompleteness(profile: ProfileCompletenessInput):
       filled: Boolean(profile.preferredStudyForm),
       weight: 2,
     },
-    { label: 'Уровень образования', filled: Boolean(profile.educationLevel?.trim()), weight: 1 },
-    { label: 'Учебное заведение', filled: Boolean(profile.institution?.trim()), weight: 1 },
+    { label: 'Бюджет', filled: Boolean(profile.budget?.trim()), weight: 1 },
+    { label: 'Формат участия в мероприятиях', filled: Boolean(profile.preferredFormat), weight: 1 },
     {
       label: 'Специальность или курс',
       filled: Boolean(profile.specialty?.trim() || profile.course?.trim()),

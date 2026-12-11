@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { resolveSource } from '../lib/source';
 import { Badge, Card, PageHeader, Spinner } from '../components/ui';
-import { formatDate, typeLabels } from '../lib/labels';
+import { budgetValue, formatDate, typeLabels } from '../lib/labels';
 
 interface Opportunity {
   id: string;
@@ -53,22 +53,88 @@ function fundingBadgeLabel(item: Opportunity) {
   return item.cost === 0 ? 'Бесплатно' : `${item.cost} ₽`;
 }
 
+const CATALOG_STORAGE_KEY = 'tvia_catalog_state';
+
+interface CatalogSnapshot {
+  group: string;
+  q: string;
+  type: string;
+  format: string;
+  funding: string;
+  institution: string;
+  city: string;
+  radius: string;
+  area: string;
+  subject: string;
+  sort: string;
+}
+
+function readCatalogSnapshot(): Partial<CatalogSnapshot> | null {
+  try {
+    const raw = sessionStorage.getItem(CATALOG_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CatalogSnapshot>;
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+const normalizeText = (value: string) =>
+  value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+
+function locationFilters(
+  value: string | null | undefined,
+  geo?: { cities: Array<{ name: string }>; regions: string[] },
+) {
+  if (!value || !geo) return { city: '', area: '' };
+  const normalized = normalizeText(value);
+  const city = geo.cities.find((item) => normalizeText(item.name) === normalized);
+  if (city) return { city: city.name, area: '' };
+  const region = geo.regions.find((item) => normalizeText(item) === normalized);
+  if (region) return { city: '', area: region };
+  return { city: '', area: '' };
+}
+
 export default function CatalogPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [group, setGroup] = useState('education');
-  const [q, setQ] = useState(() => searchParams.get('q') ?? '');
-  const [type, setType] = useState('');
-  const [format, setFormat] = useState('');
-  const [funding, setFunding] = useState('');
-  const [institution, setInstitution] = useState('');
-  const [city, setCity] = useState(() => searchParams.get('city') ?? '');
-  const [radius, setRadius] = useState('0');
-  const [area, setArea] = useState('');
-  const [subject, setSubject] = useState(() => searchParams.get('subject') ?? '');
-  const [sort, setSort] = useState('deadline');
+  const snapshotRef = useRef<Partial<CatalogSnapshot> | null | undefined>(undefined);
+  if (snapshotRef.current === undefined) snapshotRef.current = readCatalogSnapshot();
+  const snapshot = snapshotRef.current;
+  const hasStoredState = Boolean(snapshot);
+  const [group, setGroup] = useState(snapshot?.group ?? 'education');
+  const [q, setQ] = useState(() => searchParams.get('q') ?? snapshot?.q ?? '');
+  const [type, setType] = useState(snapshot?.type ?? '');
+  const [format, setFormat] = useState(snapshot?.format ?? '');
+  const [funding, setFunding] = useState(snapshot?.funding ?? '');
+  const [institution, setInstitution] = useState(snapshot?.institution ?? '');
+  const [city, setCity] = useState(() => searchParams.get('city') ?? snapshot?.city ?? '');
+  const [radius, setRadius] = useState(snapshot?.radius ?? '0');
+  const [area, setArea] = useState(snapshot?.area ?? '');
+  const [subject, setSubject] = useState(() => searchParams.get('subject') ?? snapshot?.subject ?? '');
+  const [sort, setSort] = useState(snapshot?.sort ?? 'deadline');
   const [limit, setLimit] = useState(24);
+
+  useEffect(() => {
+    const snapshot: CatalogSnapshot = {
+      group,
+      q,
+      type,
+      format,
+      funding,
+      institution,
+      city,
+      radius,
+      area,
+      subject,
+      sort,
+    };
+    try {
+      sessionStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(snapshot));
+    } catch {}
+  }, [group, q, type, format, funding, institution, city, radius, area, subject, sort]);
 
   function updateCity(next: string) {
     setCity(next);
@@ -87,46 +153,6 @@ export default function CatalogPage() {
     setSearchParams(nextParams, { replace: true });
   }
 
-  const profile = useQuery({
-    queryKey: ['profile'],
-    queryFn: () => api.get<{ targetEducationLevel?: string | null }>('/me/profile'),
-    enabled: user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT',
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const profileInstitution =
-    profile.data?.targetEducationLevel === 'COLLEGE'
-      ? 'college'
-      : profile.data?.targetEducationLevel === 'UNIVERSITY'
-        ? 'university'
-        : '';
-
-  const profileDefaultsApplied = useRef(false);
-
-  useEffect(() => {
-    if (profileDefaultsApplied.current) return;
-    if (!profile.data) return;
-    profileDefaultsApplied.current = true;
-    if (!institution && profileInstitution) setInstitution(profileInstitution);
-  }, [profile.data, profileInstitution, institution]);
-
-  function resetFilters() {
-    setQ('');
-    setType('');
-    setFormat('');
-    setFunding('');
-    setInstitution(profileInstitution);
-    setCity('');
-    setRadius('0');
-    setArea('');
-    setSubject('');
-    setSearchParams({}, { replace: true });
-  }
-
-  const filtersActive = Boolean(
-    q || type || format || funding || (institution && institution !== profileInstitution) || city || area || subject,
-  );
-
   const geo = useQuery({
     queryKey: ['catalog-geo'],
     queryFn: () =>
@@ -135,6 +161,74 @@ export default function CatalogPage() {
       ),
     staleTime: 60 * 60 * 1000,
   });
+
+  const profile = useQuery({
+    queryKey: ['profile'],
+    queryFn: () =>
+      api.get<{
+        region?: string | null;
+        budget?: string | null;
+        preferredFormat?: string | null;
+        targetEducationLevel?: string | null;
+      }>('/me/profile'),
+    enabled: user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT',
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const profileDefaults = useMemo(() => {
+    if (!profile.data) return null;
+    const location = locationFilters(profile.data.region, geo.data);
+    return {
+      institution:
+        profile.data.targetEducationLevel === 'COLLEGE'
+          ? 'college'
+          : profile.data.targetEducationLevel === 'UNIVERSITY'
+            ? 'university'
+            : '',
+      format: profile.data.preferredFormat ?? '',
+      funding: budgetValue(profile.data.budget),
+      city: location.city,
+      area: location.area,
+    };
+  }, [profile.data, geo.data]);
+
+  const profileDefaultsApplied = useRef(false);
+  const profileInstitutionDefault = useRef('');
+  const institutionAutoRelaxed = useRef(false);
+
+  useEffect(() => {
+    if (profileDefaultsApplied.current) return;
+    if (hasStoredState) {
+      profileDefaultsApplied.current = true;
+      return;
+    }
+    if (!profile.data || geo.isLoading) return;
+    profileDefaultsApplied.current = true;
+    if (!profileDefaults) return;
+    profileInstitutionDefault.current = profileDefaults.institution;
+    if (!institution && profileDefaults.institution) setInstitution(profileDefaults.institution);
+    if (!format && profileDefaults.format) setFormat(profileDefaults.format);
+    if (!funding && profileDefaults.funding) setFunding(profileDefaults.funding);
+    if (!city && !area) {
+      if (profileDefaults.city) setCity(profileDefaults.city);
+      else if (profileDefaults.area) setArea(profileDefaults.area);
+    }
+  }, [profile.data, geo.isLoading, profileDefaults, hasStoredState, institution, format, funding, city, area]);
+
+  function resetFilters() {
+    setQ('');
+    setType('');
+    setFormat('');
+    setFunding('');
+    setInstitution('');
+    setCity('');
+    setRadius('0');
+    setArea('');
+    setSubject('');
+    setSearchParams({}, { replace: true });
+  }
+
+  const filtersActive = Boolean(q || type || format || funding || institution || city || area || subject);
 
   useEffect(() => {
     setLimit(24);
@@ -169,6 +263,21 @@ export default function CatalogPage() {
     placeholderData: keepPreviousData,
   });
 
+  useEffect(() => {
+    if (institutionAutoRelaxed.current) return;
+    if (!profileDefaultsApplied.current || !opportunities.data) return;
+    if (opportunities.isPlaceholderData) return;
+    if (opportunities.data.total !== 0) {
+      if (institution && institution === profileInstitutionDefault.current) {
+        institutionAutoRelaxed.current = true;
+      }
+      return;
+    }
+    if (!institution || institution !== profileInstitutionDefault.current) return;
+    institutionAutoRelaxed.current = true;
+    setInstitution('');
+  }, [opportunities.data, opportunities.isPlaceholderData, institution]);
+
   return (
     <div>
       <PageHeader
@@ -189,7 +298,6 @@ export default function CatalogPage() {
           onClick={() => {
             setGroup('education');
             setType('');
-            setInstitution(profileInstitution);
           }}
           className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
             group === 'education' ? 'bg-[var(--color-primary)]' : 'bg-white border border-[var(--color-border)]'
@@ -479,7 +587,10 @@ export default function CatalogPage() {
       {!opportunities.isLoading && (opportunities.data?.items.length ?? 0) === 0 ? (
         <div className="card p-8 text-center mt-4">
           <div className="font-bold">Ничего не найдено</div>
-          <div className="text-sm muted mt-1">Попробуйте изменить запрос или фильтры.</div>
+          <div className="text-sm muted mt-1">Попробуйте изменить запрос или сбросить фильтры.</div>
+          <button type="button" className="btn btn-secondary mt-4" onClick={resetFilters}>
+            Сбросить фильтры
+          </button>
         </div>
       ) : null}
     </div>

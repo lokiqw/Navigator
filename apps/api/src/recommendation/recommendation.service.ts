@@ -1,7 +1,9 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { evaluateOpportunity, GoalSnapshot, OpportunitySnapshot, ProfileSnapshot } from './recommendation.engine';
 import { calculateProfileCompleteness } from '../profile/profile-completeness';
+import { allowedFormats, budgetToFunding } from '../common/preferences';
 
 @Injectable()
 export class RecommendationService {
@@ -26,8 +28,25 @@ export class RecommendationService {
       orderBy: [{ isPrimary: 'desc' }, { priority: 'asc' }],
     });
 
+    const preferenceFilters: Prisma.OpportunityWhereInput[] = [];
+    const formats = allowedFormats(profile.preferredFormat);
+    if (formats) preferenceFilters.push({ format: { in: formats } });
+    const funding = budgetToFunding(profile.budget);
+    if (funding === 'FREE') {
+      preferenceFilters.push({
+        OR: [{ funding: { in: ['FREE', 'BOTH'] } }, { funding: null, cost: 0 }],
+      });
+    } else if (funding === 'PAID') {
+      preferenceFilters.push({
+        OR: [{ funding: { in: ['PAID', 'BOTH'] } }, { funding: null }],
+      });
+    }
+
     const opportunities = await this.prisma.opportunity.findMany({
-      where: { status: 'PUBLISHED' },
+      where: {
+        status: 'PUBLISHED',
+        ...(preferenceFilters.length > 0 ? { AND: preferenceFilters } : {}),
+      },
       include: { requirements: true, organization: true },
     });
 

@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { Button, Card, ErrorText, PageHeader, Spinner } from '../components/ui';
 import {
+  budgetLabels,
+  budgetValue,
   examTypeLabels,
   mobilityLabels,
   studyFormLabels,
@@ -30,6 +32,7 @@ interface Profile {
   weeklyHours?: number | null;
   mobility?: string | null;
   targetEducationLevel?: string | null;
+  preferredFormat?: string | null;
   preferredStudyForm?: string | null;
   onboardingCompleted: boolean;
   exams: Exam[];
@@ -112,8 +115,8 @@ export default function OnboardingPage() {
         targetEducationLevel: String(form.get('targetEducationLevel') ?? '') || undefined,
         mobility: String(form.get('mobility') ?? '') || undefined,
         preferredStudyForm: String(form.get('preferredStudyForm') ?? '') || undefined,
+        preferredFormat: String(form.get('preferredFormat') ?? '') || undefined,
         interests,
-        weeklyHours: Number(form.get('weeklyHours') ?? 0) || undefined,
         budget: String(form.get('budget') ?? '') || undefined,
       },
       { onSuccess: () => finish.mutate() },
@@ -166,6 +169,18 @@ export default function OnboardingPage() {
               </div>
             </div>
             <div className="mt-4">
+              <label className="label">Формат участия в мероприятиях</label>
+              <select name="preferredFormat" className="select" defaultValue={data.preferredFormat ?? ''}>
+                <option value="">Не важно</option>
+                <option value="ONLINE">Онлайн</option>
+                <option value="OFFLINE">Офлайн</option>
+                <option value="HYBRID">Гибрид</option>
+              </select>
+              <div className="text-xs muted mt-1">
+                Онлайн не покажет офлайн-активности в каталоге и рекомендациях.
+              </div>
+            </div>
+            <div className="mt-4">
               <label className="label">Готовность к поездкам и переезду</label>
               <select name="mobility" className="select" defaultValue={data.mobility ?? ''}>
                 <option value="">Пока не выбрано</option>
@@ -189,20 +204,14 @@ export default function OnboardingPage() {
                   placeholder="анализ данных, медицина, дизайн"
                 />
               </div>
-              <div>
-                <label className="label">Часов в неделю</label>
-                <input
-                  name="weeklyHours"
-                  type="number"
-                  min={0}
-                  max={80}
-                  className="input"
-                  defaultValue={data.weeklyHours ?? ''}
-                />
-              </div>
-              <div className="md:col-span-2">
+              <div className="md:col-span-3">
                 <label className="label">Бюджет</label>
-                <input name="budget" className="input" defaultValue={data.budget ?? ''} placeholder="бесплатно" />
+                <select name="budget" className="select" defaultValue={budgetValue(data.budget)}>
+                  <option value="">Не выбрано</option>
+                  {Object.entries(budgetLabels).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
               </div>
             </div>
           </Card>

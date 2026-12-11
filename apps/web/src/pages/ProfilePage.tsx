@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { Badge, Button, Card, PageHeader, ProgressBar, Spinner, ErrorText } from '../components/ui';
 import {
+  budgetLabels,
+  budgetValue,
   examTypeLabels,
   formatDate,
   mobilityLabels,
@@ -131,13 +133,10 @@ export default function ProfilePage() {
       firstName: String(form.get('firstName') ?? ''),
       lastName: String(form.get('lastName') ?? ''),
       region: String(form.get('region') ?? ''),
-      educationLevel: String(form.get('educationLevel') ?? ''),
-      institution: String(form.get('institution') ?? ''),
       specialty: String(form.get('specialty') ?? ''),
       course: String(form.get('course') ?? ''),
       interests,
       budget: String(form.get('budget') ?? ''),
-      weeklyHours: Number(form.get('weeklyHours') ?? 0) || undefined,
       preferredFormat: String(form.get('preferredFormat') ?? ''),
       mobility: String(form.get('mobility') ?? '') || undefined,
       targetEducationLevel: String(form.get('targetEducationLevel') ?? '') || undefined,
@@ -250,16 +249,6 @@ export default function ProfilePage() {
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="label">Уровень образования</label>
-                <input name="educationLevel" className="input" defaultValue={data.educationLevel ?? ''} placeholder="11 класс" />
-              </div>
-              <div>
-                <label className="label">Учреждение</label>
-                <input name="institution" className="input" defaultValue={data.institution ?? ''} />
-              </div>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div>
                 <label className="label">Специальность / профиль</label>
                 <input name="specialty" className="input" defaultValue={data.specialty ?? ''} />
               </div>
@@ -272,23 +261,27 @@ export default function ProfilePage() {
               <label className="label">Интересы (через запятую)</label>
               <input name="interests" className="input" defaultValue={data.interests.join(', ')} />
             </div>
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="label">Бюджет</label>
-                <input name="budget" className="input" defaultValue={data.budget ?? ''} placeholder="бесплатно" />
+                <select name="budget" className="select" defaultValue={budgetValue(data.budget)}>
+                  <option value="">Не выбрано</option>
+                  {Object.entries(budgetLabels).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
               </div>
               <div>
-                <label className="label">Часов в неделю</label>
-                <input name="weeklyHours" type="number" min={0} max={80} className="input" defaultValue={data.weeklyHours ?? ''} />
-              </div>
-              <div>
-                <label className="label">Формат участия</label>
+                <label className="label">Формат участия в мероприятиях</label>
                 <select name="preferredFormat" className="select" defaultValue={data.preferredFormat ?? ''}>
                   <option value="">Не важно</option>
                   <option value="ONLINE">Онлайн</option>
                   <option value="OFFLINE">Офлайн</option>
                   <option value="HYBRID">Гибрид</option>
                 </select>
+                <div className="text-xs muted mt-1">
+                  Учитываем при подборе: выбранный формат ограничивает каталог и рекомендации.
+                </div>
               </div>
             </div>
             <div className="grid sm:grid-cols-2 gap-4">

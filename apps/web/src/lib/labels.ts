@@ -35,8 +35,7 @@ export const examTypeLabels: Record<string, string> = {
   INTERNAL: 'Внутренний экзамен',
 };
 
-export const mobilityLabels: Record<string, string> = {
-  ONLY_LOCAL: 'Только мой город или регион',
+export const mobilityLabels: Record<string, string> = {  ONLY_LOCAL: 'Только мой город или регион',
   NEARBY: 'Готов(а) ездить в соседние города и регионы',
   RELOCATE: 'Готов(а) переехать в другой регион',
   ANY_REGION: 'Рассматриваю любой регион России',
@@ -58,6 +57,20 @@ export const studyFormLabels: Record<string, string> = {
   DISTANCE: 'Дистанционная',
   MIXED: 'Смешанная',
 };
+
+export const budgetLabels: Record<string, string> = {
+  FREE: 'Бесплатно',
+  PAID: 'Платно',
+  BOTH: 'Бюджет и платно',
+};
+
+export function budgetValue(value?: string | null): string {
+  const normalized = (value ?? '').trim().toLowerCase();
+  if (normalized === 'free' || normalized === 'бесплатно' || normalized === 'бюджет') return 'FREE';
+  if (normalized === 'paid' || normalized === 'платно') return 'PAID';
+  if (normalized === 'both' || normalized === 'бюджет и платно' || normalized === 'не важно') return 'BOTH';
+  return '';
+}
 
 export const importanceLabels: Record<string, string> = {
   MANDATORY: 'Обязательно',

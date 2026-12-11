@@ -1,6 +1,7 @@
 import { PrismaClient, Prisma } from '@prisma/client';
 import { SPO_COLLEGES, SPO_PROGRAMS, SPO_SOURCES } from './spo-dataset';
 import { UNIVERSITIES, UNIVERSITY_PROGRAMS, EMPLOYERS, INTERNSHIPS } from './career-dataset';
+import { EXTRA_ORGANIZATIONS, buildExtraOpportunities } from './extra-dataset';
 
 const prisma = new PrismaClient();
 
@@ -11,12 +12,12 @@ const UNIVERSITY_START = new Date('2027-09-01T00:00:00.000Z');
 const INTERNSHIP_DEADLINE = new Date('2027-02-01T00:00:00.000Z');
 const INTERNSHIP_START = new Date('2027-03-01T00:00:00.000Z');
 
-const counters = { organizations: 0, programs: 0, internships: 0, sources: 0 };
+const counters = { organizations: 0, programs: 0, internships: 0, opportunities: 0, sources: 0 };
 
-async function ensureOrganization(name: string, type: string, city: string): Promise<string> {
+async function ensureOrganization(name: string, type: string, city: string, website?: string): Promise<string> {
   const existing = await prisma.organization.findFirst({ where: { name } });
   if (existing) return existing.id;
-  const created = await prisma.organization.create({ data: { name, type, city } });
+  const created = await prisma.organization.create({ data: { name, type, city, website } });
   counters.organizations += 1;
   return created.id;
 }
@@ -39,6 +40,14 @@ async function main() {
   }
   for (const employer of EMPLOYERS) {
     organizationIds.set(employer.name, await ensureOrganization(employer.name, 'COMPANY', employer.city));
+  }
+
+  for (const organization of EXTRA_ORGANIZATIONS) {
+    if (organizationIds.has(organization.name)) continue;
+    organizationIds.set(
+      organization.name,
+      await ensureOrganization(organization.name, organization.type, organization.city, organization.website),
+    );
   }
 
   for (const program of SPO_PROGRAMS) {
@@ -143,6 +152,46 @@ async function main() {
     if (created) counters.internships += 1;
   }
 
+  for (const item of buildExtraOpportunities()) {
+    const organizationId = organizationIds.get(item.organization);
+    if (!organizationId) continue;
+    const created = await createOpportunityOnce({
+      title: item.title,
+      description: item.description,
+      type: item.type,
+      status: 'PUBLISHED',
+      funding: item.funding,
+      organization: { connect: { id: organizationId } },
+      category: item.category,
+      subjectArea: item.subjectArea,
+      format: item.format,
+      cost: item.cost,
+      region: item.region,
+      ageMin: item.ageMin,
+      ageMax: item.ageMax,
+      educationLevel: item.educationLevel,
+      registrationDeadline: item.registrationDeadline,
+      startDate: item.startDate,
+      endDate: item.endDate,
+      duration: item.duration,
+      results: item.results,
+      sourceUrl: item.sourceUrl,
+      lastVerifiedAt: new Date(),
+      validUntil: item.registrationDeadline,
+      requirements: {
+        create: item.requirements.map((requirement) => ({
+          importance: requirement.importance,
+          type: requirement.type,
+          value: requirement.value,
+          skillName: requirement.skillName,
+          minLevel: requirement.minLevel,
+          weight: requirement.weight ?? 1,
+        })),
+      },
+    });
+    if (created) counters.opportunities += 1;
+  }
+
   for (const source of SPO_SOURCES) {
     const existing = await prisma.source.findFirst({ where: { url: source.url } });
     if (existing) continue;
@@ -159,6 +208,7 @@ async function main() {
   console.log(`Организации: добавлено ${counters.organizations}`);
   console.log(`Программы (СПО + вузы): добавлено ${counters.programs}`);
   console.log(`Стажировки: добавлено ${counters.internships}`);
+  console.log(`Возможности (работа, курсы, события): добавлено ${counters.opportunities}`);
   console.log(`Источники: добавлено ${counters.sources}`);
 }
 
