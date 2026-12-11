@@ -2,6 +2,9 @@ import { PrismaClient } from '@prisma/client';
 import { NOVOSIBIRSK_PROGRAMS } from './novosibirsk-dataset';
 import { TOMSK_PROGRAMS } from './tomsk-dataset';
 import { EKATERINBURG_PROGRAMS } from './ekaterinburg-dataset';
+import { KAZAN_PROGRAMS } from './kazan-dataset';
+import { KRASNODAR_PROGRAMS } from './krasnodar-dataset';
+import { NIZHNY_PROGRAMS } from './nizhny-dataset';
 import type { RegionProgram } from './region-program';
 
 const prisma = new PrismaClient();
@@ -13,6 +16,9 @@ const allPrograms: RegionProgram[] = [
   ...NOVOSIBIRSK_PROGRAMS,
   ...TOMSK_PROGRAMS,
   ...EKATERINBURG_PROGRAMS,
+  ...KAZAN_PROGRAMS,
+  ...KRASNODAR_PROGRAMS,
+  ...NIZHNY_PROGRAMS,
 ];
 
 async function main() {
@@ -21,7 +27,7 @@ async function main() {
   for (const entry of allPrograms) {
     if (organizations.has(entry.university)) continue;
     const existing = await prisma.organization.findFirst({
-      where: { name: entry.university },
+      where: { name: entry.university, city: entry.city },
       select: { id: true },
     });
     const organization = existing

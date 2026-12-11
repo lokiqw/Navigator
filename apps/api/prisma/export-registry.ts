@@ -2,6 +2,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { NOVOSIBIRSK_PROGRAMS } from './novosibirsk-dataset';
 import { TOMSK_PROGRAMS } from './tomsk-dataset';
 import { EKATERINBURG_PROGRAMS } from './ekaterinburg-dataset';
+import { KAZAN_PROGRAMS } from './kazan-dataset';
+import { KRASNODAR_PROGRAMS } from './krasnodar-dataset';
+import { NIZHNY_PROGRAMS } from './nizhny-dataset';
 import type { RegionProgram } from './region-program';
 
 const headers = [
@@ -48,6 +51,9 @@ const groups: Array<{ region: string; file: string; items: RegionProgram[] }> = 
   { region: 'Новосибирская область', file: 'novosibirsk-vuzy-2026.csv', items: NOVOSIBIRSK_PROGRAMS },
   { region: 'Томская область', file: 'tomsk-vuzy-2026.csv', items: TOMSK_PROGRAMS },
   { region: 'Свердловская область', file: 'ekaterinburg-vuzy-2026.csv', items: EKATERINBURG_PROGRAMS },
+  { region: 'Республика Татарстан', file: 'kazan-vuzy-2026.csv', items: KAZAN_PROGRAMS },
+  { region: 'Краснодарский край', file: 'krasnodar-vuzy-2026.csv', items: KRASNODAR_PROGRAMS },
+  { region: 'Нижегородская область', file: 'nizhny-novgorod-vuzy-2026.csv', items: NIZHNY_PROGRAMS },
 ];
 
 const outputDir = process.argv[2] ?? 'docs/registry';
