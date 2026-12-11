@@ -1,0 +1,2485 @@
+[
+  {
+    "id": "348",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=348",
+    "title": "Всероссийское соревнование инновационных студенческих проектов в области финансовых технологий «Академия Финтеха»",
+    "company": {
+      "name": "ВТБ и Финансовый университет",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1 500 000 ₽",
+      "min": 1500000,
+      "max": 1500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (офлайн-финал)",
+      "city": "Москва (офлайн-финал)",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "5 октября 2026",
+    "date_end": "11 декабря 2026",
+    "prize_fund": "1 500 000 ₽",
+    "organizer": "ВТБ и Финансовый университет",
+    "external_url": "https://fintechacademy.ru/?utm_medium=hackpro&utm_source=groups&utm_campaign=anons1",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Приходи с MVP или прототипом продукта и прокачай его в одном из треков:\n\nФинтех без границ (Трек ВТБ): банк будущего для бизнеса и клиентов. Решай реальные задачи пользователей и создавай сервисы и инструменты для клиентов, бизнеса и сотрудников банка;\n\nЭффективность 360 (Трек Финансового университета): технологии для внутренних процессов. Создавай решения для оптимизации бизнес-процессов и развития сотрудников.\n\nДля студентов бакалавриата, специалитета и магистратуры, а также аспирантов российских вузов.\n\nПрими участие в составе команды от 2 до 5 человек. Нет команды? Поможем найти!\n\n_Успей подать заявку до 11 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 2,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "355",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=355",
+    "title": "Геймтон DatsEscape от DatsTeam",
+    "company": {
+      "name": "DatsTeam",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Sony PlayStation 5 Slim, наушники Sony, ридер Kindle Paperwhite, клавиатура Keychron, колонка JBL Flip 7",
+      "min": 5,
+      "max": 7,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Онлайн",
+      "city": "Онлайн",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "11 декабря 2026",
+    "date_end": "12 декабря 2026",
+    "prize_fund": "Sony PlayStation 5 Slim, наушники Sony, ридер Kindle Paperwhite, клавиатура Keychron, колонка JBL Flip 7",
+    "organizer": "DatsTeam",
+    "external_url": "https://gamethon.datsteam.dev/datsescape/",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Команды из 1–3 человек, возраст участников — от 18 лет. Формат — онлайн, участвовать можно из любого города."
+    ],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [
+      "Sony PlayStation 5 Slim",
+      "Наушники Sony",
+      "Ридер Kindle Paperwhite",
+      "Клавиатура Keychron",
+      "Колонка JBL Flip 7",
+      "Как участвовать",
+      "Регистрация открыта до 11 декабря 2026, 17:00 по Москве. Подробности и форма регистрации — на сайте геймтона."
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О геймтоне\nГеймтон DatsEscape — соревнование для программистов от DatsTeam. Задача — найти свою стратегию победы и превратить её в работающий код: игра идёт на игровом сервере, а результат зависит от качества алгоритма.\n\nКак проходит\n- Создаёте алгоритм для решения задачи на любом языке программирования.\n- Отправляете HTTP-запрос с JSON-данными на игровой сервер.\n- Получаете ответ от сервера и совершенствуете стратегию.\n\nКто может участвовать\nКоманды из 1–3 человек, возраст участников — от 18 лет. Формат — онлайн, участвовать можно из любого города.\n\nПризы\n- Sony PlayStation 5 Slim\n- Наушники Sony\n- Ридер Kindle Paperwhite\n- Клавиатура Keychron\n- Колонка JBL Flip 7\n\nКак участвовать\nРегистрация открыта до 11 декабря 2026, 17:00 по Москве. Подробности и форма регистрации — на сайте геймтона.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 85,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 2,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "357",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=357",
+    "title": "Снежный Гик-батл: твой интеллект в деле",
+    "company": {
+      "name": "Phystech.Genesis и Сбер",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Призы от Сбера",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Онлайн",
+      "city": "Онлайн",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "1 декабря 2026",
+    "date_end": "30 декабря 2026",
+    "prize_fund": "Призы от Сбера",
+    "organizer": "Phystech.Genesis и Сбер",
+    "external_url": "https://vk.cc/d4zTMj",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Рассчитывать координаты броска — вводить формулы любого порядка.",
+      "Обходить ёлки, сани, снежный ком и другие препятствия.",
+      "Зарабатывать снежинки и прокачивать персонажа.",
+      "Узнавать больше о карьере в ИТ зелёного банка."
+    ],
+    "conditions": [
+      "Призы от Сбера — заряжайте формулы, играйте в снежки с друзьями и выигрывайте.",
+      "Как участвовать",
+      "Формат — онлайн, участие бесплатное. Подробности и регистрация — по ссылке на площадку батла."
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О соревновании\nСнежный Гик-батл — онлайн-площадка от Phystech.Genesis и Сбера, где можно играть в снежки с друзьями, коллегами, мобами и другими участниками. Вместо мышки и клавиатуры — математика: координаты броска считаются формулами.\n\nЧто нужно делать\n- Рассчитывать координаты броска — вводить формулы любого порядка.\n- Обходить ёлки, сани, снежный ком и другие препятствия.\n- Зарабатывать снежинки и прокачивать персонажа.\n- Узнавать больше о карьере в ИТ зелёного банка.\n\nПризы\nПризы от Сбера — заряжайте формулы, играйте в снежки с друзьями и выигрывайте.\n\nКак участвовать\nФормат — онлайн, участие бесплатное. Подробности и регистрация — по ссылке на площадку батла.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 80,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 2,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "351",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=351",
+    "title": "Студенческий чемпионат «Кибербезопасность в финансах» Молодежной программы 365 от Банка России",
+    "company": {
+      "name": "Банк России",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1 500 000 ₽",
+      "min": 1500000,
+      "max": 1500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Екатеринбург (полуфинал и финал)",
+      "city": "Екатеринбург (полуфинал и финал)",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "4 декабря 2026",
+    "date_end": "19 февраля 2027",
+    "prize_fund": "1 500 000 ₽",
+    "organizer": "Банк России",
+    "external_url": "https://student.uralcyberfin.ru/?utm_source=hackathons_pro&utm_medium=telegram&utm_campaign=registration_2027&utm_content=announcement",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "CTF",
+      "Кибербезопасность"
+    ],
+    "requirements": [
+      "Команды из 4–5 человек — студентов бакалавриата, специалитета и магистратуры в возрасте от 18 до 25 лет.",
+      "_Успей подать заявку до 3 декабря включительно!_"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Онлайн-отбор: подача заявки, решение CTF-задач и командное интервью. Топ-10 команд получат приглашение в полуфинал.",
+      "Подготовка к очному этапу: знакомство с киберполигоном, тестовые киберучения и совместная работа с профильными экспертами.",
+      "Полуфинал и финал на Уральском форуме в Екатеринбурге: битва на киберполигоне, защита отчётов перед профильным жюри, а также доступ к деловой программе Форума."
+    ],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Командное соревнование для тех, кто учится на ИТ- и ИБ-специальностях. Участников ждёт погружение в мир кибербезопасности: решение практических задач, командная работа, взаимодействие с профильными экспертами, знакомство с единомышленниками и многое другое.\n\nЭтапы чемпионата\n- Онлайн-отбор: подача заявки, решение CTF-задач и командное интервью. Топ-10 команд получат приглашение в полуфинал.\n- Подготовка к очному этапу: знакомство с киберполигоном, тестовые киберучения и совместная работа с профильными экспертами.\n- Полуфинал и финал на Уральском форуме в Екатеринбурге: битва на киберполигоне, защита отчётов перед профильным жюри, а также доступ к деловой программе Форума.\n\nКто может принять участие\nКоманды из 4–5 человек — студентов бакалавриата, специалитета и магистратуры в возрасте от 18 до 25 лет.\n\n_Успей подать заявку до 3 декабря включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 85,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 2,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "352",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=352",
+    "title": "Олимпиада PROD от Т-Образования и Центрального университета в партнёрстве с НИУ ВШЭ",
+    "company": {
+      "name": "Т-Образование и Центральный университет в партнёрстве с НИУ ВШЭ",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "4 декабря 2026",
+    "date_end": "16 марта 2027",
+    "prize_fund": "",
+    "organizer": "Т-Образование и Центральный университет в партнёрстве с НИУ ВШЭ",
+    "external_url": "https://prodcontest.com/?utm_source=telegram&utm_medium=blg.fix&utm_campaign=edu-prod-cntst_blg_pf_all_tg_unp_postcr_dp_1126_rus_cdev_web_cnl.hackathons_pro",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [
+      "Гранты до 90% на обучение в Центральном университете.",
+      "Скидка до 100% на совместный бакалавриат НИУ ВШЭ и Центрального университета.",
+      "Дополнительные баллы при поступлении в некоторые вузы.",
+      "Упрощённый отбор на стажировку в Т-Команде.",
+      "_Успей подать заявку до 1 декабря включительно!_"
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Приглашаем учеников 8–11-х классов познакомиться с промышленной разработкой.\n\nУчастники попробуют решать задачи по созданию интерфейсов, серверной логике, мобильной разработке и MLOps — направлениям, с которыми работают специалисты ИТ-компаний.\n\nДля первого этапа хватит школьных знаний по информатике, а разобраться в новых направлениях и подготовиться к следующим помогут бесплатные курсы и материалы олимпиады.\n\nБонусы для победителей и призёров\n- Гранты до 90% на обучение в Центральном университете.\n- Скидка до 100% на совместный бакалавриат НИУ ВШЭ и Центрального университета.\n- Дополнительные баллы при поступлении в некоторые вузы.\n- Упрощённый отбор на стажировку в Т-Команде.\n\n_Успей подать заявку до 1 декабря включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 70,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 2,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "353",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=353",
+    "title": "Олимпиада по искусственному интеллекту им. А.А. Маркова для учеников 7–8 классов",
+    "company": {
+      "name": "Школа «Летово» (Летово.Онлайн), партнёр — Т-образование",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Книги, сувениры и сертификаты",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва, школа «Летово» (финал)",
+      "city": "Москва",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "28 февраля 2027",
+    "date_end": "25 апреля 2027",
+    "prize_fund": "Книги, сувениры и сертификаты",
+    "organizer": "Школа «Летово» (Летово.Онлайн), партнёр — Т-образование",
+    "external_url": "https://letovo.online/olympiads/club/markov-ai-olympiada",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "Python"
+    ],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О чём олимпиада\nОлимпиада по искусственному интеллекту им. А.А. Маркова — соревнование для учеников 7–8 классов, которое помогает сделать первые шаги в машинном обучении и работе с данными. Задания построены так, чтобы выявить ребят с нестандартным алгоритмическим мышлением и показать прикладной смысл школьной математики и информатики.\n\nДва тура\n- Отборочный тур — 28 февраля 2027, дистанционно: задания по математике, Python, машинному обучению и анализу данных.\n- Финальный тур — 25 апреля 2027, очно в школе «Летово» (Москва): допускаются победители отбора, в финале проходит торжественная церемония награждения.\n\nЧто даёт участие\n- Книги и сувениры для победителей и призёров.\n- Электронный сертификат за активное участие.\n- Преимущества при поступлении в школу «Летово» для победителей.\n\nКак участвовать\nУчастие бесплатное, нужна регистрация на платформе Летово.Онлайн и заявка на странице олимпиады. Приём заявок — с 2 ноября 2026 по 19 февраля 2027 включительно. Базовое знание Python приветствуется, но многие задачи решаются логикой и математикой.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 60,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 2,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "356",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=356",
+    "title": "Карьерный форум Changellenge >>",
+    "company": {
+      "name": "Changellenge >>",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва, отель «Хилтон Москва» (Ленинградская 5, Каланчевская ул., 21/40)",
+      "city": "Москва",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "7 декабря 2026, 13:00 – 17:00",
+    "date_end": "",
+    "prize_fund": "",
+    "organizer": "Changellenge >>",
+    "external_url": "https://clck.ru/3SrPbP",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О форуме\nКарьерный форум Changellenge >> — очное мероприятие в Москве, где за пару часов можно получить то, что обычно занимает месяцы: личный контакт с HR, быстрый фидбек и понимание, как попасть в топ-компанию.\n\nПартнёры форума\nАвито, Б1, ВТБ, Kept, Rostics, X5, Axenix, Магнит, ОТП Банк, РЖД и Команда Москвы.\n\nПочему стоит участвовать\n- Доступ к вакансиям и стажировкам, которые закрываются без публичных объявлений.\n- Советы от HR о том, как пройти отбор быстрее.\n- Честный разбор резюме и кейсов с рекомендациями, что улучшить.\n- Активности, подарки, мерч и новая сеть полезных контактов.\n\nКогда и где\n7 декабря, 13:00 – 17:00, Москва, отель «Хилтон Москва» (Ленинградская 5, Каланчевская ул., 21/40).\n\nКак участвовать\nПодать заявку нужно до 7 декабря включительно. Подробности и регистрация — по ссылке на сайте форума.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "81",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=81",
+    "title": "Третий конкурс отдельных заданий (КОЗ №3) в рамках проекта «Экспедиция. Data Science»",
+    "company": {
+      "name": "Фонд НТИ",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "30 000 000 ₽",
+      "min": 30000000,
+      "max": 30000000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "октябрь 2026",
+    "date_end": "ноябрь 2026",
+    "prize_fund": "30 000 000 ₽",
+    "organizer": "Фонд НТИ",
+    "external_url": "https://expds-platform.upgreat.one/register?utm_medium=hackpro&utm_source=groups&utm_campaign=anons1",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "«Экспедиция. Data Science» — часть проекта технологических конкурсов Up Great от Фонда НТИ.\n\nВ КОЗ №3 «Комплексирование» модели участников будут находить объекты и в рельефе, и на поверхности, и под землёй — в культурном слое и материке.\n\nКроме того, команды будут работать не только с обработанными, но и с исходными данными, чтобы применить свой глубокий опыт и представить науке больше открытий.\n\nЖдём команды из 2–5 человек с уверенными навыками в машинном обучении и компьютерном зрении.\n\n_Успей подать заявку до 30 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "82",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=82",
+    "title": "IV Всероссийская студенческая олимпиада «Автоматизация и информатизация ТЭК»",
+    "company": {
+      "name": "Губкинский университет",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "10 октября 2026",
+    "date_end": "29 ноября 2026",
+    "prize_fund": "",
+    "organizer": "Губкинский университет",
+    "external_url": "https://vk.cc/cRe19F",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "Участие — это шанс",
+        "items": [
+          "заявить о себе и попасть в профессиональное сообщество;",
+          "прокачать навыки и получить ценный опыт;",
+          "выиграть призы, дипломы и бонусы при поступлении в Губкинский университет.",
+          "_Успей подать заявку до 09 октября включительно!_"
+        ]
+      }
+    ],
+    "description": "Если ты умеешь мыслить нестандартно, интересуешься технологиями и хочешь проверить, насколько ты готов к вызовам цифровой эпохи в нефтегазовой отрасли — эта олимпиада точно для тебя!\n\nЗдесь встречаются лучшие студенты со всей России, чтобы показать свои знания, применить их на практике и доказать, что именно они — будущее инженерии и автоматизации.\n\nУчастие — это шанс:\n- заявить о себе и попасть в профессиональное сообщество;\n- прокачать навыки и получить ценный опыт;\n- выиграть призы, дипломы и бонусы при поступлении в Губкинский университет.\n\n_Успей подать заявку до 09 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "354",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=354",
+    "title": "Молодёжный ИТ-митап в рамках финала Альфа-Будущее Хакатона",
+    "company": {
+      "name": "Альфа-Банк",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва",
+      "city": "Москва",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "29 ноября 2026 с 16:30",
+    "date_end": "",
+    "prize_fund": "",
+    "organizer": "Альфа-Банк",
+    "external_url": "https://clck.ru/3XEGs9",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "В программе три выступления экспертов банка",
+        "items": [
+          "Agentic ML: автоматизация Data Science — Андрей Шемчук, специалист по анализу данных, расскажет, как автоматизировать работу с ML-моделями;",
+          "Как проверить AI на данных, которых он ещё не видел — Иван Матеров, техлид отдела реализации пилотных решений Ген.ИИ, объяснит, как оценить эффективность прототипа ИИ-приложения и почему красивый ответ ещё не гарантирует качественный результат;",
+          "Mission: Production — Григорий Помогайбо, архитектор ИТ малого и микробизнеса, поделится опытом внедрения новой системы, когда старую нельзя выключить."
+        ]
+      }
+    ],
+    "description": "В программе три выступления экспертов банка:\n - Agentic ML: автоматизация Data Science — Андрей Шемчук, специалист по анализу данных, расскажет, как автоматизировать работу с ML-моделями;\n - Как проверить AI на данных, которых он ещё не видел — Иван Матеров, техлид отдела реализации пилотных решений Ген.ИИ, объяснит, как оценить эффективность прототипа ИИ-приложения и почему красивый ответ ещё не гарантирует качественный результат;\n  Mission: Production — Григорий Помогайбо, архитектор ИТ малого и микробизнеса, поделится опытом внедрения новой системы, когда старую нельзя выключить.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "350",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=350",
+    "title": "Хакатон PROD для школьников",
+    "company": {
+      "name": "Олимпиада PROD",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Мерч и автопроход во второй тур олимпиады PROD",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Астана (13 – 15 ноября) и Новосибирск (20 – 22 ноября)",
+      "city": "Астана (13 – 15 ноября) и Новосибирск (20 – 22 ноября)",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "13 ноября 2026",
+    "date_end": "22 ноября 2026",
+    "prize_fund": "Мерч и автопроход во второй тур олимпиады PROD",
+    "organizer": "Олимпиада PROD",
+    "external_url": "https://prodcontest.com/hackathon?utm_source=telegram&utm_medium=blg.unp&utm_campaign=edu-prod-hcktn_blg_pf_all_tg_fix_postcr_dp_1026_rus_cdev_web_cnl.hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "Даты и города",
+        "items": [
+          "ноября 2026 — Астана",
+          "ноября 2026 — Новосибирск",
+          "Кому подходит: ученикам 8–11 классов. Достаточно школьных знаний по информатике, а если увлекаешься кодингом и созданием приложений — будет ещё интереснее.",
+          "Можно ли создать продукт, как в ИТ-компании, пока учишься в школе? Ещё как! Всё, что нужно: логика, базовые навыки информатики и три дня на хакатоне PROD."
+        ]
+      },
+      {
+        "header": "Что будет на хакатоне",
+        "items": [
+          "Участники собираются в команды и за 72 часа превращают идею в прототип приложения или сервиса.",
+          "На каждом этапе ребят поддерживают менторы: разработчики из крупных ИТ-компаний и преподаватели ведущих вузов — с ними можно пообщаться и задать вопросы о профессии.",
+          "Победители получают крутой опыт и мерч, а также автопроход во второй тур олимпиады PROD."
+        ]
+      }
+    ],
+    "description": "Даты и города:\n- 13 – 15 ноября 2026 — Астана\n- 20 – 22 ноября 2026 — Новосибирск\n\nКому подходит: ученикам 8–11 классов. Достаточно школьных знаний по информатике, а если увлекаешься кодингом и созданием приложений — будет ещё интереснее.\n\nМожно ли создать продукт, как в ИТ-компании, пока учишься в школе? Ещё как! Всё, что нужно: логика, базовые навыки информатики и три дня на хакатоне PROD.\n\nЧто будет на хакатоне:\n- Участники собираются в команды и за 72 часа превращают идею в прототип приложения или сервиса.\n- На каждом этапе ребят поддерживают менторы: разработчики из крупных ИТ-компаний и преподаватели ведущих вузов — с ними можно пообщаться и задать вопросы о профессии.\n- Победители получают крутой опыт и мерч, а также автопроход во второй тур олимпиады PROD.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "346",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=346",
+    "title": "Хакатон на Changellenge >> Hack&Change",
+    "company": {
+      "name": "Changellenge >>",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Призы от партнёров, карьерные бусты",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "9 ноября 2026",
+    "date_end": "22 ноября 2026",
+    "prize_fund": "Призы от партнёров, карьерные бусты",
+    "organizer": "Changellenge >>",
+    "external_url": "https://clck.ru/3WMPZE",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [
+      "Практику на реальных кейсах: вместе с командой решишь настоящую бизнес-задачу от Альфа-Банка, Авито, МТС и ПСБ;",
+      "Поддержку IT-экспертов: сможешь задать вопросы на Q&А и обсудить прогресс на двух чек-пойнтах с менторами;",
+      "Доказанный кейс в портфолио: усилишь резюме реальным проектом, который выделит тебя среди других.",
+      "Участвовать можно с 1 курса, из любой точки страны и даже без опыта программирования.",
+      "_Успей подать заявку до 8 ноября включительно!_"
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Что ты получишь:\n- Практику на реальных кейсах: вместе с командой решишь настоящую бизнес-задачу от Альфа-Банка, Авито, МТС и ПСБ;\n- Поддержку IT-экспертов: сможешь задать вопросы на Q&А и обсудить прогресс на двух чек-пойнтах с менторами;\n- Доказанный кейс в портфолио: усилишь резюме реальным проектом, который выделит тебя среди других.\n\nУчаствовать можно с 1 курса, из любой точки страны и даже без опыта программирования.\n\n_Успей подать заявку до 8 ноября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 70,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "89",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=89",
+    "title": "Конкурс стартапов RLT.Startup",
+    "company": {
+      "name": "Росэлторг.Университет",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1 500 000 ₽",
+      "min": 1500000,
+      "max": 1500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "19 ноября 2026",
+    "date_end": "19 ноября 2026",
+    "prize_fund": "1 500 000 ₽",
+    "organizer": "Росэлторг.Университет",
+    "external_url": "https://uni.roseltorg.ru/intensive/rltstart-konkursproektov?utm_source=tg&utm_campaign=rlt-konkurs&utm_content=hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Разработай прототип маркетплейса, в котором ИИ-агенты помогают продавцам и покупателям находить друг друга, обмениваться предложениями, согласовывать условия, обрабатывать документы и автоматизировать бизнес-процессы.\n\nПять лучших проектов будут представлены экспертам и инвесторам, определен победитель будет 19 ноября в Москве.\n\n_Успей подать заявку до 1 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "347",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=347",
+    "title": "Конференция Импульс Т1",
+    "company": {
+      "name": "Т1",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва, Дворец культуры завода «Серп и молот» (LOFT#8)",
+      "city": "Москва",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "19 ноября 2026",
+    "date_end": "19 ноября 2026",
+    "prize_fund": "",
+    "organizer": "Т1",
+    "external_url": "https://impulse.t1.ru/event/moscow?utm_source=email&utm_medium=project&utm_campaign=wp&utm_content=hackathonspro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "Вас ждет",
+        "items": [
+          "направлений деловой программы;",
+          "+ спикеров со всей страны;",
+          "+ активностей от практиков индустрии.",
+          "Главная особенность года — «практические тренажеры», когда каждый участник формирует свой маршрут и сразу отрабатывает теорию на практике: код-ретрит; ресурсные игры; зона арх-каты; стенд доступности."
+        ]
+      },
+      {
+        "header": "Зачем участвовать",
+        "items": [
+          "Получить реальные инструменты для ежедневной работы;",
+          "Показать экспертизу на деле и обменяться опытом с ведущими инженерами;",
+          "Быть в курсе ключевых трендов и опережать индустрию;",
+          "Стать частью сообщества технологических лидеров отрасли."
+        ]
+      }
+    ],
+    "description": "Это масштабная площадка для обмена практическим опытом и формирования актуальных инженерных навыков.\n\nМероприятие объединит более 2000 участников ИТ-отрасли: программистов, архитекторов, инженеров, лидеров технологического рынка — всех, кто создает цифровое будущее.\n\nВас ждет:\n- 5 направлений деловой программы;\n- 130+ спикеров со всей страны;\n- 70+ активностей от практиков индустрии.\n\nГлавная особенность года — «практические тренажеры», когда каждый участник формирует свой маршрут и сразу отрабатывает теорию на практике: код-ретрит; ресурсные игры; зона арх-каты; стенд доступности.\n\nЗачем участвовать:\n- Получить реальные инструменты для ежедневной работы;\n- Показать экспертизу на деле и обменяться опытом с ведущими инженерами;\n- Быть в курсе ключевых трендов и опережать индустрию;\n- Стать частью сообщества технологических лидеров отрасли.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "85",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=85",
+    "title": "ИТ-соревнование от «Интер РАО» при поддержке «Яндекса»",
+    "company": {
+      "name": "Интер РАО",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "750 000 ₽",
+      "min": 750000,
+      "max": 750000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "28 сентября 2026",
+    "date_end": "3 ноября 2026",
+    "prize_fund": "750 000 ₽",
+    "organizer": "Интер РАО",
+    "external_url": "https://cnrlink.com/interraohack26hackspro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [
+      "ИИ-помощник для подготовки презентаций;",
+      "Помощник для анализа документов из судов;",
+      "Ассистент для создания ИТ/ИБ-дайджестов;",
+      "Архитектор BPMN-диаграмм.",
+      "Собери команду из 1-5 человек и приходи на соревнование. Идеальный состав: разработчик, специалист по машинному обучению, аналитик и дизайнер. Создай концепцию решения, доработай её до прототипа и защити на финале в Москве.",
+      "Успей подать заявку до 27 сентября включительно!"
+    ],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Получи подготовленные данные и разработай ИИ-ассистента для одной из крупнейших энергетических компаний России. Лучшие проекты смогут стать частью экосистемы компании.\n\nЗадачи соревнования:\n- ИИ-помощник для подготовки презентаций;\n- Помощник для анализа документов из судов;\n- Ассистент для создания ИТ/ИБ-дайджестов;\n- Архитектор BPMN-диаграмм.\n\nСобери команду из 1-5 человек и приходи на соревнование. Идеальный состав: разработчик, специалист по машинному обучению, аналитик и дизайнер. Создай концепцию решения, доработай её до прототипа и защити на финале в Москве.\n\nУспей подать заявку до 27 сентября включительно!",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 65,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "349",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=349",
+    "title": "Продуктовый ИИ-хакатон «Точка сборки» от Академии цифрового развития",
+    "company": {
+      "name": "Академия цифрового развития",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "900 000 ₽",
+      "min": 900000,
+      "max": 900000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Магас (очный финал)",
+      "city": "Магас (очный финал)",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "13 октября 2026",
+    "date_end": "31 октября 2026",
+    "prize_fund": "900 000 ₽",
+    "organizer": "Академия цифрового развития",
+    "external_url": "https://clck.ru/3WCkTB",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "Тебя ждут три реальных бизнес-кейса",
+        "items": [
+          "GigaCowork: ИИ-помощник для создания образовательных программ;",
+          "DBI: голосовой помощник для записи в клинику;",
+          "М.Видео: ИИ-решение для автоматического заполнения характеристик товаров.",
+          "Участвовать могут продуктовые и проектные менеджеры, разработчики и аналитики. Собирай команду от 2 до 4 человек, а если команды пока нет, мы поможем её найти.",
+          "Для разработки ты получишь доступ к вычислительным мощностям Cloud ru и обратную связь от компаний, а лучшие решения рассмотрят для внедрения.",
+          "_Успей подать заявку до 11 октября включительно!_"
+        ]
+      }
+    ],
+    "description": "Тебя ждут три реальных бизнес-кейса:\n- GigaCowork: ИИ-помощник для создания образовательных программ;\n- DBI: голосовой помощник для записи в клинику;\n- М.Видео: ИИ-решение для автоматического заполнения характеристик товаров.\n\nУчаствовать могут продуктовые и проектные менеджеры, разработчики и аналитики. Собирай команду от 2 до 4 человек, а если команды пока нет, мы поможем её найти.\n\nДля разработки ты получишь доступ к вычислительным мощностям Cloud ru и обратную связь от компаний, а лучшие решения рассмотрят для внедрения.\n\n_Успей подать заявку до 11 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "86",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=86",
+    "title": "Хакатон Мэра Москвы «Лидеры цифровой трансформации»",
+    "company": {
+      "name": "Правительство Москвы",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "40 000 000 ₽",
+      "min": 40000000,
+      "max": 40000000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "15 сентября 2026",
+    "date_end": "30 октября 2026",
+    "prize_fund": "40 000 000 ₽",
+    "organizer": "Правительство Москвы",
+    "external_url": "https://i.moscow/lct?utm_source=sp&utm_medium=social&utm_campaign=org",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "Yandex Cloud"
+    ],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Тебя ждут 20 актуальных задач от ведущих компаний страны: Positive Technologies, «Газпромбанк.Тех», билайн бизнес, Yandex Cloud, VK Tech, РСХБ.Цифра, «Фалькон Тех», ГК «Геоскан», ИТ Школа Ростелекома, ОЭЗ «Алабуга».\n\nУчаствовать можно с 16 лет. Любая специализация: разработка, дизайн, аналитика, данные. Если есть своя команда для участия - отлично, а если нет - поможем найти своих людей перед регистрацией.\n\n14 дней на решение, реальные кейсы, а в финале молодежный технологический фестиваль с нетворкингом и знакомствами с будущими работодателями.\n\n_Успей подать заявку до 14 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 60,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "88",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=88",
+    "title": "Тревел-тех-хакатон О!Хакатон от Островка",
+    "company": {
+      "name": "Островок",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1 000 000 ₽",
+      "min": 1000000,
+      "max": 1000000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "23 октября 2026",
+    "date_end": "30 октября 2026",
+    "prize_fund": "1 000 000 ₽",
+    "organizer": "Островок",
+    "external_url": "https://ostrovok.tech/hackathon/?utm_source=telegram&utm_medium=partnerpost&utm_campaign=promo_ostrovok_2026&utm_content=hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "Go",
+      "Python"
+    ],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Приглашаем Go- и Python-разработчиков, аналитиков и продакт-менеджеров.\n\nТебе предстоит решить одну из двух AI-задач в сфере тревел-теха. Присоединиться к хакатону можно из любой точки мира.\n\nУчаствуй командой до пяти человек и выбирай один из двух треков:\n\n- «О!дин запрос». Цель для junior-специалистов: создать AI-агента для путешествий и отелей;\n\n- «О!дин шаг до идеального отеля». Задача для специалистов уровней middle и senior: «переизобрести» опыт бронирования пользователя с помощью AI и новых интерфейсных механик.\n\n_Успей подать заявку до 16 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 60,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "87",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=87",
+    "title": "Хакатон от MAX для студентов",
+    "company": {
+      "name": "MAX",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "5 000 000 ₽",
+      "min": 5000000,
+      "max": 5000000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "15 сентября 2026",
+    "date_end": "29 октября 2026",
+    "prize_fund": "5 000 000 ₽",
+    "organizer": "MAX",
+    "external_url": "https://vk.cc/d0DYf5",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "В программе",
+        "items": [
+          "до 500 000 рублей за победу в каждом из треков;",
+          "очный финал в Казани на крупнейшем ИТ-форуме Kazan Digital Week;",
+          "возможность реализовать своё решение на платформе MAX;",
+          "реальный проект в портфолио и обратная связь от экспертов.",
+          "Ждут студентов любых специальностей, даже без знаний языков программирования! Собирай команду из 3–4 человек или регистрируйся самостоятельно — организаторы помогут найти тиммейтов.",
+          "_Успей подать заявку до 13 сентября включительно!_"
+        ]
+      }
+    ],
+    "description": "На хакатоне участникам предстоит выбрать реальную задачу по одному из 5 направлений и разработать чат-бот или мини-приложение для платформы MAX.\n\nВ программе:\n- до 500 000 рублей за победу в каждом из треков;\n- очный финал в Казани на крупнейшем ИТ-форуме Kazan Digital Week;\n- возможность реализовать своё решение на платформе MAX;\n- реальный проект в портфолио и обратная связь от экспертов.\n\nЖдут студентов любых специальностей, даже без знаний языков программирования! Собирай команду из 3–4 человек или регистрируйся самостоятельно — организаторы помогут найти тиммейтов.\n\n_Успей подать заявку до 13 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "77",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=77",
+    "title": "Молодежный хакатон Открой#Моспром",
+    "company": {
+      "name": "Открой#Моспром",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "2 500 000 ₽",
+      "min": 2500000,
+      "max": 2500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "23 октября 2026",
+    "date_end": "25 октября 2026",
+    "prize_fund": "2 500 000 ₽",
+    "organizer": "Открой#Моспром",
+    "external_url": "https://hackathon2026.otkroimosprom.ru/?utm_source=hackathons",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Есть идея, как сделать промышленность «умнее» и технологичнее? Время проверить её на практике!\n\nУчастников хакатона ждут реальные задачи столичных предприятий — от технологических и производственных процессов до разработки цифровых решений.\n\nУчаствуют разработчики, инженеры, аналитики, дизайнеры, технологи, студенты и молодые специалисты — все, кто готов применить свои навыки для решения реальной промышленной задачи.\n\n_Успей зарегистрироваться до 21 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "80",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=80",
+    "title": "Хакатон MTC Engineer Hack",
+    "company": {
+      "name": "МТС",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "700 000 ₽",
+      "min": 700000,
+      "max": 700000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "30 сентября 2026",
+    "date_end": "17 октября 2026",
+    "prize_fund": "700 000 ₽",
+    "organizer": "МТС",
+    "external_url": "https://u.to/D6y0Ig",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "На хакатоне ты разработаешь техническое решение для телеком-сетей и проверишь его на реальном кейсе при поддержке экспертов МТС.\n\nТебя ждут задачи, близкие к реальной работе инженеров, шанс попасть в команду МТС, очный финал в Москве за счет организаторов, мерч для финалистов.\n\nУчаствуют инженеры в области DevOps, радиоинженерии или сетевых технологий\n\n_Успей подать заявку до 26 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "79",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=79",
+    "title": "Хакатон Tender Hack в Казани от Портала Поставщиков",
+    "company": {
+      "name": "Портал Поставщиков",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "500 000 ₽",
+      "min": 500000,
+      "max": 500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "г. Казань, пр. Фатыха Амирхана, 1 (Отель «Ривьера»)",
+      "city": "г. Казань",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "9 октября 2026",
+    "date_end": "11 октября 2026",
+    "prize_fund": "500 000 ₽",
+    "organizer": "Портал Поставщиков",
+    "external_url": "https://tenderhack.ru/kazan?utm_source=hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Цель: разработать лучшую интеллектуальную систему для автозаполнения ключевых характеристик в СТЕ. Сервис разрабатывается для Портала поставщиков.\n\nТолько 100 человек смогут принять участие.\n\n_Успей подать заявку до 09 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "78",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=78",
+    "title": "Хакатон медицинских инноваций MEDITRON",
+    "company": {
+      "name": "Сеченовский Университет",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Конгресс-центр Сеченовского Университета",
+      "city": "Конгресс-центр Сеченовского Университета",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "office",
+    "publish_date": "3 октября 2026",
+    "date_end": "5 октября 2026",
+    "prize_fund": "",
+    "organizer": "Сеченовский Университет",
+    "external_url": "https://meditron.sechenov.ru/",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "Yandex Cloud"
+    ],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Участникам предстоит решать реальные кейсы от ведущих MedTech и HealthTech компаний: СберМедИИ, Yandex Cloud, Сеченовский Университет, Третье мнение и СМ-Клиника.\n\nУчастники смогут получать обратную связь от экспертов и менторов, посещать практические сессии и мастер-классы, а в финале представить результаты своей работы.\n\nПринять участие могут студенты и молодые специалисты с разными компетенциями: разработчики, аналитики, специалисты по ИИ и данным, дизайнеры, медики, инженеры и все, кто хочет работать на стыке технологий и здравоохранения.\n\nДля участия можно сформировать собственную команду из 3-5 человек или найти единомышленников уже в процессе регистрации.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 60,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "83",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=83",
+    "title": "Хакатон Московского транспорта",
+    "company": {
+      "name": "Московский транспорт",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "4 000 000 ₽",
+      "min": 4000000,
+      "max": 4000000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "25 сентября 2026",
+    "date_end": "3 октября 2026",
+    "prize_fund": "4 000 000 ₽",
+    "organizer": "Московский транспорт",
+    "external_url": "https://mt-hackathon.ru/?utm_medium=hackpro&utm_source=groups&utm_campaign=anons1",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [
+      {
+        "header": "Почему стоит участвовать",
+        "items": [
+          "Реальные задачи и решения для миллионов;",
+          "Возможность попасть в ИТ-команду Московского транспорта;",
+          "Поддержка экспертов и сильное комьюнити;",
+          "Призовой фонд и фирменный мерч.",
+          "Собирай команду от 3 до 5 человек. Нет команды? Поможем найти!",
+          "_Успей подать заявку до 22 сентября включительно!_"
+        ]
+      }
+    ],
+    "description": "Выбери свой трек из 4 актуальных задач Транспортного комплекса столицы:\n- Резервная одометрия по модели;\n- ИИ-прогноз загрузки трамвайных маршрутов;\n- Предиктор изменений в графике движения городского транспорта;\n- Геймификация для сотрудников высокоскоростной магистрали.\n\nПочему стоит участвовать:\n- Реальные задачи и решения для миллионов;\n- Возможность попасть в ИТ-команду Московского транспорта;\n- Поддержка экспертов и сильное комьюнити;\n- Призовой фонд и фирменный мерч.\n\nСобирай команду от 3 до 5 человек. Нет команды? Поможем найти!\n\n_Успей подать заявку до 22 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "84",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=84",
+    "title": "Хакатон RLT.Hack в Санкт-Петербурге",
+    "company": {
+      "name": "Росэлторг.Университет",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "525 000 ₽",
+      "min": 525000,
+      "max": 525000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "1 октября 2026",
+    "date_end": "2 октября 2026",
+    "prize_fund": "525 000 ₽",
+    "organizer": "Росэлторг.Университет",
+    "external_url": "https://uni.roseltorg.ru/intensive/razrabotka-intellektualnogo-servisa-poiska?utm_source=tg&utm_content=hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Задача команд: разработать прототип интеллектуального сервиса для поиска релевантных поставщиков, производителей и дистрибьюторов для АИС ГЗ и электронного магазина Санкт-Петербурга.\n\nПриглашают: Data Scientist и ML-инженеров, Backend- и Frontend-разработчиков, Data Engineer, Product-менеджеров, системных и бизнес-аналитиков.\n\nКоманда может состоять из 2–5 человек, при этом в онлайн-формате допускается присутствие не более 50% состава команды.\n\n_Успей подать заявку до 28 сентября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "91",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=91",
+    "title": "Серия КосмоХакатонов для студентов, молодых ученых и специалистов",
+    "company": {
+      "name": "",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "7.200.000 ₽",
+      "min": 7,
+      "max": 200,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "04 сентября 2026",
+    "date_end": "27 сентября 2026",
+    "prize_fund": "7.200.000 ₽",
+    "organizer": "",
+    "external_url": "https://xn--80aa2abijcbdyq6a.xn--p1ai/?utm_source=tg_hackathons_pro&utm_content=general_post",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "<strong>Серия КосмоХакатонов для студентов, молодых ученых и специалистов</strong><br /><br /><em>Даты: 04 - 27 сентября 2026</em><br /><em>Формат: гибридный</em><br /><em>Призовой фонд: 7.200.000 ₽</em><br /><br />Участникам предстоит за два дня разработать собственное решение, поработать с экспертами и представить проект жюри.<br /><br /><strong>Участников ждут:</strong><br />- реальные задачи космической отрасли;<br />- команды от 3 до 5 человек<br />- очный и онлайн-форматы;<br />- работа с экспертами и трекерами;<br />- финал в Москве.<br /><br />Серия пройдет в Ростове-на-Дону, Красноярске, Нижнем Новгороде, Благовещенске и Санкт-Петербурге, а завершится финалом в Москве.<br /><br /><br /><strong><a href=\"https://xn--80aa2abijcbdyq6a.xn--p1ai/?utm_source=tg_hackathons_pro&utm_content=general_post\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"color: rgb(0, 0, 0); box-shadow: none; text-decoration: none; border-bottom-style: solid; border-bottom-color: rgb(0, 0, 0);\">Подробности и регистрация</a></strong><br /><br />",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "92",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=92",
+    "title": "КосмоХакатон Благовещенск или онлайн из любой точки страны",
+    "company": {
+      "name": "",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "600.000 ₽",
+      "min": 600,
+      "max": 0,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "21 сентября 2026",
+    "date_end": "23 сентября 2026",
+    "prize_fund": "600.000 ₽",
+    "organizer": "",
+    "external_url": "https://xn--80aa2abijcbdyq6a.xn--p1ai/blagoveshchensk/?utm_source=site_hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "<strong>КосмоХакатон Благовещенск или онлайн из любой точки страны</strong><br /><br /><em>Даты: 21 - 23 сентября 2026</em><br /><em>Формат: очно или онлайн</em><br /><em>Призовой фонд: 600.000 ₽</em><br /><br />Задача про наблюдение за водными объектами со спутника: как отслеживать их изменения и оценивать гидрологическую обстановку. Паводки, обмеление, разливы — в регионе это видно из окна.<br /><br />Нужен подход, который вовремя ловит значимые изменения и отдаёт результат в форме, пригодной для анализа, а не в виде папки с растрами.<br /><br />Лучшие команды забирают приз и билет в московский финал 25–27 сентября, где разыграют ещё 2.400.000 ₽.<br /><br />Команда 3–5 человек, недостающих можно найти на платформе.<br /><br /><br /><strong><a href=\"https://xn--80aa2abijcbdyq6a.xn--p1ai/blagoveshchensk/?utm_source=site_hackathons_pro\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"color: rgb(0, 0, 0); box-shadow: none; text-decoration: none; border-bottom-style: solid; border-bottom-color: rgb(0, 0, 0);\">Подробности и регистрация</a></strong><br /><br />",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "93",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=93",
+    "title": "КосмоХакатон в Красноярске или онлайн из любой точки страны",
+    "company": {
+      "name": "",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "600.000 ₽",
+      "min": 600,
+      "max": 0,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "18 сентября 2026",
+    "date_end": "20 сентября 2026",
+    "prize_fund": "600.000 ₽",
+    "organizer": "",
+    "external_url": "https://xn--80aa2abijcbdyq6a.xn--p1ai/krasnoyarsk/?utm_source=site_hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "<strong>КосмоХакатон в Красноярске или онлайн из любой точки страны</strong><br /><br /><em>Даты: 18 - 20 сентября 2026</em><br /><em>Формат: очно или онлайн</em><br /><em>Призовой фонд: 600.000 ₽</em><br /><br />Задача этапа: зелёные финансы. Углеродные кредиты продаются под обещание, что где-то растёт лес, и покупатель верит на слово. Проверить это обещание можно со спутника, но пока никто не собрал это в продукт.<br /><br />Команде предстоит разработать платформу для прозрачной токенизации и продажи углеродных кредитов, где каждый кредит привязан к реальному состоянию лесного массива.<br /><br />Лучшие команды забирают приз и билет в московский финал 25–27 сентября, где разыграют ещё 2.400.000 ₽.<br /><br />Команда 3–5 человек, недостающих можно найти на платформе. Участие бесплатное.<br /><br /><br /><strong style=\"color: rgb(0, 0, 0);\"><a href=\"https://xn--80aa2abijcbdyq6a.xn--p1ai/krasnoyarsk/?utm_source=site_hackathons_pro\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"color: rgb(0, 0, 0); box-shadow: none; text-decoration: none; border-bottom-style: solid; border-bottom-color: rgb(0, 0, 0);\">Подробности и регистрация</a></strong><br /><br />",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "94",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=94",
+    "title": "КосмоХакатон Санкт-Петербург или онлайн из любой точки страны",
+    "company": {
+      "name": "",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1.200.000 ₽",
+      "min": 1,
+      "max": 200,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "18 сентября 2026",
+    "date_end": "20 сентября 2026",
+    "prize_fund": "1.200.000 ₽",
+    "organizer": "",
+    "external_url": "https://xn--80aa2abijcbdyq6a.xn--p1ai/spb/?utm_source=site_hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "<strong>КосмоХакатон Санкт-Петербург или онлайн из любой точки страны</strong><br /><br /><em>Даты: 18 - 20 сентября 2026</em><br /><em>Формат: очно или онлайн</em><br /><em>Призовой фонд: 1.200.000 ₽</em><br /><br />Задача этапа: безопасность космонавта в открытом космосе. Когда он выходит за борт, между ним и средой остаётся один скафандр. Солнечные вспышки, геомагнитные бури, радиация — всё это меняется по часам, и решение о выходе принимают по прогнозу.<br /><br />Команде предстоит выделить ключевые угрозы и собрать техническое решение для их анализа.<br /><br />Лучшие забирают приз на площадке и билет в московский финал 25–27 сентября, где разыграют ещё 2.400.000 ₽.<br /><br />Команда 3–5 человек, недостающих можно найти на платформе.<br /><br /><br /><strong style=\"color: rgb(0, 0, 0);\"><a href=\"https://xn--80aa2abijcbdyq6a.xn--p1ai/spb/?utm_source=site_hackathons_pro\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"color: rgb(0, 0, 0); box-shadow: none; text-decoration: none; border-bottom-style: solid; border-bottom-color: rgb(0, 0, 0);\">Подробности и регистрация</a></strong><br /><br />",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  },
+  {
+    "id": "95",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=95",
+    "title": "КосмоХакатон в Нижнем Новгороде или онлайн из любой точки страны",
+    "company": {
+      "name": "",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1.200.000 ₽",
+      "min": 1,
+      "max": 200,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "11 сентября 2026",
+    "date_end": "13 сентября 2026",
+    "prize_fund": "1.200.000 ₽",
+    "organizer": "",
+    "external_url": "https://xn--80aa2abijcbdyq6a.xn--p1ai/nizhny/?utm_source=site_hackathons_pro",
+    "status": "archived",
+    "is_published": true,
+    "archived": true,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "<strong>КосмоХакатон в Нижнем Новгороде</strong><br /><br /><em>Даты: 11–13 сентября 2026</em><br /><em>Формат: очно или онлайн</em><br /><em>Призовой фонд: 1.200.000 ₽</em><br /><br />Что предстоит решать:<br /><br />1. Как удержать связь и работоспособность спутниковой группировки, когда меняются условия эксплуатации и часть аппаратов выходит из строя.<br /><br />2. Что в космических сервисах сделать общественным, что отдать рынку и как всё это закупать и финансировать при жёстких бюджетах.<br /><br />Команды от 3 до 5 человек. Собери свою или присоединяйся к другим на нашей платформе. Лучшие команды выходят в финал в Москве 25–27 сентября.<br /><br /><br /><strong style=\"color: rgb(0, 0, 0);\"><a href=\"https://xn--80aa2abijcbdyq6a.xn--p1ai/nizhny/?utm_source=site_hackathons_pro\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"color: rgb(0, 0, 0); box-shadow: none; text-decoration: none; border-bottom-style: solid; border-bottom-color: rgb(0, 0, 0);\">Подробности и регистрация</a></strong><br /><br />",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:43:02Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:43:02Z"
+  }
+]

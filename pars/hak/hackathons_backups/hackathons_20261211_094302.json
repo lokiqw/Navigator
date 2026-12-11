@@ -1,0 +1,502 @@
+[
+  {
+    "id": "348",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=348",
+    "title": "Всероссийское соревнование инновационных студенческих проектов в области финансовых технологий «Академия Финтеха»",
+    "company": {
+      "name": "ВТБ и Финансовый университет",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1 500 000 ₽",
+      "min": 1500000,
+      "max": 1500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва (офлайн-финал)",
+      "city": "Москва (офлайн-финал)",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "5 октября 2026",
+    "date_end": "11 декабря 2026",
+    "prize_fund": "1 500 000 ₽",
+    "organizer": "ВТБ и Финансовый университет",
+    "external_url": "https://fintechacademy.ru/?utm_medium=hackpro&utm_source=groups&utm_campaign=anons1",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Приходи с MVP или прототипом продукта и прокачай его в одном из треков:\n\nФинтех без границ (Трек ВТБ): банк будущего для бизнеса и клиентов. Решай реальные задачи пользователей и создавай сервисы и инструменты для клиентов, бизнеса и сотрудников банка;\n\nЭффективность 360 (Трек Финансового университета): технологии для внутренних процессов. Создавай решения для оптимизации бизнес-процессов и развития сотрудников.\n\nДля студентов бакалавриата, специалитета и магистратуры, а также аспирантов российских вузов.\n\nПрими участие в составе команды от 2 до 5 человек. Нет команды? Поможем найти!\n\n_Успей подать заявку до 11 октября включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 55,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:41:34Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "355",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=355",
+    "title": "Геймтон DatsEscape от DatsTeam",
+    "company": {
+      "name": "DatsTeam",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Sony PlayStation 5 Slim, наушники Sony, ридер Kindle Paperwhite, клавиатура Keychron, колонка JBL Flip 7",
+      "min": 5,
+      "max": 7,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Онлайн",
+      "city": "Онлайн",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "11 декабря 2026",
+    "date_end": "12 декабря 2026",
+    "prize_fund": "Sony PlayStation 5 Slim, наушники Sony, ридер Kindle Paperwhite, клавиатура Keychron, колонка JBL Flip 7",
+    "organizer": "DatsTeam",
+    "external_url": "https://gamethon.datsteam.dev/datsescape/",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [
+      "Команды из 1–3 человек, возраст участников — от 18 лет. Формат — онлайн, участвовать можно из любого города."
+    ],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [
+      "Sony PlayStation 5 Slim",
+      "Наушники Sony",
+      "Ридер Kindle Paperwhite",
+      "Клавиатура Keychron",
+      "Колонка JBL Flip 7",
+      "Как участвовать",
+      "Регистрация открыта до 11 декабря 2026, 17:00 по Москве. Подробности и форма регистрации — на сайте геймтона."
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О геймтоне\nГеймтон DatsEscape — соревнование для программистов от DatsTeam. Задача — найти свою стратегию победы и превратить её в работающий код: игра идёт на игровом сервере, а результат зависит от качества алгоритма.\n\nКак проходит\n- Создаёте алгоритм для решения задачи на любом языке программирования.\n- Отправляете HTTP-запрос с JSON-данными на игровой сервер.\n- Получаете ответ от сервера и совершенствуете стратегию.\n\nКто может участвовать\nКоманды из 1–3 человек, возраст участников — от 18 лет. Формат — онлайн, участвовать можно из любого города.\n\nПризы\n- Sony PlayStation 5 Slim\n- Наушники Sony\n- Ридер Kindle Paperwhite\n- Клавиатура Keychron\n- Колонка JBL Flip 7\n\nКак участвовать\nРегистрация открыта до 11 декабря 2026, 17:00 по Москве. Подробности и форма регистрации — на сайте геймтона.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 85,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:41:34Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "357",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=357",
+    "title": "Снежный Гик-батл: твой интеллект в деле",
+    "company": {
+      "name": "Phystech.Genesis и Сбер",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Призы от Сбера",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Онлайн",
+      "city": "Онлайн",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "1 декабря 2026",
+    "date_end": "30 декабря 2026",
+    "prize_fund": "Призы от Сбера",
+    "organizer": "Phystech.Genesis и Сбер",
+    "external_url": "https://vk.cc/d4zTMj",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Рассчитывать координаты броска — вводить формулы любого порядка.",
+      "Обходить ёлки, сани, снежный ком и другие препятствия.",
+      "Зарабатывать снежинки и прокачивать персонажа.",
+      "Узнавать больше о карьере в ИТ зелёного банка."
+    ],
+    "conditions": [
+      "Призы от Сбера — заряжайте формулы, играйте в снежки с друзьями и выигрывайте.",
+      "Как участвовать",
+      "Формат — онлайн, участие бесплатное. Подробности и регистрация — по ссылке на площадку батла."
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О соревновании\nСнежный Гик-батл — онлайн-площадка от Phystech.Genesis и Сбера, где можно играть в снежки с друзьями, коллегами, мобами и другими участниками. Вместо мышки и клавиатуры — математика: координаты броска считаются формулами.\n\nЧто нужно делать\n- Рассчитывать координаты броска — вводить формулы любого порядка.\n- Обходить ёлки, сани, снежный ком и другие препятствия.\n- Зарабатывать снежинки и прокачивать персонажа.\n- Узнавать больше о карьере в ИТ зелёного банка.\n\nПризы\nПризы от Сбера — заряжайте формулы, играйте в снежки с друзьями и выигрывайте.\n\nКак участвовать\nФормат — онлайн, участие бесплатное. Подробности и регистрация — по ссылке на площадку батла.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 80,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:41:34Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "351",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=351",
+    "title": "Студенческий чемпионат «Кибербезопасность в финансах» Молодежной программы 365 от Банка России",
+    "company": {
+      "name": "Банк России",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "1 500 000 ₽",
+      "min": 1500000,
+      "max": 1500000,
+      "currency": "RUB",
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Екатеринбург (полуфинал и финал)",
+      "city": "Екатеринбург (полуфинал и финал)",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "4 декабря 2026",
+    "date_end": "19 февраля 2027",
+    "prize_fund": "1 500 000 ₽",
+    "organizer": "Банк России",
+    "external_url": "https://student.uralcyberfin.ru/?utm_source=hackathons_pro&utm_medium=telegram&utm_campaign=registration_2027&utm_content=announcement",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "CTF",
+      "Кибербезопасность"
+    ],
+    "requirements": [
+      "Команды из 4–5 человек — студентов бакалавриата, специалитета и магистратуры в возрасте от 18 до 25 лет.",
+      "_Успей подать заявку до 3 декабря включительно!_"
+    ],
+    "requirements_plus": [],
+    "responsibilities": [
+      "Онлайн-отбор: подача заявки, решение CTF-задач и командное интервью. Топ-10 команд получат приглашение в полуфинал.",
+      "Подготовка к очному этапу: знакомство с киберполигоном, тестовые киберучения и совместная работа с профильными экспертами.",
+      "Полуфинал и финал на Уральском форуме в Екатеринбурге: битва на киберполигоне, защита отчётов перед профильным жюри, а также доступ к деловой программе Форума."
+    ],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Командное соревнование для тех, кто учится на ИТ- и ИБ-специальностях. Участников ждёт погружение в мир кибербезопасности: решение практических задач, командная работа, взаимодействие с профильными экспертами, знакомство с единомышленниками и многое другое.\n\nЭтапы чемпионата\n- Онлайн-отбор: подача заявки, решение CTF-задач и командное интервью. Топ-10 команд получат приглашение в полуфинал.\n- Подготовка к очному этапу: знакомство с киберполигоном, тестовые киберучения и совместная работа с профильными экспертами.\n- Полуфинал и финал на Уральском форуме в Екатеринбурге: битва на киберполигоне, защита отчётов перед профильным жюри, а также доступ к деловой программе Форума.\n\nКто может принять участие\nКоманды из 4–5 человек — студентов бакалавриата, специалитета и магистратуры в возрасте от 18 до 25 лет.\n\n_Успей подать заявку до 3 декабря включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 85,
+      "statuses": {
+        "requirements": "ok",
+        "requirements_plus": "missing",
+        "responsibilities": "ok",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:41:34Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "352",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=352",
+    "title": "Олимпиада PROD от Т-Образования и Центрального университета в партнёрстве с НИУ ВШЭ",
+    "company": {
+      "name": "Т-Образование и Центральный университет в партнёрстве с НИУ ВШЭ",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "",
+      "city": null,
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "hybrid",
+    "publish_date": "4 декабря 2026",
+    "date_end": "16 марта 2027",
+    "prize_fund": "",
+    "organizer": "Т-Образование и Центральный университет в партнёрстве с НИУ ВШЭ",
+    "external_url": "https://prodcontest.com/?utm_source=telegram&utm_medium=blg.fix&utm_campaign=edu-prod-cntst_blg_pf_all_tg_unp_postcr_dp_1126_rus_cdev_web_cnl.hackathons_pro",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [
+      "Гранты до 90% на обучение в Центральном университете.",
+      "Скидка до 100% на совместный бакалавриат НИУ ВШЭ и Центрального университета.",
+      "Дополнительные баллы при поступлении в некоторые вузы.",
+      "Упрощённый отбор на стажировку в Т-Команде.",
+      "_Успей подать заявку до 1 декабря включительно!_"
+    ],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "Приглашаем учеников 8–11-х классов познакомиться с промышленной разработкой.\n\nУчастники попробуют решать задачи по созданию интерфейсов, серверной логике, мобильной разработке и MLOps — направлениям, с которыми работают специалисты ИТ-компаний.\n\nДля первого этапа хватит школьных знаний по информатике, а разобраться в новых направлениях и подготовиться к следующим помогут бесплатные курсы и материалы олимпиады.\n\nБонусы для победителей и призёров\n- Гранты до 90% на обучение в Центральном университете.\n- Скидка до 100% на совместный бакалавриат НИУ ВШЭ и Центрального университета.\n- Дополнительные баллы при поступлении в некоторые вузы.\n- Упрощённый отбор на стажировку в Т-Команде.\n\n_Успей подать заявку до 1 декабря включительно!_",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 70,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "ok",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:41:34Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  },
+  {
+    "id": "353",
+    "url": "https://hackathons.pro/hacks/event?eventNumber=353",
+    "title": "Олимпиада по искусственному интеллекту им. А.А. Маркова для учеников 7–8 классов",
+    "company": {
+      "name": "Школа «Летово» (Летово.Онлайн), партнёр — Т-образование",
+      "url": null,
+      "logo": null
+    },
+    "employer_id": null,
+    "salary": {
+      "raw": "Книги, сувениры и сертификаты",
+      "min": null,
+      "max": null,
+      "currency": null,
+      "gross": null,
+      "period": null
+    },
+    "location": {
+      "raw": "Москва, школа «Летово» (финал)",
+      "city": "Москва",
+      "metro": []
+    },
+    "experience": {
+      "level": "intern",
+      "raw": null,
+      "min_years": null,
+      "max_years": null
+    },
+    "employment": null,
+    "schedule": null,
+    "working_hours": null,
+    "work_format": "remote",
+    "publish_date": "28 февраля 2027",
+    "date_end": "25 апреля 2027",
+    "prize_fund": "Книги, сувениры и сертификаты",
+    "organizer": "Школа «Летово» (Летово.Онлайн), партнёр — Т-образование",
+    "external_url": "https://letovo.online/olympiads/club/markov-ai-olympiada",
+    "status": "active",
+    "is_published": true,
+    "archived": false,
+    "is_active": true,
+    "test_task": null,
+    "professional_roles": [],
+    "industries": [],
+    "key_skills": [],
+    "technologies": [
+      "Python"
+    ],
+    "requirements": [],
+    "requirements_plus": [],
+    "responsibilities": [],
+    "conditions": [],
+    "stack": [],
+    "about_company": "",
+    "other_sections": [],
+    "description": "О чём олимпиада\nОлимпиада по искусственному интеллекту им. А.А. Маркова — соревнование для учеников 7–8 классов, которое помогает сделать первые шаги в машинном обучении и работе с данными. Задания построены так, чтобы выявить ребят с нестандартным алгоритмическим мышлением и показать прикладной смысл школьной математики и информатики.\n\nДва тура\n- Отборочный тур — 28 февраля 2027, дистанционно: задания по математике, Python, машинному обучению и анализу данных.\n- Финальный тур — 25 апреля 2027, очно в школе «Летово» (Москва): допускаются победители отбора, в финале проходит торжественная церемония награждения.\n\nЧто даёт участие\n- Книги и сувениры для победителей и призёров.\n- Электронный сертификат за активное участие.\n- Преимущества при поступлении в школу «Летово» для победителей.\n\nКак участвовать\nУчастие бесплатное, нужна регистрация на платформе Летово.Онлайн и заявка на странице олимпиады. Приём заявок — с 2 ноября 2026 по 19 февраля 2027 включительно. Базовое знание Python приветствуется, но многие задачи решаются логикой и математикой.",
+    "search_scope": "hackathons",
+    "parse_meta": {
+      "quality": 60,
+      "statuses": {
+        "requirements": "missing",
+        "requirements_plus": "missing",
+        "responsibilities": "missing",
+        "conditions": "missing",
+        "stack": "missing",
+        "about_company": "missing"
+      },
+      "warnings": [
+        "requirements: раздел не найден",
+        "requirements_plus: раздел не найден",
+        "conditions: раздел не найден",
+        "stack: раздел не найден"
+      ]
+    },
+    "last_seen": "2026-12-11T06:41:34Z",
+    "runs_seen": 1,
+    "runs_missing": 0,
+    "first_seen": "2026-12-11T06:41:34Z"
+  }
+]
