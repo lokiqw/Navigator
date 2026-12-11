@@ -61,6 +61,9 @@ export default function LandingPage() {
               <Link to={user ? '/dashboard' : '/register'} className="btn btn-primary btn-lg">
                 {user ? 'Открыть личный кабинет' : 'Начать с профиля'}
               </Link>
+              <Link to="/catalog" className="text-link">
+                Смотреть каталог без регистрации
+              </Link>
               <Link to="/login" className="text-link">
                 Уже есть аккаунт
               </Link>

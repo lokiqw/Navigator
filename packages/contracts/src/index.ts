@@ -6,6 +6,30 @@ export type Role = z.infer<typeof RoleSchema>;
 export const FundingTypeSchema = z.enum(['FREE', 'PAID', 'BOTH']);
 export type FundingType = z.infer<typeof FundingTypeSchema>;
 
+export const ExamTypeSchema = z.enum(['EGE', 'OGE', 'INTERNAL']);
+export type ExamType = z.infer<typeof ExamTypeSchema>;
+
+export const MobilitySchema = z.enum([
+  'ONLY_LOCAL',
+  'NEARBY',
+  'RELOCATE',
+  'ANY_REGION',
+  'REMOTE_PREFERRED',
+]);
+export type Mobility = z.infer<typeof MobilitySchema>;
+
+export const TargetEducationLevelSchema = z.enum([
+  'UNIVERSITY',
+  'COLLEGE',
+  'BOTH',
+  'UNDECIDED',
+  'NOT_PLANNING',
+]);
+export type TargetEducationLevel = z.infer<typeof TargetEducationLevelSchema>;
+
+export const StudyFormSchema = z.enum(['FULL_TIME', 'PART_TIME', 'EXTRAMURAL', 'DISTANCE', 'MIXED']);
+export type StudyForm = z.infer<typeof StudyFormSchema>;
+
 export const OpportunityTypeSchema = z.enum([
   'OLYMPIAD',
   'CONTEST',
@@ -13,6 +37,8 @@ export const OpportunityTypeSchema = z.enum([
   'COURSE',
   'PROGRAM',
   'INTERNSHIP',
+  'EVENT',
+  'JOB',
 ]);
 export type OpportunityType = z.infer<typeof OpportunityTypeSchema>;
 
@@ -51,6 +77,9 @@ export const RegisterSchema = z.object({
   role: z.enum(['SCHOOLCHILD', 'STUDENT', 'PARTNER']),
   organizationName: z.string().optional(),
   organizationType: z.enum(['UNIVERSITY', 'COLLEGE', 'COMPANY', 'PLATFORM']).optional(),
+  policyAccepted: z
+    .boolean()
+    .refine((value) => value === true, 'Необходимо принять Политику информационной безопасности и Политику пользования'),
   guardianConsent: z.boolean().optional(),
   guardianName: z.string().optional(),
 });
@@ -75,6 +104,9 @@ export const ProfileUpdateSchema = z.object({
   budget: z.string().optional(),
   weeklyHours: z.number().int().min(0).max(80).optional(),
   preferredFormat: z.string().optional(),
+  mobility: MobilitySchema.optional(),
+  targetEducationLevel: TargetEducationLevelSchema.optional(),
+  preferredStudyForm: StudyFormSchema.optional(),
 });
 export type ProfileUpdateInput = z.infer<typeof ProfileUpdateSchema>;
 
@@ -86,6 +118,7 @@ export type SkillInput = z.infer<typeof SkillInputSchema>;
 
 export const ExamInputSchema = z.object({
   subject: z.string().min(1),
+  type: ExamTypeSchema.default('EGE'),
   score: z.number().int().min(0),
   maxScore: z.number().int().min(1).default(100),
   year: z.number().int().min(2000).max(2100),

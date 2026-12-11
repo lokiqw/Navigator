@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { Badge, Button, Card, ErrorText, PageHeader, Spinner } from '../components/ui';
 import { formatDate, importanceLabels, typeLabels } from '../lib/labels';
+import { resolveSource } from '../lib/source';
 
 interface Requirement {
   id: string;
@@ -81,6 +82,7 @@ export default function OpportunityPage() {
   if (opportunity.isLoading) return <Spinner />;
   if (opportunity.error) return <div className="text-[var(--color-danger)]">{opportunity.error.message}</div>;
   const item = opportunity.data!;
+  const source = resolveSource(item.sourceUrl, item.organization?.website);
 
   return (
     <div>
@@ -135,7 +137,13 @@ export default function OpportunityPage() {
               <div className="flex justify-between gap-3">
                 <dt className="muted">Возраст</dt>
                 <dd className="font-semibold">
-                  {item.ageMin ?? '—'}–{item.ageMax ?? '—'}
+                  {item.ageMin && item.ageMax
+                    ? `${item.ageMin}–${item.ageMax}`
+                    : item.ageMin
+                      ? `${item.ageMin}+`
+                      : item.ageMax
+                        ? `до ${item.ageMax}`
+                        : '—'}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
@@ -150,13 +158,26 @@ export default function OpportunityPage() {
           </Card>
 
           <Card>
-            {user?.role !== 'PARTNER' ? (
+            {!user ? (
+              <>
+                <Link
+                  to={`/login?next=${encodeURIComponent(`/catalog/${item.id}`)}`}
+                  className="btn btn-primary w-full"
+                >
+                  Войти и добавить в цели
+                </Link>
+                <p className="text-sm muted mt-3">
+                  Каталог открыт без регистрации. Цели, достижения и персональные рекомендации сохраняются
+                  в личном кабинете.
+                </p>
+              </>
+            ) : user.role !== 'PARTNER' ? (
               <Button className="w-full" onClick={() => addGoal.mutate(item)} disabled={addGoal.isPending}>
                 {addGoal.isPending ? 'Добавляем…' : 'Добавить в цели'}
               </Button>
             ) : null}
 
-            {user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT' ? (
+            {user && (user.role === 'SCHOOLCHILD' || user.role === 'STUDENT') ? (
               <div className="grid gap-2 mt-3">
                 {item.type === 'COURSE' || item.type === 'INTERNSHIP' ? (
                   <Button
@@ -186,16 +207,18 @@ export default function OpportunityPage() {
             {message ? <div className="text-sm text-[var(--color-success)] mt-3">{message}</div> : null}
             {addGoal.error ? <ErrorText>{addGoal.error.message}</ErrorText> : null}
             {addAchievement.error ? <ErrorText>{addAchievement.error.message}</ErrorText> : null}
-            {item.sourceUrl ? (
+            {source ? (
               <a
-                href={item.sourceUrl}
+                href={source.href}
                 target="_blank"
                 rel="noreferrer"
                 className="block text-center text-sm font-semibold mt-3 text-[var(--color-accent)]"
               >
-                Официальный источник
+                Источник: {source.label}
               </a>
-            ) : null}
+            ) : (
+              <div className="text-center text-sm muted mt-3">Источник уточняется</div>
+            )}
             <div className="text-[11px] muted mt-3">
               Проверяйте условия на официальном сайте организации.
             </div>

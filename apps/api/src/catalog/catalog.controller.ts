@@ -1,5 +1,7 @@
 import { BadRequestException, Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CatalogService } from './catalog.service';
+import { listCities, listRegions } from './geo';
+import { SUBJECTS } from './subjects';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles, RolesGuard } from '../auth/roles.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
@@ -7,7 +9,6 @@ import { ZodPipe } from '../common/zod.pipe';
 import { AuthUser, OpportunityInput, OpportunityInputSchema } from '@tvia/contracts';
 
 @Controller('opportunities')
-@UseGuards(JwtAuthGuard)
 export class CatalogController {
   constructor(private readonly catalog: CatalogService) {}
 
@@ -22,8 +23,43 @@ export class CatalogController {
     @Query('sort') sort?: string,
     @Query('group') group?: string,
     @Query('funding') funding?: string,
+    @Query('institution') institution?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
+    @Query('kind') kind?: string,
+    @Query('open') open?: string,
+    @Query('city') city?: string,
+    @Query('near') near?: string,
+    @Query('radius') radius?: string,
+    @Query('area') area?: string,
+    @Query('subject') subject?: string,
   ) {
-    return this.catalog.list({ q, type, format, maxCost, educationLevel, region, sort, group, funding });
+    return this.catalog.list({
+      q,
+      type,
+      format,
+      maxCost,
+      educationLevel,
+      region,
+      sort,
+      group,
+      funding,
+      institution,
+      page,
+      limit,
+      kind,
+      open,
+      city,
+      near,
+      radius,
+      area,
+      subject,
+    });
+  }
+
+  @Get('geo')
+  geo() {
+    return { cities: listCities(), regions: listRegions(), subjects: SUBJECTS, defaultRadiusKm: 100 };
   }
 
   @Get('organizations')

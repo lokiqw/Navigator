@@ -1,12 +1,11 @@
 import { FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { Button, ErrorText, Input } from '../components/ui';
 import { PublicHeader } from '../components/PublicHeader';
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -18,7 +17,6 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login({ email, password });
-      navigate('/dashboard');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Не удалось войти');
     } finally {

@@ -23,6 +23,8 @@ const educationTypes = [
   { value: 'COURSE', label: 'Курс' },
   { value: 'PROGRAM', label: 'Образовательная программа' },
   { value: 'INTERNSHIP', label: 'Стажировка' },
+  { value: 'EVENT', label: 'Мероприятие' },
+  { value: 'JOB', label: 'Вакансия' },
 ];
 
 export default function PartnerPage() {

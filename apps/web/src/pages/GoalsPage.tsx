@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { Badge, Button, Card, ErrorText, PageHeader, ProgressBar, Spinner } from '../components/ui';
 import { formatDate, goalTypeLabels } from '../lib/labels';
+import { useAuth } from '../lib/auth';
 
 interface Goal {
   id: string;
@@ -25,6 +26,11 @@ interface Opportunity {
 export default function GoalsPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const roleKind =
+    user?.role === 'SCHOOLCHILD' ? 'OLYMPIAD' : user?.role === 'STUDENT' ? 'INTERNSHIP' : '';
+  const [kind, setKind] = useState<string | null>(null);
+  const [onlyOpen, setOnlyOpen] = useState(true);
   const [title, setTitle] = useState('');
   const [type, setType] = useState('ADMISSION');
   const [targetId, setTargetId] = useState('');
@@ -33,9 +39,15 @@ export default function GoalsPage() {
   const [error, setError] = useState('');
 
   const goals = useQuery({ queryKey: ['goals'], queryFn: () => api.get<Goal[]>('/me/goals') });
+  const effectiveKind = kind ?? roleKind;
   const opportunities = useQuery({
-    queryKey: ['opportunities-select'],
-    queryFn: () => api.get<{ items: Opportunity[] }>('/opportunities?sort=title'),
+    queryKey: ['opportunities-select', effectiveKind, onlyOpen],
+    queryFn: () => {
+      const params = new URLSearchParams({ sort: 'title', limit: '60' });
+      if (effectiveKind) params.set('kind', effectiveKind);
+      if (onlyOpen) params.set('open', 'true');
+      return api.get<{ items: Opportunity[] }>(`/opportunities?${params.toString()}`);
+    },
   });
 
   const createGoal = useMutation({
@@ -55,6 +67,16 @@ export default function GoalsPage() {
   const makePrimary = useMutation({
     mutationFn: (id: string) => api.patch(`/me/goals/${id}`, { isPrimary: true }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['goals'] }),
+  });
+
+  const deleteGoal = useMutation({
+    mutationFn: (id: string) => api.del(`/me/goals/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['goals'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      queryClient.invalidateQueries({ queryKey: ['calendar'] });
+    },
+    onError: (e: Error) => setError(e.message),
   });
 
   const buildRoadmap = useMutation({
@@ -131,6 +153,18 @@ export default function GoalsPage() {
                       Сделать основной
                     </Button>
                   ) : null}
+                  <Button
+                    variant="danger"
+                    className="text-xs"
+                    onClick={() => {
+                      if (window.confirm('Удалить цель и связанную траекторию?')) {
+                        deleteGoal.mutate(goal.id);
+                      }
+                    }}
+                    disabled={deleteGoal.isPending}
+                  >
+                    Удалить цель
+                  </Button>
                 </div>
               </div>
             </Card>
@@ -162,6 +196,25 @@ export default function GoalsPage() {
             </div>
             <div>
               <label className="label">Связанная возможность</label>
+              <div className="grid grid-cols-2 gap-2 mb-2">
+                <select className="select" value={effectiveKind} onChange={(e) => setKind(e.target.value)}>
+                  <option value="">Все типы</option>
+                  <option value="OLYMPIAD">Олимпиады</option>
+                  <option value="CONTEST">Конкурсы</option>
+                  <option value="HACKATHON">Хакатоны</option>
+                  <option value="COURSE">Курсы</option>
+                  <option value="PROGRAM">Программы</option>
+                  <option value="UNIVERSITY">Вузы</option>
+                  <option value="COLLEGE">Колледжи</option>
+                  <option value="INTERNSHIP">Стажировки</option>
+                  <option value="JOB">Вакансии</option>
+                  <option value="EVENT">Мероприятия</option>
+                </select>
+                <label className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" checked={onlyOpen} onChange={(e) => setOnlyOpen(e.target.checked)} />
+                  Только с открытой записью
+                </label>
+              </div>
               <select className="select" value={targetId} onChange={(e) => setTargetId(e.target.value)}>
                 <option value="">Без привязки</option>
                 {(opportunities.data?.items ?? []).map((item) => (
@@ -170,6 +223,12 @@ export default function GoalsPage() {
                   </option>
                 ))}
               </select>
+              {opportunities.isFetching ? <div className="text-xs muted mt-1">Обновляем список…</div> : null}
+              {!opportunities.isFetching && (opportunities.data?.items ?? []).length === 0 ? (
+                <div className="text-xs muted mt-1">
+                  Под фильтр ничего не подошло — выберите другой тип или снимите «Только с открытой записью».
+                </div>
+              ) : null}
             </div>
             <div>
               <label className="label">Дедлайн</label>

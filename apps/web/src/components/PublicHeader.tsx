@@ -13,7 +13,7 @@ export function PublicHeader() {
         </Link>
 
         <nav className="public-nav" aria-label="Основная навигация">
-          <a href="/#opportunities">Возможности</a>
+          <Link to="/catalog">Каталог</Link>
           <a href="/#how-it-works">Как это работает</a>
           <a href="/#audience">Для кого</a>
         </nav>

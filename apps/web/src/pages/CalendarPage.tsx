@@ -178,8 +178,13 @@ export default function CalendarPage() {
                       </div>
                       {event.sourceType === 'CUSTOM' && event.sourceId ? (
                         <button
-                          className="text-xs text-[var(--color-danger)]"
-                          onClick={() => deleteEvent.mutate(event.sourceId!)}
+                          className="text-xs text-[var(--color-danger)] disabled:opacity-50"
+                          onClick={() => {
+                            if (window.confirm('Удалить событие из календаря?')) {
+                              deleteEvent.mutate(event.sourceId!);
+                            }
+                          }}
+                          disabled={deleteEvent.isPending}
                         >
                           Удалить
                         </button>
@@ -189,6 +194,9 @@ export default function CalendarPage() {
                 ))}
               </div>
             )}
+            {deleteEvent.error ? (
+              <div className="text-sm text-[var(--color-danger)] mt-2">{deleteEvent.error.message}</div>
+            ) : null}
           </Card>
 
           <Card>

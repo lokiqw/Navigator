@@ -6,6 +6,10 @@ import {
   FundingType,
 } from '@prisma/client';
 import argon2 from 'argon2';
+import { tbankOpportunities } from './data/tbank';
+import { SPO_COLLEGES, SPO_PROGRAMS, SPO_SOURCES } from './spo-dataset';
+import { UNIVERSITIES, UNIVERSITY_PROGRAMS, EMPLOYERS, INTERNSHIPS } from './career-dataset';
+import { ORGANIZATION_SITES } from './organization-sites';
 
 const prisma = new PrismaClient();
 const now = new Date();
@@ -40,7 +44,7 @@ type Opp = {
   endDate?: Date;
   duration?: string;
   results?: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   requirements: Req[];
 };
 
@@ -98,9 +102,11 @@ async function main() {
           birthDate: null,
           region: 'Москва',
           interests: [],
+          onboardingCompleted: true,
+          onboardingCompletedAt: now,
         },
       },
-      consents: { create: { version: '2026-12-09', guardianConsent: false } },
+      consents: { create: { version: '1.0', policyAccepted: true, guardianConsent: false } },
     },
   });
 
@@ -123,11 +129,17 @@ async function main() {
           budget: 'бесплатно',
           weeklyHours: 10,
           preferredFormat: 'ONLINE',
+          mobility: 'ANY_REGION',
+          targetEducationLevel: 'UNIVERSITY',
+          preferredStudyForm: 'FULL_TIME',
+          onboardingCompleted: true,
+          onboardingCompletedAt: now,
         },
       },
       consents: {
         create: {
-          version: '2026-12-09',
+          version: '1.0',
+          policyAccepted: true,
           guardianConsent: true,
           guardianName: 'Петрова А. И.',
         },
@@ -155,9 +167,14 @@ async function main() {
           budget: 'бесплатно',
           weeklyHours: 12,
           preferredFormat: 'HYBRID',
+          mobility: 'NEARBY',
+          targetEducationLevel: 'UNIVERSITY',
+          preferredStudyForm: 'FULL_TIME',
+          onboardingCompleted: true,
+          onboardingCompletedAt: now,
         },
       },
-      consents: { create: { version: '2026-12-09', guardianConsent: false } },
+      consents: { create: { version: '1.0', policyAccepted: true, guardianConsent: false } },
     },
     include: { profile: true },
   });
@@ -208,9 +225,9 @@ async function main() {
 
   await prisma.examResult.createMany({
     data: [
-      { profileId, subject: 'Математика', score: 85, maxScore: 100, year: 2026 },
-      { profileId, subject: 'Информатика', score: 88, maxScore: 100, year: 2026 },
-      { profileId, subject: 'Русский язык', score: 76, maxScore: 100, year: 2026 },
+      { profileId, subject: 'Математика', type: 'EGE', score: 85, maxScore: 100, year: 2026 },
+      { profileId, subject: 'Информатика', type: 'EGE', score: 88, maxScore: 100, year: 2026 },
+      { profileId, subject: 'Русский язык', type: 'EGE', score: 76, maxScore: 100, year: 2026 },
     ],
   });
 
@@ -287,6 +304,117 @@ async function main() {
     sberUniversity, openedu, yandex, sber, tbank, vk, ozon,
   ] = orgs;
 
+  const spoCollegeRecords = await Promise.all(
+    SPO_COLLEGES.map((college) =>
+      prisma.organization.create({ data: { name: college.name, type: 'COLLEGE', city: college.city } }),
+    ),
+  );
+
+  const spoRequirements: Req[] = [
+    { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: '9 класс' },
+    { importance: 'DESIRABLE', type: 'EXAM', value: 'Математика' },
+    { importance: 'ADVANTAGE', type: 'SKILL', value: 'Python', skillName: 'Python', minLevel: 1 },
+  ];
+
+  const spoPrograms: Opp[] = SPO_PROGRAMS.map((item): Opp => {
+    const collegeIndex = SPO_COLLEGES.findIndex((college) => college.name === item.college);
+    const college = spoCollegeRecords[collegeIndex];
+    return {
+      title: `${item.program} — ${item.college}`,
+      description: `Программа среднего профессионального образования «${item.program}» в ${SPO_COLLEGES[collegeIndex].city}. ${item.description} Бюджетные и платные места, сроки приёма уточняйте на сайте колледжа.`,
+      type: 'PROGRAM',
+      organizationId: college.id,
+      category: 'Образование',
+      subjectArea: item.subjectArea,
+      format: 'OFFLINE',
+      funding: 'BOTH',
+      cost: 0,
+      region: item.region,
+      ageMin: 15,
+      ageMax: 25,
+      educationLevel: '9 класс / СПО',
+      registrationDeadline: at('2027-08-15'),
+      startDate: at('2027-09-01'),
+      duration: item.duration,
+      results: 'Диплом о среднем профессиональном образовании',
+      requirements: spoRequirements,
+    };
+  });
+
+  const universityRecords = await Promise.all(
+    UNIVERSITIES.map((university) =>
+      prisma.organization.create({
+        data: { name: university.name, type: 'UNIVERSITY', city: university.city },
+      }),
+    ),
+  );
+
+  const universityRequirements: Req[] = [
+    { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: '11 класс' },
+    { importance: 'DESIRABLE', type: 'EXAM', value: 'Математика' },
+  ];
+
+  const universityPrograms: Opp[] = UNIVERSITY_PROGRAMS.map((item): Opp => {
+    const index = UNIVERSITIES.findIndex((university) => university.name === item.university);
+    return {
+      title: `${item.program} — ${item.university}`,
+      description: `Программа высшего образования «${item.program}». ${item.description} Условия приёма и проходные баллы уточняйте на сайте вуза.`,
+      type: 'PROGRAM',
+      organizationId: universityRecords[index].id,
+      category: 'Образование',
+      subjectArea: item.subjectArea,
+      format: 'OFFLINE',
+      funding: 'BOTH',
+      cost: 0,
+      region: item.region,
+      ageMin: 17,
+      ageMax: 30,
+      educationLevel: '11 класс',
+      registrationDeadline: at('2027-07-25'),
+      startDate: at('2027-09-01'),
+      duration: item.duration,
+      results: 'Диплом бакалавра или специалиста',
+      requirements: universityRequirements,
+    };
+  });
+
+  const employerRecords = await Promise.all(
+    EMPLOYERS.map((employer) =>
+      prisma.organization.create({
+        data: { name: employer.name, type: 'COMPANY', city: employer.city },
+      }),
+    ),
+  );
+
+  const internshipRequirements: Req[] = [
+    { importance: 'MANDATORY', type: 'AGE_MIN', value: '18' },
+    { importance: 'DESIRABLE', type: 'EDUCATION_LEVEL', value: 'Вуз' },
+  ];
+
+  const internships: Opp[] = INTERNSHIPS.map((item): Opp => {
+    const index = EMPLOYERS.findIndex((employer) => employer.name === item.employer);
+    const formatLabel = item.format === 'OFFLINE' ? 'офлайн' : item.format === 'ONLINE' ? 'онлайн' : 'гибрид';
+    return {
+      title: item.title,
+      description: `${item.description} Формат: ${formatLabel}. Условия и сроки отбора уточняйте на карьерном сайте компании.`,
+      type: 'INTERNSHIP',
+      organizationId: employerRecords[index].id,
+      category: 'Стажировки',
+      subjectArea: item.subjectArea,
+      format: item.format,
+      funding: 'FREE',
+      cost: 0,
+      region: item.region,
+      ageMin: 18,
+      ageMax: 30,
+      educationLevel: 'Вуз',
+      registrationDeadline: at('2027-02-01'),
+      startDate: at('2027-03-01'),
+      duration: item.duration,
+      results: 'Опыт работы, наставник, возможность оффера',
+      requirements: internshipRequirements,
+    };
+  });
   const commonProgramRequirements: Req[] = [
     { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: '11 класс / СПО' },
     { importance: 'MANDATORY', type: 'EXAM', value: 'Математика' },
@@ -748,31 +876,6 @@ async function main() {
       ],
     },
     {
-      title: 'Т-Старт — стажировка Т-Банка',
-      description: 'Оплачиваемая стажировка в IT и продуктовых командах Т-Банка. Реальные задачи, наставники, возможность присоединиться к команде.',
-      type: 'INTERNSHIP',
-      organizationId: tbank.id,
-      category: 'Стажировки',
-      subjectArea: 'Программирование',
-      format: 'HYBRID',
-      cost: 0,
-      region: 'Москва',
-      ageMin: 18,
-      educationLevel: 'Вуз',
-      registrationDeadline: days(50),
-      startDate: days(65),
-      endDate: days(155),
-      duration: '3 месяца',
-      results: 'Опыт, ментор, возможность оффера',
-      sourceUrl: 'https://education.tbank.ru/start',
-      requirements: [
-        { importance: 'MANDATORY', type: 'AGE_MIN', value: '18' },
-        { importance: 'MANDATORY', type: 'EDUCATION_LEVEL', value: 'Вуз' },
-        { importance: 'MANDATORY', type: 'SKILL', value: 'Python', skillName: 'Python', minLevel: 2 },
-        { importance: 'DESIRABLE', type: 'SKILL', value: 'Git', skillName: 'Git', minLevel: 2 },
-      ],
-    },
-    {
       title: 'Стажировка VK',
       description: 'Стажировки в VK для студентов и начинающих специалистов: разработка, аналитика, дизайн, продуктовые направления. Актуальные вакансии — на карьерном сайте.',
       type: 'INTERNSHIP',
@@ -822,7 +925,15 @@ async function main() {
         { importance: 'DESIRABLE', type: 'SKILL', value: 'SQL', skillName: 'SQL', minLevel: 2 },
       ],
     },
+    ...tbankOpportunities.map((item) => ({
+      ...item,
+      organizationId: tbank.id,
+      registrationDeadline:
+        item.registrationDeadline ?? (item.type === 'EVENT' ? item.startDate : undefined),
+    })),
   ];
+
+  opportunities.push(...spoPrograms, ...universityPrograms, ...internships);
 
   const created: Record<string, string> = {};
   for (const item of opportunities) {
@@ -970,17 +1081,18 @@ async function main() {
     },
   });
 
-  await prisma.source.create({
-    data: {
-      name: 'Демо-источник (CSV, технический пример)',
-      type: 'CSV',
-      url: 'sample://opportunities',
-      schedule: 'manual',
-      isActive: true,
-    },
-  });
+  const sources: Array<{ name: string; type: 'CSV' | 'JSON' | 'RSS'; url: string; schedule: string; isActive: boolean }> = [
+    { name: 'Демо-источник (CSV, технический пример)', type: 'CSV', url: 'sample://opportunities', schedule: 'manual', isActive: true },
+    ...SPO_SOURCES,
+  ];
+
+  await prisma.source.createMany({ data: sources });
 
   await prisma.catalogState.create({ data: { id: 'singleton', version: 1 } });
+
+  for (const [name, website] of Object.entries(ORGANIZATION_SITES)) {
+    await prisma.organization.updateMany({ where: { name }, data: { website } });
+  }
 
   console.log('Seed complete.');
   console.log('Admin: admin@tvia.local / admin12345');
@@ -1003,3 +1115,6 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+
+
+

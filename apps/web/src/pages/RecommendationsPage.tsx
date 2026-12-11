@@ -14,6 +14,7 @@ interface Recommendation {
     subjectArea?: string | null;
     organization?: { name: string } | null;
   };
+  kind: string;
   status: string;
   score: number;
   met: string[];
@@ -31,8 +32,22 @@ const tabs = [
   { key: 'INSUFFICIENT_DATA', label: 'Мало данных' },
 ];
 
+const kindLabels: Record<string, string> = {
+  UNIVERSITY: 'Вузы',
+  COLLEGE: 'СПО',
+  PROGRAM: 'Программы',
+  COURSE: 'Курсы',
+  OLYMPIAD: 'Олимпиады',
+  CONTEST: 'Конкурсы',
+  HACKATHON: 'Хакатоны',
+  EVENT: 'Мероприятия',
+  INTERNSHIP: 'Стажировки',
+  JOB: 'Работа',
+};
+
 export default function RecommendationsPage() {
   const [tab, setTab] = useState('ALL');
+  const [kind, setKind] = useState('ALL');
   const recommendations = useQuery({
     queryKey: ['recommendations'],
     queryFn: () => api.get<{ items: Recommendation[]; profileCompleteness: number }>('/me/recommendations'),
@@ -42,17 +57,20 @@ export default function RecommendationsPage() {
   if (recommendations.error) return <div className="text-[var(--color-danger)]">{recommendations.error.message}</div>;
 
   const data = recommendations.data!;
-  const items = tab === 'ALL' ? data.items : data.items.filter((item) => item.status === tab);
+  const kinds = [...new Set(data.items.map((item) => item.kind))].filter((key) => kindLabels[key]);
+  const items = data.items.filter(
+    (item) => (tab === 'ALL' || item.status === tab) && (kind === 'ALL' || item.kind === kind),
+  );
 
   return (
     <div>
       <PageHeader
         title="Рекомендации"
         subtitle="Объяснимое соответствие: обязательные требования проверяются отдельно от общего балла."
-        action={<Badge tone="yellow">Профиль {data.profileCompleteness}%</Badge>}
+        action={<Badge tone="yellow">Заполненность профиля — {data.profileCompleteness}%</Badge>}
       />
 
-      <div className="flex flex-wrap gap-2 mb-5">
+      <div className="flex flex-wrap gap-2 mb-3">
         {tabs.map((item) => (
           <button
             key={item.key}
@@ -67,6 +85,30 @@ export default function RecommendationsPage() {
           </button>
         ))}
       </div>
+
+      {kinds.length > 1 ? (
+        <div className="flex flex-wrap gap-2 mb-5">
+          <button
+            onClick={() => setKind('ALL')}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold border ${
+              kind === 'ALL' ? 'bg-[var(--color-primary)] border-transparent' : 'bg-white border-[var(--color-border)]'
+            }`}
+          >
+            Все направления
+          </button>
+          {kinds.map((key) => (
+            <button
+              key={key}
+              onClick={() => setKind(key)}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold border ${
+                kind === key ? 'bg-[var(--color-primary)] border-transparent' : 'bg-white border-[var(--color-border)]'
+              }`}
+            >
+              {kindLabels[key]}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
         {items.map((item) => (
@@ -97,9 +139,13 @@ export default function RecommendationsPage() {
             <div className="mt-5 space-y-4 flex-1">
               <div>
                 <div className="text-xs font-bold text-[var(--color-accent)] mb-1">Почему подходит</div>
-                <p className="text-sm leading-6 text-black">
-                  {item.reasons[0] ?? 'Совпадает с вашей текущей целью.'}
-                </p>
+                <ul className="text-sm leading-6 text-black space-y-1">
+                  {(item.reasons.length > 0 ? item.reasons : ['Совпадает с вашей текущей целью.'])
+                    .slice(0, 2)
+                    .map((reason) => (
+                      <li key={reason}>{reason}</li>
+                    ))}
+                </ul>
               </div>
               <div>
                 <div className="text-xs font-bold text-[var(--color-accent)] mb-1">Что учесть</div>
