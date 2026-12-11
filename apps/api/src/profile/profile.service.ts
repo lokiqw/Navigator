@@ -9,6 +9,7 @@ import {
   ProjectInput,
   SkillInput,
 } from '@tvia/contracts';
+import { calculateProfileCompleteness } from './profile-completeness';
 
 @Injectable()
 export class ProfileService {
@@ -28,7 +29,17 @@ export class ProfileService {
       },
     });
     if (!profile) throw new NotFoundException('Профиль не найден');
-    return { ...profile, completeness: this.completeness(profile) };
+    const completeness = calculateProfileCompleteness(profile);
+    return { ...profile, completeness: completeness.percent, missingFields: completeness.missing };
+  }
+
+  async completeOnboarding(userId: string) {
+    await this.requireProfile(userId);
+    return this.prisma.profile.update({
+      where: { userId },
+      data: { onboardingCompleted: true, onboardingCompletedAt: new Date() },
+      select: { onboardingCompleted: true, onboardingCompletedAt: true },
+    });
   }
 
   async update(userId: string, input: ProfileUpdateInput) {
@@ -172,38 +183,5 @@ export class ProfileService {
 
   private normalize(value: string) {
     return value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
-  }
-
-  private completeness(profile: {
-    firstName: string;
-    lastName: string;
-    birthDate: Date | null;
-    region: string;
-    educationLevel: string | null;
-    institution: string | null;
-    specialty: string | null;
-    course: string | null;
-    interests: string[];
-    skills?: unknown[];
-    exams?: unknown[];
-    achievements?: unknown[];
-    projects?: unknown[];
-  }) {
-    const checks = [
-      Boolean(profile.firstName),
-      Boolean(profile.lastName),
-      Boolean(profile.birthDate),
-      Boolean(profile.region),
-      Boolean(profile.educationLevel),
-      Boolean(profile.institution),
-      Boolean(profile.specialty || profile.course),
-      profile.interests.length > 0,
-      (profile.skills?.length ?? 0) > 0,
-      (profile.exams?.length ?? 0) > 0,
-      (profile.achievements?.length ?? 0) > 0,
-      (profile.projects?.length ?? 0) > 0,
-    ];
-    const filled = checks.filter(Boolean).length;
-    return Math.round((filled / checks.length) * 100);
   }
 }

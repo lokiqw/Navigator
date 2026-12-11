@@ -29,6 +29,36 @@ export const opportunityStatusLabels: Record<string, string> = {
   ARCHIVED: 'В архиве',
 };
 
+export const examTypeLabels: Record<string, string> = {
+  EGE: 'ЕГЭ',
+  OGE: 'ОГЭ',
+  INTERNAL: 'Внутренний экзамен',
+};
+
+export const mobilityLabels: Record<string, string> = {
+  ONLY_LOCAL: 'Только мой город или регион',
+  NEARBY: 'Готов(а) ездить в соседние города и регионы',
+  RELOCATE: 'Готов(а) переехать в другой регион',
+  ANY_REGION: 'Рассматриваю любой регион России',
+  REMOTE_PREFERRED: 'Предпочитаю дистанционные возможности',
+};
+
+export const targetEducationLabels: Record<string, string> = {
+  UNIVERSITY: 'Вуз',
+  COLLEGE: 'СПО — колледж или техникум',
+  BOTH: 'Вуз и СПО',
+  UNDECIDED: 'Пока не определился(ась)',
+  NOT_PLANNING: 'Сейчас не планирую поступать',
+};
+
+export const studyFormLabels: Record<string, string> = {
+  FULL_TIME: 'Очная',
+  PART_TIME: 'Очно-заочная',
+  EXTRAMURAL: 'Заочная',
+  DISTANCE: 'Дистанционная',
+  MIXED: 'Смешанная',
+};
+
 export const importanceLabels: Record<string, string> = {
   MANDATORY: 'Обязательно',
   DESIRABLE: 'Желательно',

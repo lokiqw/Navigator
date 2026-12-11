@@ -156,16 +156,16 @@ npm run dev          # contracts watch + API + Web
 `apps/api/prisma/schema.prisma`, PostgreSQL.
 
 ### Перечисления
-`Role` (SCHOOLCHILD, STUDENT, PARTNER, ADMIN), `FundingType` (FREE, PAID, BOTH), `OpportunityType` (OLYMPIAD, CONTEST, HACKATHON, COURSE, PROGRAM, INTERNSHIP, EVENT, JOB), `OpportunityStatus` (DRAFT, PUBLISHED, ARCHIVED), `RequirementImportance` (MANDATORY, DESIRABLE, ADVANTAGE), `RequirementType` (AGE_MIN, AGE_MAX, EDUCATION_LEVEL, SKILL, EXAM, INTEREST), `GoalType` (ADMISSION, INTERNSHIP, COMPETENCE, OTHER), `TaskStatus` (PLANNED, IN_PROGRESS, DONE, SKIPPED), `SourceType` (CSV, JSON, RSS), `ImportItemStatus` (PENDING, APPROVED, REJECTED).
+`Role` (SCHOOLCHILD, STUDENT, PARTNER, ADMIN), `FundingType` (FREE, PAID, BOTH), `OpportunityType` (OLYMPIAD, CONTEST, HACKATHON, COURSE, PROGRAM, INTERNSHIP, EVENT, JOB), `OpportunityStatus` (DRAFT, PUBLISHED, ARCHIVED), `RequirementImportance` (MANDATORY, DESIRABLE, ADVANTAGE), `RequirementType` (AGE_MIN, AGE_MAX, EDUCATION_LEVEL, SKILL, EXAM, INTEREST), `GoalType` (ADMISSION, INTERNSHIP, COMPETENCE, OTHER), `TaskStatus` (PLANNED, IN_PROGRESS, DONE, SKIPPED), `SourceType` (CSV, JSON, RSS), `ImportItemStatus` (PENDING, APPROVED, REJECTED), `ExamType` (EGE, OGE, INTERNAL), `Mobility` (ONLY_LOCAL, NEARBY, RELOCATE, ANY_REGION, REMOTE_PREFERRED), `TargetEducationLevel` (UNIVERSITY, COLLEGE, BOTH, UNDECIDED, NOT_PLANNING), `StudyForm` (FULL_TIME, PART_TIME, EXTRAMURAL, DISTANCE, MIXED).
 
 ### Ключевые модели
 | Модель | Назначение | Связи и особенности |
 |---|---|---|
 | `User` | учётная запись | `role`, `isBlocked`, `organizationId`, профиль, согласия, цели, траектории, события, напоминания, аудит |
 | `Consent` | согласия | версия политики, `policyAccepted`, `guardianConsent`, `guardianName` |
-| `Profile` | профиль | ФИО, дата рождения, регион, образование, интересы (массив), бюджет, часы в неделю, формат; `version` для инвалидации рекомендаций |
+| `Profile` | профиль | ФИО, дата рождения, регион, образование, интересы (массив), бюджет, часы в неделю, формат; `mobility`, `targetEducationLevel`, `preferredStudyForm`, `onboardingCompleted`, `onboardingCompletedAt`; `version` для инвалидации рекомендаций |
 | `UserSkill` | навык | `normalizedName`, `level` 1–5, уникальность `[profileId, normalizedName]` |
-| `ExamResult` | экзамен | предмет, балл, максимум, год |
+| `ExamResult` | экзамен | предмет, `type` (ЕГЭ/ОГЭ/внутренний), балл, максимум, год |
 | `Achievement` | достижение | `source` (`USER` / `PLATFORM_ACTION`), опциональная связь с возможностью, уникальность `[profileId, opportunityId, type]` |
 | `Project` | проект | технологии, ссылка |
 | `Organization` | организация | тип (UNIVERSITY, COLLEGE, COMPANY, PLATFORM), город |
@@ -189,6 +189,7 @@ npm run dev          # contracts watch + API + Web
 2. `20261210120000_roles_partner_funding_achievements` — роли партнёра, финансирование, достижения.
 3. `20261210150000_consent_policy_acceptance` — акцепт политик.
 4. `20261210160000_tbank_event_job_types` — типы `EVENT` и `JOB`.
+5. `20261210170000_profile_foundation` — типы экзаменов, мобильность, целевой уровень, форма обучения, флаг онбординга.
 
 ---
 
@@ -209,24 +210,25 @@ npm run dev          # contracts watch + API + Web
 - Партнёр при регистрации создаёт новую `Organization`; администратор создаётся только через seed.
 
 ### 7.2. Профиль (`/me/profile`)
-`GET`, `PATCH`; CRUD навыков, экзаменов, достижений, проектов. Отдельный эндпоинт `POST achievements/from-opportunity`: «Прохождение» доступно для COURSE/INTERNSHIP, «Поступление» — только для PROGRAM; создаётся достижение с `source = PLATFORM_ACTION`, повторный вызов идемпотентен. `GET` возвращает `completeness` — процент заполненности по 12 проверкам.
+`GET`, `PATCH`; CRUD навыков, экзаменов, достижений, проектов; `POST onboarding/complete` фиксирует завершение первичной настройки. Отдельный эндпоинт `POST achievements/from-opportunity`: «Прохождение» доступно для COURSE/INTERNSHIP, «Поступление» — только для PROGRAM; создаётся достижение с `source = PLATFORM_ACTION`, повторный вызов идемпотентен. `GET` возвращает `completeness` (`percent` + `missing`) — единый взвешенный расчёт из `profile-completeness.ts`, используется и в рекомендациях.
 
 ### 7.3. Каталог
-- `GET /opportunities` — только PUBLISHED, фильтры `q` (contains по title/description/category), `type`, `group` (`education` = олимпиады/конкурсы/хакатоны/курсы/программы, `internship`, `event`, `job`), `funding` (FREE → FREE+BOTH, PAID → PAID+BOTH, BOTH → только BOTH), `format`, `maxCost`, `educationLevel`, `region`, сортировка `deadline` / `new` / по названию; лимит 60.
-- `GET /opportunities/:id` — карточка с организацией и требованиями.
-- `GET /opportunities/organizations`.
+- `GET /opportunities` — **публично**, только PUBLISHED; фильтры `q` (contains по title/description/category), `type`, `group` (`education` = олимпиады/конкурсы/хакатоны/курсы/программы, `course`, `internship`, `event`, `job`), `institution` (`university`/`college` — программы вузов/СПО), `funding` (FREE → FREE+BOTH, PAID → PAID+BOTH, BOTH → только BOTH), `format`, `maxCost`, `educationLevel`, `region`, сортировка `deadline` / `new` / по названию; пагинация `page`, `limit` (до 60), ответ `{ items, total, page, limit, hasMore }`; выборка по `PUBLIC_CARD_SELECT` без служебных полей.
+- `GET /opportunities/:id` — **публично**, карточка с организацией и требованиями.
+- `GET /opportunities/organizations` — **публично**.
 - Админские `admin/opportunities` (CRUD, publish, archive) и партнёрские `partner/opportunities` (список/создание/редактирование своих) — см. ниже.
 - Все изменения каталога инкрементят `CatalogState.version`.
 
 ### 7.4. Рекомендации
 `GET /me/recommendations` — детерминированный движок `recommendation.engine.ts`:
-- вход: снимок профиля (возраст, образование, интересы, навыки, экзамены), активные цели, все опубликованные возможности с требованиями;
-- немедленная дисквалификация: истёкший дедлайн регистрации, возраст вне `ageMin/ageMax`;
-- требования проверяются по важности: MANDATORY / DESIRABLE / ADVANTAGE; статусы требований MET / UNMET / UNKNOWN;
+- вход: снимок профиля (роль, регион, мобильность, целевой уровень, образование, интересы, навыки, экзамены с типом), активные цели, все опубликованные возможности с требованиями и типом организации;
+- немедленная дисквалификация: истёкший дедлайн регистрации, возраст вне `ageMin/ageMax`, региональное ограничение при `mobility = ONLY_LOCAL` (кроме онлайн-формата);
+- требования проверяются по важности: MANDATORY / DESIRABLE / ADVANTAGE; статусы требований MET / UNMET / UNKNOWN; экзамены сопоставляются по подстроке с приоритетом ЕГЭ;
 - статус результата: `ELIGIBLE`, `CONDITIONAL` (есть невыполненные обязательные), `INSUFFICIENT_DATA` (не хватает данных профиля), `INELIGIBLE`;
-- балл 5–99: база 45 + 20 за выполненные обязательные + доля желательных (до 20) + преимущества (до 10) + совпадение интереса (10) + связь с целью (5 или 10);
-- нормализация строк: trim, lower, `ё → е`, схлопывание пробелов;
-- объяснения: `met`, `gaps`, `advantages`, `reasons`, `goalTitle`, `deadlineDays`;
+- персональные приоритеты: роль (школьник — олимпиады/программы, студент — стажировки/курсы), целевой уровень (`UNIVERSITY`/`COLLEGE`), мобильность и близость региона (свой → соседний → другой, `regions.ts`), сильные результаты экзаменов (≥ 80);
+- балл 5–99: база 20 + 15 за обязательные + желательные (до 15) + преимущества (до 6) + интерес (6) + цель (5/10) + регион (−8…8) + роль + целевой уровень + экзамены;
+- тип результата `kind`: `UNIVERSITY` / `COLLEGE` (только программы вузов и СПО), иначе тип возможности;
+- объяснения: `met`, `gaps`, `advantages`, `reasons` (сначала конкретные — роль, целевой уровень, регион, экзамен, интерес, цель; в конце — статус), `goalTitle`, `deadlineDays`;
 - сортировка по статусу → баллу → близости дедлайна, top-20; INELIGIBLE отфильтровываются.
 
 ### 7.5. Цели и траектории (`/me/*`)
@@ -274,7 +276,8 @@ npm run dev          # contracts watch + API + Web
 | `/security` | SecurityPoliciesPage | публично |
 | `/dashboard` | DashboardPage | авторизованные (ADMIN/PARTNER редиректят на свои разделы) |
 | `/profile` | ProfilePage | авторизованные |
-| `/catalog`, `/catalog/:id` | CatalogPage, OpportunityPage | авторизованные |
+| `/onboarding` | OnboardingPage | авторизованные; однократная настройка, после регистрации |
+| `/catalog`, `/catalog/:id` | CatalogPage, OpportunityPage | **публично**; авторизованным — в общем макете |
 | `/recommendations` | RecommendationsPage | авторизованные |
 | `/goals`, `/goals/:id` | GoalsPage, GoalDetailPage | авторизованные |
 | `/calendar` | CalendarPage | авторизованные |
@@ -296,9 +299,10 @@ npm run dev          # contracts watch + API + Web
 - **LandingPage** — публичный лендинг с описанием продукта и CTA.
 - **LoginPage / RegisterPage** — вход и регистрация с выбором роли; у школьника/студента — дата рождения и согласие представителя для 14–17; акцепт двух политик; у партнёра — название и тип организации; ссылки на `/security`.
 - **DashboardPage** — основная цель, прогресс, счётчики задач, ближайшие дедлайны, цели, топ-3 рекомендации.
-- **ProfilePage** — основные данные, образование, интересы, навыки, экзамены, достижения, проекты; индикатор полноты профиля.
-- **CatalogPage** — четыре группы, поиск, фильтры типа/формата/основы обучения, сортировка, карточки с бейджами.
-- **OpportunityPage** — карточка, требования, организация, ссылка на источник; «Поставить цель», «Я прошёл(а)» / «Я поступил(а)».
+- **ProfilePage** — основные данные, образование, интересы, навыки, экзамены с типом (ЕГЭ/ОГЭ/внутренний), достижения, проекты, мобильность, целевой уровень, форма обучения; индикатор заполненности с подсказкой недостающих полей.
+- **OnboardingPage** — предпочтения (целевой уровень, форма обучения, мобильность, интересы, нагрузка, бюджет) и экзамены; «Сохранить и продолжить» ведёт в рекомендации, «Пропустить» — на дашборд.
+- **CatalogPage** — пять групп (образование, курсы, мероприятия, стажировки, работа), поиск, фильтры типа/вузы-СПО/формата/основы обучения, сортировка, «Показать ещё»; доступна без входа в публичном макете.
+- **OpportunityPage** — карточка, требования, организация, ссылка на источник; «Поставить цель», «Я прошёл(а)» / «Я поступил(а)»; гостю — CTA входа с возвратом на карточку.
 - **RecommendationsPage** — список с баллом, статусом, объяснениями, пробелами, полнотой профиля.
 - **GoalsPage** — список до 3 целей, создание, выбор основной, удаление, генерация траектории.
 - **GoalDetailPage** — траектория: задачи, сроки, смена статуса, удаление, прогресс, пересборка.

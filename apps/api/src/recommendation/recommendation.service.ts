@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { evaluateOpportunity, GoalSnapshot, OpportunitySnapshot, ProfileSnapshot } from './recommendation.engine';
+import { calculateProfileCompleteness } from '../profile/profile-completeness';
 
 @Injectable()
 export class RecommendationService {
@@ -9,7 +10,13 @@ export class RecommendationService {
   async forUser(userId: string) {
     const profile = await this.prisma.profile.findUnique({
       where: { userId },
-      include: { skills: true, exams: true },
+      include: {
+        skills: true,
+        exams: true,
+        achievements: true,
+        projects: true,
+        user: { select: { role: true } },
+      },
     });
     if (!profile) throw new NotFoundException('Профиль не найден');
     if (!profile.birthDate) throw new BadRequestException('Укажите дату рождения в профиле');
@@ -26,6 +33,10 @@ export class RecommendationService {
 
     const profileSnapshot: ProfileSnapshot = {
       birthDate: profile.birthDate,
+      role: profile.user.role,
+      region: profile.region,
+      mobility: profile.mobility,
+      targetEducationLevel: profile.targetEducationLevel,
       educationLevel: profile.educationLevel,
       interests: profile.interests,
       skills: profile.skills.map((s) => ({
@@ -35,6 +46,7 @@ export class RecommendationService {
       })),
       exams: profile.exams.map((e) => ({
         subject: e.subject,
+        type: e.type,
         score: e.score,
         maxScore: e.maxScore,
       })),
@@ -61,7 +73,9 @@ export class RecommendationService {
       ageMax: o.ageMax,
       educationLevel: o.educationLevel,
       registrationDeadline: o.registrationDeadline,
-      organization: o.organization ? { name: o.organization.name } : null,
+      organization: o.organization
+        ? { name: o.organization.name, type: o.organization.type, city: o.organization.city }
+        : null,
       requirements: o.requirements.map((r) => ({
         id: r.id,
         importance: r.importance,
@@ -90,33 +104,13 @@ export class RecommendationService {
       })
       .slice(0, 20);
 
+    const completeness = calculateProfileCompleteness(profile);
+
     return {
       items: results,
       generatedAt: new Date().toISOString(),
-      profileCompleteness: this.completeness(profile),
+      profileCompleteness: completeness.percent,
+      profileMissing: completeness.missing,
     };
-  }
-
-  private completeness(profile: {
-    firstName: string;
-    lastName: string;
-    region: string;
-    educationLevel: string | null;
-    institution: string | null;
-    interests: string[];
-    skills: unknown[];
-    exams: unknown[];
-  }) {
-    const checks = [
-      Boolean(profile.firstName),
-      Boolean(profile.lastName),
-      Boolean(profile.region),
-      Boolean(profile.educationLevel),
-      Boolean(profile.institution),
-      profile.interests.length > 0,
-      profile.skills.length > 0,
-      profile.exams.length > 0,
-    ];
-    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
   }
 }

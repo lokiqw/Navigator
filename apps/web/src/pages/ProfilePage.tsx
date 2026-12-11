@@ -2,7 +2,13 @@ import { FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { Badge, Button, Card, PageHeader, ProgressBar, Spinner, ErrorText } from '../components/ui';
-import { formatDate } from '../lib/labels';
+import {
+  examTypeLabels,
+  formatDate,
+  mobilityLabels,
+  studyFormLabels,
+  targetEducationLabels,
+} from '../lib/labels';
 
 interface Skill {
   id: string;
@@ -13,6 +19,7 @@ interface Skill {
 interface Exam {
   id: string;
   subject: string;
+  type: string;
   score: number;
   maxScore: number;
   year: number;
@@ -50,7 +57,12 @@ interface Profile {
   budget?: string | null;
   weeklyHours?: number | null;
   preferredFormat?: string | null;
+  mobility?: string | null;
+  targetEducationLevel?: string | null;
+  preferredStudyForm?: string | null;
+  onboardingCompleted: boolean;
   completeness: number;
+  missingFields: string[];
   skills: Skill[];
   exams: Exam[];
   achievements: Achievement[];
@@ -127,6 +139,9 @@ export default function ProfilePage() {
       budget: String(form.get('budget') ?? ''),
       weeklyHours: Number(form.get('weeklyHours') ?? 0) || undefined,
       preferredFormat: String(form.get('preferredFormat') ?? ''),
+      mobility: String(form.get('mobility') ?? '') || undefined,
+      targetEducationLevel: String(form.get('targetEducationLevel') ?? '') || undefined,
+      preferredStudyForm: String(form.get('preferredStudyForm') ?? '') || undefined,
     });
   }
 
@@ -145,6 +160,7 @@ export default function ProfilePage() {
     const form = new FormData(event.currentTarget);
     addExam.mutate({
       subject: String(form.get('subject') ?? ''),
+      type: String(form.get('type') ?? 'EGE'),
       score: Number(form.get('score') ?? 0),
       maxScore: Number(form.get('maxScore') ?? 100),
       year: Number(form.get('year') ?? new Date().getFullYear()),
@@ -188,15 +204,23 @@ export default function ProfilePage() {
       <PageHeader
         title="Профиль"
         subtitle="Чем полнее данные, тем точнее рекомендации и план."
-        action={<Badge tone="yellow">{data.completeness}% заполнено</Badge>}
+        action={<Badge tone="yellow">Заполненность профиля — {data.completeness}%</Badge>}
       />
 
       <Card className="mb-6">
         <div className="flex items-center justify-between text-sm mb-2">
-          <span className="muted">Полнота профиля</span>
+          <span className="muted">Заполненность профиля</span>
           <span className="font-bold">{data.completeness}%</span>
         </div>
         <ProgressBar value={data.completeness} />
+        {data.missingFields.length > 0 ? (
+          <div className="text-xs muted mt-3">
+            Улучшит рекомендации: {data.missingFields.slice(0, 6).join(', ')}
+            {data.missingFields.length > 6 ? ` и ещё ${data.missingFields.length - 6}` : ''}.
+          </div>
+        ) : (
+          <div className="text-xs muted mt-3">Все основные поля заполнены.</div>
+        )}
         {mutationError ? <ErrorText>{mutationError.message}</ErrorText> : null}
       </Card>
 
@@ -258,13 +282,45 @@ export default function ProfilePage() {
                 <input name="weeklyHours" type="number" min={0} max={80} className="input" defaultValue={data.weeklyHours ?? ''} />
               </div>
               <div>
-                <label className="label">Формат</label>
+                <label className="label">Формат участия</label>
                 <select name="preferredFormat" className="select" defaultValue={data.preferredFormat ?? ''}>
                   <option value="">Не важно</option>
                   <option value="ONLINE">Онлайн</option>
                   <option value="OFFLINE">Офлайн</option>
                   <option value="HYBRID">Гибрид</option>
                 </select>
+              </div>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label className="label">Целевой уровень поступления</label>
+                <select name="targetEducationLevel" className="select" defaultValue={data.targetEducationLevel ?? ''}>
+                  <option value="">Не выбрано</option>
+                  {Object.entries(targetEducationLabels).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="label">Предпочитаемая форма обучения</label>
+                <select name="preferredStudyForm" className="select" defaultValue={data.preferredStudyForm ?? ''}>
+                  <option value="">Не выбрано</option>
+                  {Object.entries(studyFormLabels).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label className="label">Готовность к поездкам и переезду</label>
+              <select name="mobility" className="select" defaultValue={data.mobility ?? ''}>
+                <option value="">Не выбрано</option>
+                {Object.entries(mobilityLabels).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
+              <div className="text-xs muted mt-1">
+                Учитываем при подборе возможностей: сначала свой регион, затем соседние и остальные.
               </div>
             </div>
             <Button type="submit" disabled={updateProfile.isPending}>
@@ -312,6 +368,7 @@ export default function ProfilePage() {
               <div key={exam.id} className="flex items-center justify-between rounded-xl border border-[var(--color-border)] px-3 py-2">
                 <div>
                   <span className="font-semibold">{exam.subject}</span>
+                  <span className="text-xs muted ml-2">{examTypeLabels[exam.type] ?? exam.type}</span>
                   <span className="text-sm font-bold text-[var(--color-text)] ml-2">
                     {exam.score}/{exam.maxScore}
                   </span>
@@ -326,6 +383,11 @@ export default function ProfilePage() {
           </div>
           <form onSubmit={onAddExam} className="grid grid-cols-2 gap-2">
             <input name="subject" className="input col-span-2" placeholder="Математика" required />
+            <select name="type" className="select col-span-2" defaultValue="EGE">
+              {Object.entries(examTypeLabels).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
             <input name="score" type="number" className="input" placeholder="Балл" required />
             <input name="maxScore" type="number" className="input" placeholder="Максимум" defaultValue={100} />
             <input name="year" type="number" className="input" placeholder="Год" defaultValue={new Date().getFullYear()} />

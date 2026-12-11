@@ -25,10 +25,11 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 | Модуль | Что реализовано |
 |---|---|
 | Auth | Регистрация с 14 лет, согласие для 14–17, акцепт Политики информационной безопасности и Политики пользования, вход, JWT, роли Школьник/Студент/Партнёр/Администратор, блокировка |
-| Profile | Основные данные, образование, интересы, свободные навыки, экзамены, достижения (self-declared и по действию на платформе), проекты, предпочтения, полнота профиля |
-| Catalog | 71 реальная возможность, разделы «Образование»/«Мероприятия»/«Стажировки»/«Работа», поиск, фильтры, основа обучения, карточка, организации, требования трёх уровней. Данные Т-Банка — `apps/api/prisma/data/tbank.ts` |
+| Profile | Основные данные, образование, интересы, свободные навыки, экзамены ЕГЭ/ОГЭ/внутренние, достижения (self-declared и по действию на платформе), проекты, мобильность, целевой уровень (вуз/СПО/оба), форма обучения, заполненность профиля по единому расчёту |
+| Onboarding | Однократная настройка на `/onboarding` после регистрации: предпочтения и экзамены, сохранение или пропуск, признак `onboardingCompleted` в профиле |
+| Catalog | Публичный доступ без входа; 71 возможность, разделы «Образование»/«Курсы»/«Мероприятия»/«Стажировки»/«Работа», поиск, фильтры типа, вузы/СПО, формата и основы обучения, сортировка, пагинация, карточка, организации, требования трёх уровней, ссылка на первоисточник. Данные Т-Банка — `apps/api/prisma/data/tbank.ts` |
 | Partner | Кабинет организации, публикация и редактирование активностей, привязка к своей организации |
-| Recommendation | Детерминированный движок, обязательные/желательные/преимущества, объяснения, `INSUFFICIENT_DATA`, ранжирование |
+| Recommendation | Детерминированный движок, обязательные/желательные/преимущества, объяснения, `INSUFFICIENT_DATA`, ранжирование; приоритеты роли и целевого уровня, мобильность и соседние регионы, сильные результаты экзаменов, тип `kind` (вуз/СПО/курс/…) |
 | Planning | До трёх целей, основная цель, генерация и пересборка траектории, статусы задач, удаление задач, прогресс |
 | Calendar | Месячная сетка, дедлайны, задачи, in-app напоминания, создание и удаление пользовательских событий |
 | Admin | Пользователи, блокировка, просмотр профиля с аудитом, каталог, публикация/архив, статистика, аудит |
@@ -56,6 +57,7 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 ### Profile
 - `GET /api/v1/me/profile`
 - `PATCH /api/v1/me/profile`
+- `POST /api/v1/me/profile/onboarding/complete`
 - `POST /api/v1/me/profile/skills`
 - `DELETE /api/v1/me/profile/skills/:id`
 - `POST /api/v1/me/profile/exams`
@@ -67,9 +69,9 @@ Web: `http://localhost:5173`; API: `http://localhost:3000/api/v1`.
 - `DELETE /api/v1/me/profile/projects/:id`
 
 ### Catalog
-- `GET /api/v1/opportunities` (`group=education|event|internship|job`, `funding=FREE|PAID|BOTH`)
-- `GET /api/v1/opportunities/:id`
-- `GET /api/v1/opportunities/organizations`
+- `GET /api/v1/opportunities` — публично (`group=education|course|event|internship|job`, `institution=university|college`, `type`, `funding=FREE|PAID|BOTH`, `format`, `region`, `q`, `sort`, `page`, `limit`; ответ `{ items, total, page, limit, hasMore }`)
+- `GET /api/v1/opportunities/:id` — публично
+- `GET /api/v1/opportunities/organizations` — публично
 
 ### Partner
 - `GET /api/v1/partner/opportunities`

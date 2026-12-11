@@ -5,10 +5,12 @@ import path from 'path';
 import { parse } from 'csv-parse/sync';
 import { XMLParser } from 'fast-xml-parser';
 import { PrismaService } from '../prisma/prisma.service';
+import { resolveCity } from '../catalog/geo';
 import { AuditService } from '../audit/audit.module';
 import { SourceInput } from '@tvia/contracts';
 
 const TYPES = new Set(['OLYMPIAD', 'CONTEST', 'HACKATHON', 'COURSE', 'PROGRAM', 'INTERNSHIP']);
+const ORG_TYPES = new Set(['UNIVERSITY', 'COLLEGE', 'COMPANY', 'GOVERNMENT', 'PLATFORM']);
 
 @Injectable()
 export class IngestionService implements OnModuleInit, OnModuleDestroy {
@@ -162,10 +164,14 @@ export class IngestionService implements OnModuleInit, OnModuleDestroy {
     }
 
     const organizationName = String(payload.organizationName ?? 'Импортированный организатор');
+    const rawOrgType = String(payload.organizationType ?? '').toUpperCase();
+    const organizationType = ORG_TYPES.has(rawOrgType) ? rawOrgType : 'PLATFORM';
+    const city = payload.city ? String(payload.city) : null;
+    const region = payload.region ? String(payload.region) : (resolveCity(city)?.region ?? null);
     let organization = await this.prisma.organization.findFirst({ where: { name: organizationName } });
     if (!organization) {
       organization = await this.prisma.organization.create({
-        data: { name: organizationName, type: 'PLATFORM' },
+        data: { name: organizationName, type: organizationType, city },
       });
     }
 
@@ -183,12 +189,16 @@ export class IngestionService implements OnModuleInit, OnModuleDestroy {
         subjectArea: payload.subjectArea ? String(payload.subjectArea) : null,
         format: String(payload.format ?? 'ONLINE'),
         cost: Number(payload.cost ?? 0) || 0,
-        region: payload.region ? String(payload.region) : null,
+        region,
         ageMin: payload.ageMin ? Number(payload.ageMin) : null,
         ageMax: payload.ageMax ? Number(payload.ageMax) : null,
         educationLevel: payload.educationLevel ? String(payload.educationLevel) : null,
         registrationDeadline: deadline && !Number.isNaN(deadline.getTime()) ? deadline : null,
-        sourceUrl: payload.sourceUrl ? String(payload.sourceUrl) : staged.source.url,
+        sourceUrl: payload.sourceUrl
+          ? String(payload.sourceUrl)
+          : staged.source.url.startsWith('http')
+            ? staged.source.url
+            : null,
         externalId,
         lastVerifiedAt: new Date(),
         validUntil: deadline && !Number.isNaN(deadline.getTime()) ? deadline : null,
@@ -280,6 +290,8 @@ export class IngestionService implements OnModuleInit, OnModuleDestroy {
       educationLevel: get('educationLevel') || undefined,
       registrationDeadline: get('registrationDeadline') || undefined,
       organizationName: get('organizationName') || sourceName,
+      organizationType: get('organizationType') || undefined,
+      city: get('city') || undefined,
       sourceUrl: get('sourceUrl') || undefined,
       externalId: get('externalId') || undefined,
     };

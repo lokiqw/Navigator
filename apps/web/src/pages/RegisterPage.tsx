@@ -89,7 +89,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await registerUser(data);
-      navigate(data.role === 'PARTNER' ? '/partner' : '/profile');
+      navigate(data.role === 'PARTNER' ? '/partner' : '/onboarding');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Не удалось зарегистрироваться');
     } finally {

@@ -37,6 +37,11 @@ export class ProfileController {
     return this.profile.update(user.id, input);
   }
 
+  @Post('onboarding/complete')
+  completeOnboarding(@CurrentUser() user: AuthUser) {
+    return this.profile.completeOnboarding(user.id);
+  }
+
   @Post('skills')
   addSkill(@CurrentUser() user: AuthUser, @Body(new ZodPipe(SkillInputSchema)) input: SkillInput) {
     return this.profile.addSkill(user.id, input);

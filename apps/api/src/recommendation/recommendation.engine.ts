@@ -1,11 +1,17 @@
 import { ageFromBirthDate } from '@tvia/contracts';
+import { opportunityKind as resolveOpportunityKind } from '../catalog/opportunity-kind';
+import { regionTier } from './regions';
 
 export interface ProfileSnapshot {
   birthDate: Date;
+  role?: string | null;
+  region?: string | null;
+  mobility?: string | null;
+  targetEducationLevel?: string | null;
   educationLevel?: string | null;
   interests: string[];
   skills: Array<{ name: string; normalizedName: string; level: number }>;
-  exams: Array<{ subject: string; score: number; maxScore: number }>;
+  exams: Array<{ subject: string; type?: string | null; score: number; maxScore: number }>;
 }
 
 export interface RequirementSnapshot {
@@ -30,7 +36,7 @@ export interface OpportunitySnapshot {
   ageMax?: number | null;
   educationLevel?: string | null;
   registrationDeadline?: Date | null;
-  organization?: { name: string } | null;
+  organization?: { name: string; type?: string | null; city?: string | null } | null;
   requirements: RequirementSnapshot[];
 }
 
@@ -50,6 +56,7 @@ export type RecommendationStatus =
 
 export interface RecommendationResult {
   opportunity: OpportunitySnapshot;
+  kind: string;
   status: RecommendationStatus;
   score: number;
   met: string[];
@@ -68,50 +75,93 @@ interface RequirementResult {
 const normalize = (value: string) =>
   value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
 
+const ROLE_TYPE_BOOST: Record<string, Record<string, number>> = {
+  SCHOOLCHILD: {
+    OLYMPIAD: 8,
+    CONTEST: 6,
+    PROGRAM: 6,
+    COURSE: 5,
+    HACKATHON: 5,
+    EVENT: 2,
+    INTERNSHIP: 0,
+    JOB: -12,
+  },
+  STUDENT: {
+    INTERNSHIP: 8,
+    COURSE: 6,
+    HACKATHON: 5,
+    JOB: 5,
+    EVENT: 2,
+    PROGRAM: 2,
+    CONTEST: 2,
+    OLYMPIAD: 0,
+  },
+};
+
+const ROLE_TYPE_REASON: Record<string, Record<string, string>> = {
+  SCHOOLCHILD: {
+    OLYMPIAD: 'Олимпиада для школьников',
+    CONTEST: 'Конкурс для школьников',
+    PROGRAM: 'Программа поступления для школьников',
+    COURSE: 'Курс для школьников',
+    HACKATHON: 'Хакатон для школьников',
+  },
+  STUDENT: {
+    INTERNSHIP: 'Стажировка для студентов',
+    JOB: 'Вакансия для студентов и выпускников',
+    COURSE: 'Курс для студентов',
+    HACKATHON: 'Хакатон для студентов',
+    PROGRAM: 'Программа для студентов',
+  },
+};
+
+export function opportunityKind(opportunity: OpportunitySnapshot): string {
+  return resolveOpportunityKind(opportunity.type, opportunity.organization?.type);
+}
+
 export function evaluateOpportunity(
   profile: ProfileSnapshot,
   goals: GoalSnapshot[],
   opportunity: OpportunitySnapshot,
 ): RecommendationResult {
   const age = ageFromBirthDate(profile.birthDate);
+  const kind = opportunityKind(opportunity);
   const met: string[] = [];
   const gaps: string[] = [];
   const advantages: string[] = [];
-  const reasons: string[] = [];
+  const specifics: string[] = [];
+  const regionReasons: string[] = [];
+
+  const ineligible = (gap: string, reason: string): RecommendationResult => ({
+    opportunity,
+    kind,
+    status: 'INELIGIBLE',
+    score: 0,
+    met,
+    gaps: [gap],
+    advantages,
+    reasons: [reason],
+  });
 
   if (opportunity.registrationDeadline && opportunity.registrationDeadline < new Date()) {
-    return {
-      opportunity,
-      status: 'INELIGIBLE',
-      score: 0,
-      met,
-      gaps: ['Срок регистрации истёк'],
-      advantages,
-      reasons: ['Возможность больше неактуальна'],
-    };
+    return ineligible('Срок регистрации истёк', 'Возможность больше неактуальна');
   }
 
   if (opportunity.ageMin != null && age < opportunity.ageMin) {
-    return {
-      opportunity,
-      status: 'INELIGIBLE',
-      score: 0,
-      met,
-      gaps: [`Минимальный возраст — ${opportunity.ageMin} лет`],
-      advantages,
-      reasons: ['Возраст не соответствует условиям'],
-    };
+    return ineligible(`Минимальный возраст — ${opportunity.ageMin} лет`, 'Возраст не соответствует условиям');
   }
   if (opportunity.ageMax != null && age > opportunity.ageMax) {
-    return {
-      opportunity,
-      status: 'INELIGIBLE',
-      score: 0,
-      met,
-      gaps: [`Максимальный возраст — ${opportunity.ageMax} лет`],
-      advantages,
-      reasons: ['Возраст не соответствует условиям'],
-    };
+    return ineligible(`Максимальный возраст — ${opportunity.ageMax} лет`, 'Возраст не соответствует условиям');
+  }
+
+  const remote = opportunity.format === 'ONLINE';
+  const tier = remote ? 'unknown' : regionTier(profile.region, opportunity.region);
+
+  if (profile.mobility === 'ONLY_LOCAL' && (tier === 'far' || tier === 'neighbor')) {
+    return ineligible(
+      `Другой регион — ${opportunity.region}`,
+      'Вы указали, что рассматриваете только свой регион',
+    );
   }
 
   let mandatoryUnmet = 0;
@@ -138,48 +188,124 @@ export function evaluateOpportunity(
     if (requirement.importance === 'DESIRABLE') desirableTotal += 1;
   }
 
+  let regionScore = 0;
+  if (remote) {
+    regionScore = 2;
+    regionReasons.push('Можно участвовать онлайн');
+  } else if (tier === 'same') {
+    regionScore = 8;
+    regionReasons.push(`Ваш регион — ${opportunity.region}`);
+  } else if (tier === 'neighbor') {
+    regionScore = 4;
+    regionReasons.push(`Соседний регион — ${opportunity.region}`);
+  } else if (tier === 'far') {
+    if (profile.mobility === 'NEARBY') {
+      regionScore = -8;
+      gaps.push(`Другой регион — ${opportunity.region}`);
+    }
+  } else {
+    regionReasons.push('Без привязки к региону');
+  }
+
+  if (profile.mobility === 'REMOTE_PREFERRED' && remote) {
+    regionScore += 3;
+    regionReasons.push('Онлайн — как вы предпочитаете');
+  }
+
+  const roleBoost = ROLE_TYPE_BOOST[profile.role ?? '']?.[opportunity.type] ?? 0;
+  const roleReason = ROLE_TYPE_REASON[profile.role ?? '']?.[opportunity.type];
+  if (roleBoost >= 3 && roleReason) specifics.push(roleReason);
+
+  let targetScore = 0;
+  const target = profile.targetEducationLevel;
+  if (target === 'UNIVERSITY') {
+    if (kind === 'UNIVERSITY') {
+      targetScore = 8;
+      specifics.push('Вы выбираете вуз');
+    } else if (kind === 'COLLEGE') {
+      targetScore = -12;
+    }
+  } else if (target === 'COLLEGE') {
+    if (kind === 'COLLEGE') {
+      targetScore = 8;
+      specifics.push('Вы выбираете СПО');
+    } else if (kind === 'UNIVERSITY') {
+      targetScore = -12;
+    }
+  } else if (target === 'BOTH' && (kind === 'UNIVERSITY' || kind === 'COLLEGE')) {
+    targetScore = 5;
+    specifics.push('Подходит и вуз, и СПО');
+  } else if (target === 'NOT_PLANNING' && (kind === 'UNIVERSITY' || kind === 'COLLEGE')) {
+    targetScore = -15;
+  }
+
+  specifics.push(...regionReasons);
+
+  const strongExam = profile.exams.find(
+    (exam) =>
+      exam.score >= 80 &&
+      opportunity.requirements.some(
+        (requirement) => requirement.type === 'EXAM' && normalize(requirement.value) === normalize(exam.subject),
+      ),
+  );
+  const examScore = strongExam ? 3 : 0;
+  if (strongExam) {
+    specifics.push(`Результат экзамена «${strongExam.subject}» — ${strongExam.score} баллов`);
+  }
+
   const goal = findGoal(goals, opportunity);
   let goalScore = 0;
+  let goalMatched = false;
   if (goal) {
-    if (goal.targetOpportunityId === opportunity.id) goalScore = 10;
-    else if (
+    if (goal.targetOpportunityId === opportunity.id) {
+      goalScore = 10;
+      goalMatched = true;
+    } else if (
       (goal.type === 'ADMISSION' && opportunity.type === 'PROGRAM') ||
       (goal.type === 'INTERNSHIP' && opportunity.type === 'INTERNSHIP') ||
       (goal.type === 'COMPETENCE' && opportunity.type === 'COURSE')
     ) {
       goalScore = 5;
+      goalMatched = true;
     }
-    reasons.push(`Связано с целью «${goal.title}»`);
+    if (goalMatched) specifics.push(`Связано с целью «${goal.title}»`);
   }
 
   const interestMatch = opportunity.subjectArea
     ? profile.interests.some((i) => normalize(i) === normalize(opportunity.subjectArea!))
     : false;
-  if (interestMatch) reasons.push('Совпадает с вашими интересами');
+  if (interestMatch) specifics.push('Совпадает с вашими интересами');
 
-  const desirableScore = desirableTotal > 0 ? (desirableMet / desirableTotal) * 20 : 10;
-  const advantageScore = Math.min(10, advantageMet * 5);
-  const interestScore = interestMatch ? 10 : 0;
+  const desirableScore = desirableTotal > 0 ? (desirableMet / desirableTotal) * 15 : 8;
+  const advantageScore = Math.min(6, advantageMet * 3);
+  const interestScore = interestMatch ? 6 : 0;
 
   let status: RecommendationStatus = 'ELIGIBLE';
   if (mandatoryUnknown > 0) status = 'INSUFFICIENT_DATA';
   else if (mandatoryUnmet > 0) status = 'CONDITIONAL';
 
-  if (status === 'ELIGIBLE') reasons.unshift('Все обязательные требования выполнены');
-  if (status === 'CONDITIONAL') reasons.unshift(`Не выполнено обязательных требований: ${mandatoryUnmet}`);
-  if (status === 'INSUFFICIENT_DATA') reasons.unshift('Недостаточно данных профиля для полной проверки');
+  const statusReason =
+    status === 'ELIGIBLE'
+      ? 'Все обязательные требования выполнены'
+      : status === 'CONDITIONAL'
+        ? `Не выполнено обязательных требований: ${mandatoryUnmet}`
+        : 'Недостаточно данных профиля для полной проверки';
 
   const score = Math.round(
     Math.max(
       5,
       Math.min(
         99,
-        45 +
-          (mandatoryUnmet === 0 && mandatoryUnknown === 0 ? 20 : 0) +
+        20 +
+          (mandatoryUnmet === 0 && mandatoryUnknown === 0 ? 15 : 0) +
           desirableScore +
           advantageScore +
           interestScore +
-          goalScore,
+          goalScore +
+          regionScore +
+          roleBoost +
+          targetScore +
+          examScore,
       ),
     ),
   );
@@ -190,12 +316,13 @@ export function evaluateOpportunity(
 
   return {
     opportunity,
+    kind,
     status,
     score,
     met,
     gaps,
     advantages,
-    reasons,
+    reasons: [...specifics, statusReason],
     goalTitle: goal?.title,
     deadlineDays,
   };
@@ -228,7 +355,7 @@ function evaluateRequirement(profile: ProfileSnapshot, requirement: RequirementS
     case 'EDUCATION_LEVEL': {
       const current = normalize(profile.educationLevel ?? '');
       if (!current) return { status: 'UNKNOWN', label: 'Не указан уровень образования' };
-      const parts = requirement.value.split(',').map((p) => normalize(p));
+      const parts = requirement.value.split(/[,/]/).map((p) => normalize(p));
       const matches = parts.some((part) => current.includes(part) || part.includes(current));
       return matches
         ? { status: 'MET', label: `Образование: ${requirement.value}` }
@@ -249,7 +376,11 @@ function evaluateRequirement(profile: ProfileSnapshot, requirement: RequirementS
     }
     case 'EXAM': {
       const subject = normalize(requirement.value);
-      const exam = profile.exams.find((e) => normalize(e.subject) === subject);
+      const matches = profile.exams.filter((exam) => {
+        const name = normalize(exam.subject);
+        return name === subject || name.includes(subject) || subject.includes(name);
+      });
+      const exam = matches.find((item) => item.type === 'EGE') ?? matches[0];
       if (!exam) {
         return profile.exams.length === 0
           ? { status: 'UNKNOWN', label: `Экзамен «${requirement.value}» не проверен` }

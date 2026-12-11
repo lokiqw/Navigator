@@ -10,6 +10,7 @@
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "tsx --env-file=.env prisma/seed.ts",
+    "prisma:add-coverage": "tsx --env-file=.env prisma/add-coverage.ts",
     "prisma:reset": "prisma migrate reset --force && tsx prisma/seed.ts"
   },
   "dependencies": {

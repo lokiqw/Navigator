@@ -156,13 +156,26 @@ export default function OpportunityPage() {
           </Card>
 
           <Card>
-            {user?.role !== 'PARTNER' ? (
+            {!user ? (
+              <>
+                <Link
+                  to={`/login?next=${encodeURIComponent(`/catalog/${item.id}`)}`}
+                  className="btn btn-primary w-full"
+                >
+                  Войти и добавить в цели
+                </Link>
+                <p className="text-sm muted mt-3">
+                  Каталог открыт без регистрации. Цели, достижения и персональные рекомендации сохраняются
+                  в личном кабинете.
+                </p>
+              </>
+            ) : user.role !== 'PARTNER' ? (
               <Button className="w-full" onClick={() => addGoal.mutate(item)} disabled={addGoal.isPending}>
                 {addGoal.isPending ? 'Добавляем…' : 'Добавить в цели'}
               </Button>
             ) : null}
 
-            {user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT' ? (
+            {user && (user.role === 'SCHOOLCHILD' || user.role === 'STUDENT') ? (
               <div className="grid gap-2 mt-3">
                 {item.type === 'COURSE' || item.type === 'INTERNSHIP' ? (
                   <Button

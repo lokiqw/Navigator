@@ -14,6 +14,36 @@ enum Role {
   ADMIN
 }
 
+enum ExamType {
+  EGE
+  OGE
+  INTERNAL
+}
+
+enum Mobility {
+  ONLY_LOCAL
+  NEARBY
+  RELOCATE
+  ANY_REGION
+  REMOTE_PREFERRED
+}
+
+enum TargetEducationLevel {
+  UNIVERSITY
+  COLLEGE
+  BOTH
+  UNDECIDED
+  NOT_PLANNING
+}
+
+enum StudyForm {
+  FULL_TIME
+  PART_TIME
+  EXTRAMURAL
+  DISTANCE
+  MIXED
+}
+
 enum FundingType {
   FREE
   PAID
@@ -126,6 +156,11 @@ model Profile {
   budget          String?
   weeklyHours     Int?
   preferredFormat String?
+  mobility        Mobility?
+  targetEducationLevel TargetEducationLevel?
+  preferredStudyForm StudyForm?
+  onboardingCompleted Boolean @default(false)
+  onboardingCompletedAt DateTime?
   version         Int      @default(1)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -151,11 +186,12 @@ model UserSkill {
 }
 
 model ExamResult {
-  id        String @id @default(cuid())
+  id        String   @id @default(cuid())
   profileId String
   subject   String
+  type      ExamType @default(EGE)
   score     Int
-  maxScore  Int    @default(100)
+  maxScore  Int      @default(100)
   year      Int
 
   profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
@@ -427,3 +463,4 @@ model CatalogState {
   id      String @id @default("singleton")
   version Int    @default(1)
 }
+
