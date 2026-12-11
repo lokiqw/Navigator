@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { Badge, Card, PageHeader, Spinner } from '../components/ui';
@@ -51,18 +51,25 @@ const kindLabels: Record<string, string> = {
 
 export default function RecommendationsPage() {
   const [kind, setKind] = useState('ALL');
-  const [hintRefresh, setHintRefresh] = useState(0);
+  const queryClient = useQueryClient();
   const recommendations = useQuery({
     queryKey: ['recommendations'],
     queryFn: () => api.get<{ items: Recommendation[]; profileCompleteness: number }>('/me/recommendations'),
   });
   const aiHint = useQuery({
-    queryKey: ['ai-hint', hintRefresh],
-    queryFn: () => api.post<AiHint>('/ai/recommendation', { refresh: hintRefresh > 0 }),
+    queryKey: ['ai-hint'],
+    queryFn: () => api.post<AiHint>('/ai/recommendation', { refresh: false }),
     enabled: !DEMO_MODE,
     retry: 0,
     staleTime: 5 * 60 * 1000,
   });
+  const refreshHint = useMutation({
+    mutationFn: () => api.post<AiHint>('/ai/recommendation', { refresh: true }),
+    onSuccess: (data) => {
+      queryClient.setQueryData(['ai-hint'], data);
+    },
+  });
+  const isUpdating = aiHint.isFetching || refreshHint.isPending;
 
   if (recommendations.isLoading) return <Spinner label="Сопоставляем профиль с требованиями…" />;
   if (recommendations.error) return <div className="text-[var(--color-danger)]">{recommendations.error.message}</div>;
@@ -89,35 +96,73 @@ export default function RecommendationsPage() {
               <div className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                 ИИ-подсказка T-Via
               </div>
-              <div className="text-sm muted mt-1">Дружелюбный совет по вашим интересам</div>
+              <div className="text-sm muted mt-1">
+                Совет с учётом профиля, навыков и баллов соответствия
+              </div>
             </div>
             <button
               type="button"
-              onClick={() => setHintRefresh((value) => value + 1)}
-              disabled={aiHint.isFetching}
-              className="rounded-full px-3 py-1.5 text-xs font-semibold border bg-white border-[var(--color-border)] disabled:opacity-50"
+              onClick={() => refreshHint.mutate()}
+              disabled={isUpdating}
+              aria-label="Обновить ИИ-подсказку"
+              className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
             >
-              {aiHint.isFetching ? 'Генерируем…' : 'Обновить'}
+              {isUpdating ? (
+                <span
+                  className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+                  aria-hidden="true"
+                />
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+              )}
+              {aiHint.isLoading
+                ? 'Загружаем…'
+                : refreshHint.isPending
+                  ? 'Обновляем…'
+                  : 'Обновить'}
             </button>
           </div>
 
-          {aiHint.isLoading ? (
-            <p className="text-base leading-7">ИИ подбирает формулировку…</p>
-          ) : aiHint.data?.available && aiHint.data.text ? (
-            <p className="text-lg leading-7">{aiHint.data.text}</p>
-          ) : aiHint.data?.reason === 'no_interests' ? (
-            <p className="text-sm leading-6">
-              Добавьте интересы в{' '}
-              <Link to="/profile" className="text-link">
-                профиле
-              </Link>{' '}
-              — и ИИ предложит подходящее направление.
+          <div
+            aria-live="polite"
+            aria-atomic="true"
+            className={`transition-opacity ${refreshHint.isPending ? 'opacity-60' : ''}`}
+          >
+            {aiHint.isLoading ? (
+              <p className="text-base leading-7">ИИ подбирает формулировку…</p>
+            ) : aiHint.data?.available && aiHint.data.text ? (
+              <p className="text-lg leading-7">{aiHint.data.text}</p>
+            ) : aiHint.data?.reason === 'no_interests' ? (
+              <p className="text-sm leading-6">
+                Добавьте интересы в{' '}
+                <Link to="/profile" className="text-link">
+                  профиле
+                </Link>{' '}
+                — и ИИ предложит подходящее направление.
+              </p>
+            ) : (
+              <p className="text-sm leading-6 muted">
+                ИИ-подсказка временно недоступна. Рекомендации ниже работают как обычно.
+              </p>
+            )}
+          </div>
+          {refreshHint.isError ? (
+            <p className="text-xs text-[var(--color-danger)] mt-2">
+              Не удалось обновить подсказку. Попробуйте ещё раз.
             </p>
-          ) : (
-            <p className="text-sm leading-6 muted">
-              ИИ-подсказка временно недоступна. Рекомендации ниже работают как обычно.
-            </p>
-          )}
+          ) : null}
         </div>
       ) : null}
 

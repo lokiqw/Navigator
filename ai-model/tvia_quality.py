@@ -19,6 +19,19 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 CYRILLIC_RE = re.compile(r"[А-Яа-яЁё]")
 WORD_RE = re.compile(r"[A-Za-zА-Яа-яЁё0-9]+(?:[-/][A-Za-zА-Яа-яЁё0-9]+)*")
 SENTENCE_RE = re.compile(r"[.!?]+(?=\s|$)")
+PROFILE_GREETING_RE = re.compile(
+    r"^Привет(?:\s*,\s*[А-ЯЁ][а-яё]*(?:-[А-ЯЁ][а-яё]*)?)?!",
+    re.IGNORECASE,
+)
+PROFILE_CONTEXT_RE = re.compile(r"\bС\s+учётом\b", re.IGNORECASE)
+PROFILE_DIRECTION_RE = re.compile(
+    r"\bлучше\s+всего\s+подойд[её]т\b",
+    re.IGNORECASE,
+)
+PROFILE_SCORE_RE = re.compile(
+    r"\b\d{1,3}\s+балл(?:а|ов)?\s+соответствия\b",
+    re.IGNORECASE,
+)
 
 STOPWORDS = {
     "а", "без", "более", "бы", "был", "была", "были", "быть", "будет",
@@ -129,6 +142,9 @@ HARD_CODES = {
     "english",
     "template_greeting",
     "template_phrase",
+    "template_context",
+    "template_score",
+    "score_mismatch",
     "template_ending",
     "multiline",
 }
@@ -195,6 +211,13 @@ def extract_directions(text: str) -> list[str]:
         flags=re.IGNORECASE | re.DOTALL,
     )
     if not match:
+        match = re.search(
+            r"лучше\s+всего\s+подойд[её]т\s+(.+?)"
+            r"(?=\s*[,—–-]\s*\d{1,3}\s+балл|\s*[.!?]\s*$|$)",
+            text or "",
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+    if not match:
         return []
     raw = match.group(1).strip().strip('"«»“” ')
     raw = re.sub(r"\.+$", "", raw).strip()
@@ -203,27 +226,42 @@ def extract_directions(text: str) -> list[str]:
 
 
 def count_sentences(text: str) -> int:
-    body = re.sub(r"^\s*Привет!\s*", "", text or "", flags=re.IGNORECASE)
+    body = re.sub(
+        r"^\s*Привет(?:\s*,\s*[А-ЯЁ][а-яё]*(?:-[А-ЯЁ][а-яё]*)?)?!\s*",
+        "",
+        text or "",
+        flags=re.IGNORECASE,
+    )
     return len(SENTENCE_RE.findall(body))
 
 
-def template_issues(text: str) -> list[str]:
+def template_issues(text: str, profile_mode: bool = False) -> list[str]:
     issues: list[str] = []
     stripped = (text or "").strip()
-    if not re.match(r"^Привет!", stripped, flags=re.IGNORECASE):
-        issues.append("template_greeting")
-    if not re.search(
-        r"Я\s+вижу,\s+что\s+тебе\s+(нравится|нравятся)\b",
-        stripped,
-        flags=re.IGNORECASE,
-    ):
-        issues.append("template_phrase")
-    if not re.search(
-        r"Попробуй\s+обратить\s+внимание\s+на\b",
-        stripped,
-        flags=re.IGNORECASE,
-    ):
-        issues.append("template_phrase")
+    if profile_mode:
+        if not PROFILE_GREETING_RE.match(stripped):
+            issues.append("template_greeting")
+        if not PROFILE_CONTEXT_RE.search(stripped):
+            issues.append("template_context")
+        if not PROFILE_DIRECTION_RE.search(stripped):
+            issues.append("template_phrase")
+        if not PROFILE_SCORE_RE.search(stripped):
+            issues.append("template_score")
+    else:
+        if not re.match(r"^Привет!", stripped, flags=re.IGNORECASE):
+            issues.append("template_greeting")
+        if not re.search(
+            r"Я\s+вижу,\s+что\s+тебе\s+(нравится|нравятся)\b",
+            stripped,
+            flags=re.IGNORECASE,
+        ):
+            issues.append("template_phrase")
+        if not re.search(
+            r"Попробуй\s+обратить\s+внимание\s+на\b",
+            stripped,
+            flags=re.IGNORECASE,
+        ):
+            issues.append("template_phrase")
     if not stripped.endswith((".", "!", "?")):
         issues.append("template_ending")
     if "\n" in stripped:
@@ -278,7 +316,7 @@ ALLOWED_LATIN |= {
     "photoshop", "illustrator", "blender", "unity", "unreal", "autocad",
     "revit", "arduino", "excel", "notion", "jira", "confluence", "kpi",
     "okr", "cjm", "saas", "b2b", "b2c", "vr", "ar", "iot", "gpu", "cpu",
-    "3d", "frontend", "backend", "fullstack",
+    "3d", "frontend", "backend", "fullstack", "stepik",
 }
 
 ALLOWED_PREFIXES |= {
@@ -445,7 +483,8 @@ class QualityReport:
     def primary_retry_reason(self) -> str | None:
         priority = (
             "empty", "truncated", "english", "latin", "template_greeting",
-            "template_phrase", "template_ending", "multiline",
+            "template_context", "template_phrase", "template_score",
+            "template_ending", "multiline",
         )
         for code in priority:
             if code in self.issues:
@@ -458,6 +497,7 @@ def check_quality(
     interests: str,
     candidates: list[str] | None = None,
     done_reason: str = "stop",
+    profile_mode: bool = False,
 ) -> QualityReport:
     text = (answer or "").strip()
     report = QualityReport(
@@ -477,7 +517,7 @@ def check_quality(
     if done_reason == "length":
         add("truncated")
 
-    for code in template_issues(text):
+    for code in template_issues(text, profile_mode=profile_mode):
         add(code)
 
     bad_latin = latin_issues(text)

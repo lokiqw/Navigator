@@ -101,8 +101,28 @@ class AiHandler(BaseHTTPRequestHandler):
             raw = self.rfile.read(length) if length else b"{}"
             payload = json.loads(raw.decode("utf-8") or "{}")
             interests = str(payload.get("interests") or "").strip()
-            if not interests:
-                self._send(400, {"error": "interests is required"})
+
+            profile = payload.get("profile")
+            if not isinstance(profile, dict):
+                profile = None
+            if not interests and profile:
+                raw_interests = profile.get("interests")
+                if isinstance(raw_interests, list):
+                    interests = ", ".join(
+                        str(item).strip() for item in raw_interests if str(item).strip()
+                    )
+
+            recommendations = payload.get("recommendations")
+            if not isinstance(recommendations, list):
+                recommendations = []
+            recommendations = [
+                item
+                for item in recommendations[:8]
+                if isinstance(item, dict) and item.get("title")
+            ]
+
+            if not interests and not recommendations:
+                self._send(400, {"error": "interests or recommendations is required"})
                 return
             if len(interests) > MAX_INTERESTS:
                 interests = interests[:MAX_INTERESTS]
@@ -110,7 +130,12 @@ class AiHandler(BaseHTTPRequestHandler):
 
             engine = get_engine()
             with _generate_lock:
-                result = engine.answer(interests, use_cache=use_cache)
+                result = engine.answer(
+                    interests,
+                    use_cache=use_cache,
+                    profile=profile,
+                    recommendations=recommendations,
+                )
 
             self._send(
                 200,
@@ -121,6 +146,9 @@ class AiHandler(BaseHTTPRequestHandler):
                     "issues": result.issues,
                     "candidates": result.candidates,
                     "clusters": result.clusters,
+                    "mode": result.mode,
+                    "top_score": result.top_score,
+                    "fallback_used": result.fallback_used,
                 },
             )
         except Exception as exc:  # noqa: BLE001 - возвращаем ошибку клиенту

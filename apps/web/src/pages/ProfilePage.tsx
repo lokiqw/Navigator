@@ -87,6 +87,7 @@ export default function ProfilePage() {
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ['profile'] });
     queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+    queryClient.invalidateQueries({ queryKey: ['ai-hint'] });
     queryClient.invalidateQueries({ queryKey: ['dashboard'] });
   };
 
