@@ -17,6 +17,8 @@ import {
   ProjectInputSchema,
   SkillInput,
   SkillInputSchema,
+  TestAchievementInput,
+  TestAchievementSchema,
 } from '@tvia/contracts';
 
 @Controller('me/profile')
@@ -76,6 +78,14 @@ export class ProfileController {
     @Body(new ZodPipe(AchievementFromOpportunitySchema)) input: AchievementFromOpportunityInput,
   ) {
     return this.profile.addAchievementFromOpportunity(user.id, input);
+  }
+
+  @Post('achievements/test')
+  addTestAchievement(
+    @CurrentUser() user: AuthUser,
+    @Body(new ZodPipe(TestAchievementSchema)) input: TestAchievementInput,
+  ) {
+    return this.profile.addTestAchievement(user.id, input);
   }
 
   @Delete('achievements/:id')

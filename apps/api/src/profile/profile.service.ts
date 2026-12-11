@@ -8,6 +8,10 @@ import {
   ProfileUpdateInput,
   ProjectInput,
   SkillInput,
+  TEST_ACHIEVEMENTS,
+  TEST_ACHIEVEMENT_FOR_TEST,
+  TestAchievementInput,
+  TestAchievementKey,
 } from '@tvia/contracts';
 import { calculateProfileCompleteness } from './profile-completeness';
 
@@ -110,6 +114,67 @@ export class ProfileService {
   async addAchievement(userId: string, input: AchievementInput) {
     const profile = await this.requireProfile(userId);
     return this.prisma.achievement.create({ data: { ...input, profileId: profile.id } });
+  }
+
+  async addTestAchievement(userId: string, input: TestAchievementInput) {
+    const profile = await this.requireProfile(userId);
+    const testKey = TEST_ACHIEVEMENT_FOR_TEST[input.testId] as TestAchievementKey;
+    const unlocked: TestAchievementKey[] = [];
+
+    const ensure = async (
+      key: TestAchievementKey,
+      result: string,
+      comment?: string,
+      subjectArea?: string,
+    ) => {
+      const definition = TEST_ACHIEVEMENTS[key];
+      const existing = await this.prisma.achievement.findFirst({
+        where: { profileId: profile.id, type: 'Профтест', title: definition.title },
+      });
+      if (existing) return existing;
+
+      const created = await this.prisma.achievement.create({
+        data: {
+          profileId: profile.id,
+          title: definition.title,
+          type: 'Профтест',
+          year: new Date().getFullYear(),
+          result,
+          subjectArea,
+          comment,
+          source: 'TEST',
+        },
+      });
+      unlocked.push(key);
+      return created;
+    };
+
+    const achievement = await ensure(
+      testKey,
+      `Пройден тест «${input.testTitle}». ${input.result}`,
+      input.testId,
+      input.subjectArea,
+    );
+
+    const completed = await this.prisma.achievement.findMany({
+      where: { profileId: profile.id, type: 'Профтест', comment: { not: null } },
+      select: { comment: true },
+    });
+    const completedTests = new Set(completed.map((item) => item.comment).filter(Boolean));
+
+    if (completedTests.size >= 1) {
+      await ensure('in_game', 'Первый пройденный профтест');
+    }
+    if (completedTests.size >= 3) {
+      await ensure('skill_boost', 'Пройдено три профтеста');
+    }
+
+    const achievements = await this.prisma.achievement.findMany({
+      where: { profileId: profile.id, type: 'Профтест' },
+      orderBy: [{ year: 'desc' }, { title: 'asc' }],
+    });
+
+    return { achievement, achievements, unlocked };
   }
 
   async addAchievementFromOpportunity(userId: string, input: AchievementFromOpportunityInput) {

@@ -7,6 +7,7 @@ const navItems = [
   { to: '/profile', label: 'Профиль' },
   { to: '/catalog', label: 'Каталог' },
   { to: '/recommendations', label: 'Рекомендации' },
+  { to: '/tests', label: 'Профтесты' },
   { to: '/goals', label: 'Цели и план' },
   { to: '/calendar', label: 'Календарь' },
 ];

@@ -13,6 +13,7 @@ import OnboardingPage from './pages/OnboardingPage';
 import CatalogPage from './pages/CatalogPage';
 import OpportunityPage from './pages/OpportunityPage';
 import RecommendationsPage from './pages/RecommendationsPage';
+import CareerTestsPage from './pages/CareerTestsPage';
 import GoalsPage from './pages/GoalsPage';
 import GoalDetailPage from './pages/GoalDetailPage';
 import CalendarPage from './pages/CalendarPage';
@@ -121,6 +122,7 @@ export default function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/recommendations" element={<RecommendationsPage />} />
+        <Route path="/tests" element={<CareerTestsPage />} />
         <Route path="/goals" element={<GoalsPage />} />
         <Route path="/goals/:id" element={<GoalDetailPage />} />
         <Route path="/calendar" element={<CalendarPage />} />

@@ -1,6 +1,15 @@
 import { FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  achievementKeyByTitle,
+  TEST_ACHIEVEMENTS,
+  TEST_ACHIEVEMENT_ORDER,
+  TEST_FOR_ACHIEVEMENT,
+  TestAchievementKey,
+} from '@tvia/contracts';
 import { api } from '../lib/api';
+import { AchievementBadge } from '../components/AchievementBadge';
 import { Badge, Button, Card, PageHeader, ProgressBar, Spinner, ErrorText } from '../components/ui';
 import {
   budgetLabels,
@@ -104,10 +113,6 @@ export default function ProfilePage() {
     mutationFn: (id: string) => api.del(`/me/profile/exams/${id}`),
     onSuccess: invalidate,
   });
-  const addAchievement = useMutation({
-    mutationFn: (body: unknown) => api.post('/me/profile/achievements', body),
-    onSuccess: invalidate,
-  });
   const removeAchievement = useMutation({
     mutationFn: (id: string) => api.del(`/me/profile/achievements/${id}`),
     onSuccess: invalidate,
@@ -124,6 +129,13 @@ export default function ProfilePage() {
   if (profile.isLoading) return <Spinner />;
   if (profile.error) return <div className="text-[var(--color-danger)]">{profile.error.message}</div>;
   const data = profile.data!;
+  const testBadges = new Set<TestAchievementKey>();
+  for (const item of data.achievements) {
+    if (item.type !== 'Профтест') continue;
+    const key = achievementKeyByTitle(item.title);
+    if (key) testBadges.add(key);
+  }
+  const manualAchievements = data.achievements.filter((item) => item.type !== 'Профтест');
 
   function onSaveBasic(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -170,19 +182,6 @@ export default function ProfilePage() {
     event.currentTarget.reset();
   }
 
-  function onAddAchievement(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    addAchievement.mutate({
-      title: String(form.get('title') ?? ''),
-      type: String(form.get('type') ?? 'Олимпиада'),
-      year: Number(form.get('year') ?? new Date().getFullYear()),
-      result: String(form.get('result') ?? ''),
-      subjectArea: String(form.get('subjectArea') ?? ''),
-    });
-    event.currentTarget.reset();
-  }
-
   function onAddProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -199,7 +198,7 @@ export default function ProfilePage() {
   }
 
   const mutationError =
-    updateProfile.error ?? addSkill.error ?? addExam.error ?? addAchievement.error ?? addProject.error;
+    updateProfile.error ?? addSkill.error ?? addExam.error ?? addProject.error;
 
   return (
     <div>
@@ -394,44 +393,79 @@ export default function ProfilePage() {
         </Card>
 
         <Card>
-          <h2 className="section-title mb-4">Достижения</h2>
-          <div className="space-y-2 mb-4">
-            {data.achievements.map((item) => (
-              <div key={item.id} className="rounded-xl border border-[var(--color-border)] px-3 py-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-semibold">{item.title}</div>
-                    <div className="text-xs muted">
-                      {item.type}, {item.year} · {item.result}
-                      {item.subjectArea ? ` · ${item.subjectArea}` : ''}
-                    </div>
-                    {item.opportunity ? (
-                      <div className="text-xs muted mt-1">{item.opportunity.title}</div>
-                    ) : null}
-                  </div>
-                  <button className="text-xs text-[var(--color-danger)]" onClick={() => removeAchievement.mutate(item.id)}>
-                    Удалить
-                  </button>
-                </div>
-                <div className="text-[11px] muted mt-1">
-                  {item.source === 'PLATFORM_ACTION'
-                    ? 'Добавлено по действию на платформе, не является документом'
-                    : 'Заявлено пользователем, без документального подтверждения'}
-                </div>
-              </div>
-            ))}
-            {data.achievements.length === 0 ? <div className="text-sm muted">Добавьте олимпиады, конкурсы и другие достижения.</div> : null}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[var(--color-text)]">Мои достижения</h2>
+              <div className="h-1 w-14 rounded-full bg-[var(--color-primary)] mt-2" />
+              <div className="text-xs muted mt-2">Бейджи за прохождение профтестов.</div>
+            </div>
+            <Badge tone="yellow">
+              {testBadges.size} из {TEST_ACHIEVEMENT_ORDER.length}
+            </Badge>
           </div>
-          <form onSubmit={onAddAchievement} className="grid grid-cols-2 gap-2">
-            <input name="title" className="input col-span-2" placeholder="Название" required />
-            <input name="type" className="input" placeholder="Тип" defaultValue="Олимпиада" />
-            <input name="result" className="input" placeholder="Результат" required />
-            <input name="subjectArea" className="input" placeholder="Предметная область" />
-            <input name="year" type="number" className="input" defaultValue={new Date().getFullYear()} />
-            <Button type="submit" className="col-span-2" disabled={addAchievement.isPending}>
-              Добавить достижение
-            </Button>
-          </form>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {TEST_ACHIEVEMENT_ORDER.map((key) => {
+              const earned = testBadges.has(key);
+              const testId = TEST_FOR_ACHIEVEMENT[key];
+              const content = (
+                <>
+                  <AchievementBadge badge={key} size={72} locked={!earned} />
+                  <div className="text-xs font-semibold mt-2 leading-tight">{TEST_ACHIEVEMENTS[key].title}</div>
+                  <div className="text-[10px] muted leading-tight mt-1">
+                    {earned ? TEST_ACHIEVEMENTS[key].description : 'Не получено'}
+                  </div>
+                </>
+              );
+              if (!earned) {
+                return (
+                  <div key={key} className="flex flex-col items-center text-center">
+                    {content}
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={key}
+                  to={testId ? `/tests?test=${testId}` : '/tests'}
+                  className="flex flex-col items-center text-center rounded-2xl p-1 transition-colors hover:bg-[var(--color-surface-hover)]"
+                  title={testId ? 'Открыть профтест' : 'Открыть профтесты'}
+                >
+                  {content}
+                </Link>
+              );
+            })}
+          </div>
+          {manualAchievements.length > 0 ? (
+            <div className="mt-6">
+              <div className="text-sm font-bold mb-2">Добавленные вручную</div>
+              <div className="space-y-2">
+                {manualAchievements.map((item) => (
+                  <div key={item.id} className="rounded-xl border border-[var(--color-border)] px-3 py-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-semibold">{item.title}</div>
+                        <div className="text-xs muted">
+                          {item.type}, {item.year} · {item.result}
+                          {item.subjectArea ? ` · ${item.subjectArea}` : ''}
+                        </div>
+                        {item.opportunity ? (
+                          <div className="text-xs muted mt-1">{item.opportunity.title}</div>
+                        ) : null}
+                      </div>
+                      <button className="text-xs text-[var(--color-danger)]" onClick={() => removeAchievement.mutate(item.id)}>
+                        Удалить
+                      </button>
+                    </div>
+                    <div className="text-[11px] muted mt-1">
+                      {item.source === 'PLATFORM_ACTION'
+                        ? 'Добавлено по действию на платформе, не является документом'
+                        : 'Заявлено пользователем, без документального подтверждения'}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </Card>
 
         <Card className="xl:col-span-2">
