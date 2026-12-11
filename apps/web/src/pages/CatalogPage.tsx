@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
+import { useAuth } from '../lib/auth';
 import { Badge, Card, PageHeader, Spinner } from '../components/ui';
 import { formatDate, typeLabels } from '../lib/labels';
 
@@ -52,6 +53,7 @@ function fundingBadgeLabel(item: Opportunity) {
 
 export default function CatalogPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [group, setGroup] = useState('education');
   const [q, setQ] = useState(() => searchParams.get('q') ?? '');
@@ -326,9 +328,20 @@ export default function CatalogPage() {
             >
               <div className="flex items-start justify-between gap-3">
                 <Badge className={typeBadgeClass(item.type)}>{typeLabels[item.type] ?? item.type}</Badge>
-                {fundingLabel ? (
-                  <Badge className={fundingBadgeClass(item)}>{fundingLabel}</Badge>
-                ) : null}
+                <div className="flex items-center gap-2">
+                  {!user ? (
+                    <Link
+                      to={`/login?next=${encodeURIComponent(`/catalog/${item.id}`)}`}
+                      className="text-link"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      Войти
+                    </Link>
+                  ) : null}
+                  {fundingLabel ? (
+                    <Badge className={fundingBadgeClass(item)}>{fundingLabel}</Badge>
+                  ) : null}
+                </div>
               </div>
               <h2 className="text-lg font-extrabold mt-3 leading-tight">
                 <Link
