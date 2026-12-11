@@ -22,6 +22,7 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+const DEMO_MODE = import.meta.env.VITE_DEMO === '1';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
@@ -29,6 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (DEMO_MODE) {
+      setToken(null);
+      setLoading(false);
+      return;
+    }
     const token = getToken();
     if (!token) {
       setLoading(false);
@@ -45,6 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function login(input: LoginInput) {
+    if (DEMO_MODE) throw new Error('Демо-версия: вход недоступен');
     const result = await api.post<{ accessToken: string; user: SessionUser }>('/auth/login', input);
     queryClient.clear();
     setToken(result.accessToken);
@@ -52,6 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function register(input: RegisterInput) {
+    if (DEMO_MODE) throw new Error('Демо-версия: регистрация недоступна');
     const result = await api.post<{ accessToken: string; user: SessionUser }>('/auth/register', input);
     queryClient.clear();
     setToken(result.accessToken);

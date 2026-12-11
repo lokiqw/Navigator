@@ -1,5 +1,6 @@
 const API_PREFIX = '/api/v1';
 const TOKEN_KEY = 'tvia_token';
+const DEMO_MODE = import.meta.env.VITE_DEMO === '1';
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -16,12 +17,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string> | undefined),
   };
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token && !DEMO_MODE) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`${API_PREFIX}${path}`, {
-    ...options,
-    headers,
-  });
+  const response = DEMO_MODE
+    ? await (await import('./demo')).demoFetch(`${API_PREFIX}${path}`, { ...options, headers })
+    : await fetch(`${API_PREFIX}${path}`, {
+        ...options,
+        headers,
+      });
 
   if (!response.ok) {
     let message = 'Ошибка запроса';
