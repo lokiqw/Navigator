@@ -15,7 +15,7 @@
     "db:down": "docker compose down",
     "db:migrate": "npm run prisma:migrate -w @tvia/api",
     "db:deploy": "npm run prisma:deploy -w @tvia/api",
-    "db:setup": "npm run db:up && npm run db:deploy && npm run db:seed",
+    "db:setup": "npm run db:up && npm run db:deploy && npm run db:seed && npm run prisma:novosibirsk -w @tvia/api",
     "db:seed": "npm run prisma:seed -w @tvia/api",
     "db:reset": "npm run prisma:reset -w @tvia/api"
   },

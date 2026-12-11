@@ -109,6 +109,7 @@ npm run db:seed        # демо-данные (перезаписывает д�
 npm run db:reset       # сброс схемы и данных
 npm run prisma:sites -w @tvia/api   # проставить сайты организаций для ссылок «Источник»
 npm run prisma:admissions -w @tvia/api   # проходные баллы и экзамены вузов
+npm run prisma:novosibirsk -w @tvia/api  # реестр вузов Новосибирской области (10 организаций, 40 программ)
 ```
 
 ---
