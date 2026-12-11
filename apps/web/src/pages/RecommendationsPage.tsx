@@ -142,13 +142,6 @@ export default function RecommendationsPage() {
           </Link>
         ))}
       </div>
-
-      {items.length === 0 ? (
-        <div className="card p-8 text-center">
-          <div className="font-bold">В этой категории пока пусто</div>
-          <div className="text-sm muted mt-1">Заполните профиль или измените фильтр.</div>
-        </div>
-      ) : null}
     </div>
   );
 }

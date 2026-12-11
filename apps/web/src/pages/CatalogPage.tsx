@@ -176,6 +176,7 @@ export default function CatalogPage() {
         preferredFormat?: string | null;
         targetEducationLevel?: string | null;
         interests?: string[] | null;
+        completeness?: number;
       }>('/me/profile'),
     enabled: user?.role === 'SCHOOLCHILD' || user?.role === 'STUDENT',
     staleTime: 5 * 60 * 1000,
@@ -329,13 +330,15 @@ export default function CatalogPage() {
         subtitle="Образование, мероприятия, стажировки и работа: олимпиады, курсы, программы, хакатоны и реальные предложения."
       />
 
-      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 mb-4 text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="font-semibold">Персонализация профиля</span>
-        <span className="muted">в первую очередь влияет на предлагаемые решения в каталоге.</span>
-        <Link to="/profile" className="text-link">
-          Заполнить профиль
-        </Link>
-      </div>
+      {profile.data?.completeness !== 100 ? (
+        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 mb-4 text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="font-semibold">Персонализация профиля</span>
+          <span className="muted">в первую очередь влияет на предлагаемые решения в каталоге.</span>
+          <Link to="/profile" className="text-link">
+            Заполнить профиль
+          </Link>
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap gap-2 mb-4">
         <button
